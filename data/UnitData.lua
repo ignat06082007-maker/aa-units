@@ -1,4 +1,369 @@
 return {
+	thorfinn = {
+		id = 'thorfinn',
+		name = "Viking",
+		rarity = "Exclusive",
+		shiny = true, 
+		_base_damage_type = 'physical', _secondary_damage_types = { light_damage = true },
+		cost = 1000,
+		damage = 400, attack_cooldown = 6, range = 20,
+		upgrade = {},
+	},
+	enel = {
+		id = 'enel',
+		name = "Sky God",
+		rarity = "Secret", limited = {},
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { lightning_damage = true },
+		cost = 1400,
+		damage = 571.4285714285714, attack_cooldown = 7, range = 22,
+		upgrade = {},
+		evolve = {
+			normal = {
+				item_requirement = { 
+					{ item_id = 'enel_drums', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'enel', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			shiny = {
+				item_requirement = { 
+					{ item_id = 'enel_drums', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'enel', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			evolve_unit = 'enel_evolved', 
+			evolve_text = "+15% Attack, +Skyfall, +Storm Ark",
+		},
+	},
+	enel_evolved = {
+		id = 'enel_evolved',
+		name = "Sky God (Rumble)",
+		rarity = "Secret", limited = {}, evolved = {from = 'enel'},
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { lightning_damage = true },
+		cost = 1400,
+		damage = 657.1428571428571, attack_cooldown = 7, range = 22,
+		upgrade = {},
+	},
+	marco = {
+		id = 'marco',
+		name = "Phoenix",
+		rarity = "Secret", limited = {},
+		shiny = true, 
+		hybrid_placement = true,
+		_base_damage_type = 'physical', _secondary_damage_types = { fire_damage = true },
+		cost = 1500,
+		damage = 810, attack_cooldown = 8, range = 25,
+		upgrade = {},
+		evolve = {
+			normal = {
+				item_requirement = { 
+					{ item_id = 'marco_belt', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'marco', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			shiny = {
+				item_requirement = { 
+					{ item_id = 'marco_belt', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'marco', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			evolve_unit = 'marco_evolved', 
+			evolve_text = "+30% Attack, +Phoenix Flames, +Phoenix Burst, +Phoenix Dive, +Reincarnation",
+		},
+	},
+	marco_evolved = {
+		id = 'marco_evolved',
+		name = "Phoenix (Mythic Flames)",
+		rarity = "Secret", limited = {}, evolved = {from = 'marco'},
+		shiny = true, 
+		hybrid_placement = true,
+		_base_damage_type = 'physical', _secondary_damage_types = { fire_damage = true },
+		cost = 1500,
+		damage = 1053, attack_cooldown = 8, range = 25,
+		upgrade = {},
+	},
+	megumin = {
+		id = 'megumin',
+		name = "Explosion Mage",
+		rarity = "Secret", limited = {},
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { fire_damage = true },
+		cost = 1750,
+		damage = 900, attack_cooldown = 7.5, range = 18,
+		upgrade = {},
+		evolve = {
+			normal = {
+				item_requirement = { 
+					{ item_id = 'megumin_staff', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'megumin', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			shiny = {
+				item_requirement = { 
+					{ item_id = 'megumin_staff', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'megumin', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			evolve_unit = 'megumin_evolved', 
+			evolve_text = "+20% Attack, +Explosion 100%",
+		},
+	},
+	megumin_evolved = {
+		id = 'megumin_evolved',
+		name = "Explosion Mage (Archdemon)",
+		rarity = "Secret", limited = {}, evolved = {from = 'megumin'},
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { fire_damage = true },
+		cost = 1750,
+		damage = 1080, attack_cooldown = 7.5, range = 18,
+		upgrade = {},
+	},
+	sailor = {
+		id = 'sailor',
+		name = "Lunar Guardian",
+		rarity = "Exclusive",
+		shiny = true, 
+		hill_unit = true,
+		_base_damage_type = 'magic', _secondary_damage_types = { light_damage = true },
+		cost = 1000,
+		damage = 700, attack_cooldown = 6.5, range = 26,
+		upgrade = {},
+	},
+	ishmael = {
+		id = 'ishmael',
+		name = "Fishi",
+		rarity = "Mythic", limited = {},
+		shiny = true, 
+		_base_damage_type = 'physical', _secondary_damage_types = { water_damage = true },
+		cost = 1300,
+		damage = 770, attack_cooldown = 7.5, range = 22,
+		upgrade = {},
+		evolve = {
+			normal = {
+				item_requirement = { 
+					{ item_id = 'ishmael_hat', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'ishmael', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			shiny = {
+				item_requirement = { 
+					{ item_id = 'ishmael_hat', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'ishmael', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			evolve_unit = 'ishmael_evolved', 
+			evolve_text = "+25% Attack, +Sightless Maw, +Drowning",
+		},
+	},
+	ishmael_evolved = {
+		id = 'ishmael_evolved',
+		name = "Fishi (Obsession)",
+		rarity = "Mythic", limited = {}, evolved = {from = 'ishmael'},
+		shiny = true, 
+		_base_damage_type = 'physical', _secondary_damage_types = { water_damage = true },
+		cost = 1300,
+		damage = 962.5, attack_cooldown = 7.5, range = 22,
+		upgrade = {},
+	},
+	aqua = {
+		id = 'aqua',
+		name = "Water Goddess",
+		rarity = "Mythic", limited = {},
+		shiny = true, 
+		hill_unit = true,
+		_base_damage_type = 'magic', _secondary_damage_types = { water_damage = true },
+		cost = 1150,
+		damage = 480, attack_cooldown = 7.5, range = 28,
+		upgrade = {},
+		evolve = {
+			normal = {
+				item_requirement = { 
+					{ item_id = 'aqua_staff', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'aqua', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			shiny = {
+				item_requirement = { 
+					{ item_id = 'aqua_staff', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'aqua', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			evolve_unit = 'aqua_evolved', 
+			evolve_text = "+35% Attack, +Torrent Prayer, +Goddess Presence",
+		},
+	},
+	aqua_evolved = {
+		id = 'aqua_evolved',
+		name = "Water Goddess (Holy)",
+		rarity = "Mythic", limited = {}, evolved = {from = 'aqua'},
+		shiny = true, 
+		hill_unit = true,
+		_base_damage_type = 'magic', _secondary_damage_types = { water_damage = true },
+		cost = 1150,
+		damage = 648, attack_cooldown = 7.5, range = 28,
+		upgrade = {},
+	},
+	levy = {
+		id = 'levy',
+		name = "Word Mage",
+		rarity = "Mythic",
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { light_damage = true },
+		cost = 1100,
+		damage = 450, attack_cooldown = 7, range = 27,
+		upgrade = {},
+		evolve = {
+			normal = {
+				item_requirement = { 
+					{ item_id = 'levy_book', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'levy', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			shiny = {
+				item_requirement = { 
+					{ item_id = 'levy_book', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'levy', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			evolve_unit = 'levy_evolved', 
+			evolve_text = "+50% Attack, +Writing: Black Hole, +Word Enchantment",
+		},
+	},
+	levy_evolved = {
+		id = 'levy_evolved',
+		name = "Word Mage (Script)",
+		rarity = "Mythic", evolved = {from = 'levy'},
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { light_damage = true },
+		cost = 1100,
+		damage = 675, attack_cooldown = 7, range = 27,
+		upgrade = {},
+	},
+	rudeus = {
+		id = 'rudeus',
+		name = "Rudo",
+		rarity = "Mythic",
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { air_damage = true },
+		cost = 1250,
+		damage = 560, attack_cooldown = 7.5, range = 27,
+		upgrade = {},
+		evolve = {
+			normal = {
+				item_requirement = { 
+					{ item_id = 'rudeus_staff', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'rudeus', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			shiny = {
+				item_requirement = { 
+					{ item_id = 'rudeus_staff', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'rudeus', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			evolve_unit = 'rudeus_evolved', 
+			evolve_text = "+45% Attack, +Great Fireball, +Laplace",
+		},
+	},
+	rudeus_evolved = {
+		id = 'rudeus_evolved',
+		name = "Rudo (Prodigy)",
+		rarity = "Mythic", evolved = {from = 'rudeus'},
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { air_damage = true },
+		cost = 1250,
+		damage = 812, attack_cooldown = 7.5, range = 27,
+		upgrade = {},
+	},
+	darkness = {
+		id = 'darkness',
+		name = "Armored Crusader",
+		rarity = "Mythic", limited = {},
+		shiny = true, 
+		_base_damage_type = 'physical', _secondary_damage_types = { dark_damage = true },
+		cost = 1000,
+		damage = 750, attack_cooldown = 7, range = 23,
+		upgrade = {},
+		evolve = {
+			normal = {
+				item_requirement = { 
+					{ item_id = 'darkness_sword', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'darkness', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			shiny = {
+				item_requirement = { 
+					{ item_id = 'darkness_sword', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'darkness', amount = 1 } },
+				_takedown_requirement = 7500,
+			},
+			evolve_unit = 'darkness_evolved', 
+			evolve_text = "+25% Attack, +Decoy, +Noble Sacrifice",
+		},
+	},
+	darkness_evolved = {
+		id = 'darkness_evolved',
+		name = "Armored Crusader (Noble)",
+		rarity = "Mythic", limited = {}, evolved = {from = 'darkness'},
+		shiny = true, 
+		_base_damage_type = 'physical', _secondary_damage_types = { dark_damage = true },
+		cost = 1000,
+		damage = 937.5, attack_cooldown = 7, range = 23,
+		upgrade = {},
+	},
+	roy = {
+		id = 'roy',
+		name = "Troy Flame",
+		rarity = "Mythic",
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { fire_damage = true },
+		cost = 1350,
+		damage = 620, attack_cooldown = 7.5, range = 22,
+		upgrade = {},
+		evolve = {
+			normal = {
+				item_requirement = { 
+					{ item_id = 'roy_lighter', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'roy', amount = 1 } },
+			},
+			shiny = {
+				item_requirement = { 
+					{ item_id = 'roy_lighter', amount = 1 },
+				},
+				unit_requirement = { { unit_id = 'roy', amount = 1 } },
+			},
+			evolve_unit = 'roy_evolved', 
+			evolve_text = "+35% Attack, +Chain Combustion, +Snap",
+		},
+	},
+	roy_evolved = {
+		id = 'roy_evolved',
+		name = "Troy Flame (Rage)",
+		rarity = "Mythic", evolved = {from = 'roy'},
+		shiny = true, 
+		_base_damage_type = 'magic', _secondary_damage_types = { fire_damage = true },
+		cost = 1350,
+		damage = 837, attack_cooldown = 7.5, range = 22,
+		upgrade = {},
+	},
 	rokuhira = {
 		id = 'rokuhira',
 		name = "Vengeful Swordsman",
@@ -4371,7 +4736,7 @@ return {
 	},
     pain_2 = {
 		id = 'pain_2', 
-		name = "Agony (Path)",
+		name = "Raukai (Path)",
 		rarity = "Secret", limited = {},
 		shiny = true,
 		_base_damage_type = 'physical', _secondary_damage_types = { light_damage = true },
@@ -4448,7 +4813,7 @@ return {
 	},
     pain_2_evolved = {
 		id = 'pain_2_evolved', 
-		name = "Agony (Divine)",
+		name = "Raukai (Divine)",
 		rarity = "Secret", limited = {}, evolved = { from = 'pain_2' },
 		shiny = true,
 		_base_damage_type = 'physical', _secondary_damage_types = { light_damage = true },
@@ -4796,7 +5161,7 @@ return {
 	},
     naruto_sage = {
 		id = 'naruto_sage', 
-		name = "Fox Ninja (Sage)",
+		name = "Senkuro (Sage)",
 		rarity = "Mythic",
 		shiny = true,
 		_base_damage_type = 'magic', _secondary_damage_types = { fire_damage = true },
@@ -4872,7 +5237,7 @@ return {
 	},
 	naruto_6tails = {
 		id = 'naruto_6tails', 
-		name = "Fox Ninja (Six Tails)",
+		name = "Senkuro (Six Tails)",
 		rarity = "Mythic", evolved = { from = 'naruto_sage', use_own_model = true },
 		shiny = true,
 		_base_damage_type = 'magic', _secondary_damage_types = { fire_damage = true },
@@ -4998,7 +5363,7 @@ return {
 	},
 	konan_unit = {
 		id = 'konan_unit', 
-		name = "Origami",
+		name = "Akane",
 		rarity = "Mythic", hill_unit = true,
 		shiny = true,
 		passive_accessory_anim = 'konan_unit',
@@ -5082,7 +5447,7 @@ return {
 	},
 	konan_unit_evolved = {
 		id = 'konan_unit_evolved', 
-		name = "Origami (Paper Angel)",
+		name = "Akane (Angel)",
 		rarity = "Mythic", evolved = { from = 'konan_unit' }, hill_unit = true,
 		shiny = true,
 		_base_damage_type = 'physical', _secondary_damage_types = { air_damage = true },
@@ -7361,7 +7726,7 @@ return {
 	},
 	bambietta = {
 		id = 'bambietta', _rateup_banner_only = true, hide_from_banner = true,
-		name = "Bombietta",
+		name = "Bomb Angel",
 		rarity = "Mythic",
 		shiny = true, hill_unit = true,
 		_base_damage_type = 'magic', _secondary_damage_types = { air_damage = true },
@@ -7429,7 +7794,7 @@ return {
 	},
 	kimimaro = {
 		id = 'kimimaro', _rateup_banner_only = true, hide_from_banner = true,
-		name = "Kimoaro",
+		name = "Bone Priest",
 		rarity = "Exclusive", base_evolve = true, shared_setup_script = 'kimimaro',
 		shiny = true,
 		_base_damage_type = 'physical', _secondary_damage_types = { air_damage = true },
@@ -8803,7 +9168,7 @@ return {
 	},
 	albedo_evolved = {
 		id = 'albedo_evolved',
-		name = "Cherub (Overseer)",
+		name = "Cherub (Queen)",
 		rarity = "Mythic", evolved = { from = 'albedo' },
 		shiny = true,
 		_base_damage_type = 'physical', _secondary_damage_types = { dark_damage = true },
@@ -12820,7 +13185,7 @@ return {
         name = "Cotton (Sheep)", evolved = { from = 'charmy' },
         rarity = "Mythic",
         shiny = true,
-        _base_damage_type = 'magic',
+        _base_damage_type = 'magic', _secondary_damage_types = { ice_damage = true },
         cost = 1250,
         damage = 300 * 1.3, attack_cooldown = 8.0, range = 20.0,
         spawn_cap = 5,
@@ -13235,7 +13600,7 @@ return {
 	},
 	kyoko = {
 		id = 'kyoko',
-		name = "Kyko",
+		name = "Kaori",
 		rarity = "Mythic",
 		shiny = true,
 		_base_damage_type = 'physical', _secondary_damage_types = { fire_damage = true, },
@@ -13285,7 +13650,7 @@ return {
 	},
 	kyoko_evolved = {
 		id = 'kyoko_evolved',
-		name = "Kyko (Crimson Spear)",
+		name = "Kaori (Crimson Spear)",
 		rarity = "Mythic", evolved = { from = 'kyoko' },
 		shiny = true,
 		_base_damage_type = 'physical', _secondary_damage_types = { fire_damage = true, },
@@ -13625,7 +13990,7 @@ return {
     },
 	luffy_g4 = {
 		id = 'luffy_g4', _rateup_banner_only = true,
-		name = "Joykid (Bounce)",
+		name = "Joyo (Bounce)",
 		rarity = "Mythic", 
 		shiny = true,
 		_base_damage_type = 'physical', _secondary_damage_types = { fire_damage = true, },
@@ -13720,7 +14085,7 @@ return {
 	luffy_g4_evolved = {
 		id = 'luffy_g4_evolved', 
 		_rateup_banner_only = true,
-		name = "Joykid (Mode IV)",
+		name = "Joyo (Mode IV)",
 		rarity = "Mythic", shiny = true,
 		evolved = { from = "luffy_g4" },
 		_base_damage_type = 'physical', _secondary_damage_types = { fire_damage = true, },
@@ -13797,7 +14162,7 @@ return {
 	},
 	law_2 = {
 		id = 'law_2', _rateup_banner_only = true,
-		name = "Operator (Heart)",
+		name = "Operator (Place)",
 		rarity = "Mythic", shiny = true,
 		_base_damage_type = 'magic', 
 		_secondary_damage_types = { water_damage = true },
@@ -13901,7 +14266,7 @@ return {
 	law_2_evolved = {
 		id = 'law_2_evolved', 
 		_rateup_banner_only = true,
-		name = "Operator (ROOM)",
+		name = "Operator (ZONE)",
 		rarity = "Mythic", 
 		shiny = true, 
 		evolved = { from = 'law_2' }, 
@@ -14068,7 +14433,7 @@ return {
 	fujitora = {
 		id = 'fujitora', 
 		_rateup_banner_only = true,
-		name = "Gravity Navy",
+		name = "Gravity",
 		rarity = "Mythic",
 		shiny = true,
 		hill_unit = true,
@@ -14161,7 +14526,7 @@ return {
 	fujitora_evolved = {
 		id = 'fujitora_evolved', 
 		_rateup_banner_only = true,
-		name = "Gravity Navy (Admiral)",
+		name = "Gravity (Sage)",
 		rarity = "Mythic", 
 		evolved = { from = 'fujitora' }, 
 		shared_setup_script = 'fujitora_evolved',
@@ -14639,7 +15004,7 @@ return {
 		shiny = true,
 		special_note = "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament",
 		special_note_shiny = "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament",
-		_base_damage_type = 'physical',
+		_base_damage_type = 'physical', _secondary_damage_types = { air_damage = true },
 		cost = 1000,
 		damage = 500, 
 		attack_cooldown = 5.0, 
@@ -14693,7 +15058,7 @@ spawn_cap = 5,
 		id = 'fugo', 
 		_rateup_banner_only = true, 
 		hide_from_banner = true,
-		name = "Haze",
+		name = "Toxic",
 		rarity = "Mythic",
 		shiny = true,
 		_base_damage_type = 'magic', _secondary_damage_types = { water_damage = true, },
@@ -14771,7 +15136,7 @@ spawn_cap = 5,
 			from = 'fugo'
 		}, 
 		shared_setup_script = 'fugo_evolved',
-		name = "Haze (Rage)",
+		name = "Toxic (Rage)",
 		rarity = "Mythic",
 		shiny = true,
 		_base_damage_type = 'magic', _secondary_damage_types = { water_damage = true, },
@@ -15208,7 +15573,7 @@ spawn_cap = 5,
 		name = "Sepsis (Moon)", 
 		rarity = "Mythic", 
 		shiny = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		spawn_cap = 4,
 		cost = 1500, 
 		primary_attack_no_upgrades = "gyutaro:one",
@@ -15788,11 +16153,9 @@ spawn_cap = 5,
 			normal = "carrot", 
 			shiny = "carrot_shiny"
 		}, 
-		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true, },
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true },
 		spawn_cap = 4,
-		_secondary_damage_types = {
-			lightning_damage = true
-		}, 
+		_secondary_damage_types = { air_damage = true }, 
 		cost = 1350, 
 		primary_attack_no_upgrades = "carrot_evolved:one",
 		damage = 560, 
@@ -16035,7 +16398,7 @@ spawn_cap = 5,
 		shiny = true, 
 		animation_set = "vash", 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { ice_damage = true }, 
 		special_note = "[Limited] - Obtained as a reward in the Ammo Hunt Event", 
 		special_note_shiny = "[Limited] - Obtained as a reward in the Ammo Hunt Event", 
 		spawn_cap = 4, 
@@ -16119,7 +16482,7 @@ spawn_cap = 5,
 		shiny = true, 
 		animation_set = "vash_evolved", 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { ice_damage = true }, 
 		evolved = {
 			from = "vash", 
 			use_own_model = true
@@ -17233,7 +17596,7 @@ spawn_cap = 5,
 	},
 	unohana = {
 		id = "unohana", 
-		name = "Unohona", 
+		name = "Bleed Queen", 
 		rarity = "Mythic", 
 		health = 2000, 
 		speed = 15, 
@@ -17316,7 +17679,7 @@ spawn_cap = 5,
 		animation_set = "jin_mori", 
 		hide_from_banner = true, 
 		base_evolve = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { lightning_damage = true }, 
 		special_note = "[Limited] - Obtained as a reward from Alien God's Weekly Tournament", 
 		special_note_shiny = "[Limited] - Obtained as a reward from Alien God's Weekly Tournament", 
 		spawn_cap = 4, 
@@ -17383,7 +17746,7 @@ spawn_cap = 5,
 	}, 
 	jozu = {
 		id = "jozu", 
-		name = "Jozo", 
+		name = "Bozo", 
 		rarity = "Exclusive", 
 		health = 2000, 
 		speed = 15, 
@@ -17391,7 +17754,7 @@ spawn_cap = 5,
 		animation_set = "jozu", 
 		hide_from_banner = true, 
 		base_evolve = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { light_damage = true }, 
 		special_note = "[Limited] - Obtained by achieving a top 50 infinite run by Update 12", 
 		special_note_shiny = "[Limited] - Obtained by achieving a top 10 infinite run by Update 12", 
 		spawn_cap = 3, 
@@ -17670,7 +18033,7 @@ spawn_cap = 5,
 		animation_set = "koneko", 
 		passive_accessory_anim = "pitou_tail", 
 		limited = {}, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { lightning_damage = true }, 
 		spawn_cap = 5, 
 		cost = 1200, 
 		primary_attack_no_upgrades = "koneko:one", 
@@ -17752,7 +18115,7 @@ spawn_cap = 5,
 		animation_set = "koneko", 
 		passive_accessory_anim = "pitou_tail", 
 		limited = {}, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { lightning_damage = true }, 
 		spawn_cap = 5, 
 		cost = 1200, 
 		primary_attack_no_upgrades = "koneko:one", 
@@ -17814,14 +18177,14 @@ spawn_cap = 5,
 	akeno = {
 		id = "akeno", 
 		hide_from_banner = true, 
-		name = "Akemy", 
+		name = "Azure Seraph", 
 		rarity = "Mythic", 
 		health = 2000, 
 		speed = 15, 
 		shiny = true, 
 		animation_set = "akeno", 
 		limited = {}, 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { dark_damage = true }, 
 		spawn_cap = 3, 
 		cost = 2000, 
 		primary_attack_no_upgrades = "akeno:one", 
@@ -17891,7 +18254,7 @@ spawn_cap = 5,
 	akeno_evolved = {
 		id = "akeno_evolved", 
 		hide_from_banner = true, 
-		name = "Akemy (Fallen Angel)", 
+		name = "Azure Seraph (Fallen Angel)", 
 		rarity = "Mythic", 
 		health = 2000, 
 		speed = 15, 
@@ -17902,7 +18265,7 @@ spawn_cap = 5,
 		}, 
 		animation_set = "akeno", 
 		limited = {}, 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { dark_damage = true }, 
 		spawn_cap = 3, 
 		cost = 2000, 
 		primary_attack_no_upgrades = "akeno:one", 
@@ -18064,7 +18427,7 @@ spawn_cap = 5,
 		evolved = {
 			from = "hange"
 		}, 
-		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true, },
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true },
 		special_note = "[Limited] - Obtained as a reward in the Ammo Hunt Event", 
 		special_note_shiny = "[Limited] - Obtained as a reward in the Ammo Hunt Event", 
 		blessing = {
@@ -18656,7 +19019,7 @@ spawn_cap = 5,
 		evolved = {
 			from = "vegeta_super"
 		}, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { light_damage = true }, 
 		spawn_cap = 3, 
 		cost = 1500, 
 		primary_attack_no_upgrades = "vegeta_super:normal_blast", 
@@ -18730,7 +19093,7 @@ spawn_cap = 5,
 		shiny = true, 
 		animation_set = "inuyasha", 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { dark_damage = true }, 
 		special_note = "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament", 
 		special_note_shiny = "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament", 
 		spawn_cap = 5, 
@@ -19087,7 +19450,7 @@ spawn_cap = 5,
 		passive_accessory_anim = "merlin_orb", 
 		hide_from_banner = true, 
 		limited = {}, 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { dark_damage = true }, 
 		spawn_cap = 3, 
 		cost = 1300, 
 		primary_attack_no_upgrades = "merlin:blast", 
@@ -19206,7 +19569,7 @@ spawn_cap = 5,
 		passive_accessory_anim = "merlin_orb", 
 		hide_from_banner = true, 
 		limited = {}, 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { dark_damage = true }, 
 		spawn_cap = 3, 
 		cost = 1200, 
 		primary_attack_no_upgrades = "merlin:blast", 
@@ -19276,7 +19639,7 @@ spawn_cap = 5,
 	
 	zabuza = {
 		id = "zabuza", 
-		name = "Mist Ninja", 
+		name = "Shade Hunter", 
 		rarity = "Exclusive", 
 		health = 2000, 
 		speed = 15, 
@@ -19353,7 +19716,7 @@ spawn_cap = 5,
 	},
 	boa = {
 		id = "boa", 
-		name = "Snake Princess", 
+		name = "Heart Princess", 
 		rarity = "Mythic", 
 		health = 2000, 
 		speed = 15, 
@@ -19361,7 +19724,7 @@ spawn_cap = 5,
 		animation_set = "boa", 
 		hide_from_banner = true, 
 		base_evolve = true, 
-		_base_damage_type = "magic", _secondary_damage_types = { rose_damage = true, },
+		_base_damage_type = "magic", _secondary_damage_types = { ice_damage = true },
 		special_note = "[Limited] - Obtained by reaching Room 100 in Update 10", 
 		special_note_shiny = "[Limited] - Obtained by reaching a rank of Master or higher in Update 10", 
 		spawn_cap = 5, 
@@ -20297,7 +20660,7 @@ spawn_cap = 5,
 		shiny = true, 
 		_rateup_banner_only = true, 
 		animation_set = "diane", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		spawn_cap = 3, 
 		cost = 1400, 
 		primary_attack_no_upgrades = "diane:stream", 
@@ -20428,7 +20791,7 @@ spawn_cap = 5,
 		shiny = true, 
 		_rateup_banner_only = true, 
 		animation_set = "diane", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		evolved = {
 			from = "diane"
 		}, 
@@ -20705,9 +21068,7 @@ spawn_cap = 5,
 			shiny = "geten"
 		}, 
 		_base_damage_type = "magic", 
-		_secondary_damage_types = {
-			ice_damage = true
-		}, 
+		_secondary_damage_types = { lightning_damage = true }, 
 		spawn_cap = 5, 
 		cost = 850, 
 		primary_attack_no_upgrades = "geten:ice", 
@@ -20899,7 +21260,7 @@ spawn_cap = 5,
 		shared_setup_script = "shisui_evolved", 
 		limited = {}, 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		spawn_cap = 3, 
 		upgrade_script = true, 
 		cost = 1450, 
@@ -21396,7 +21757,7 @@ spawn_cap = 5,
 		shared_setup_script = "tatsumi", 
 		animation_set = "tatsumi", 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { light_damage = true }, 
 		special_note = "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament", 
 		special_note_shiny = "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament", 
 		blessing = {
@@ -21638,12 +21999,12 @@ spawn_cap = 5,
 	},
 	android21 = {
 		id = "android21", 
-		name = "Android AAA", 
+		name = "Artificial AAA", 
 		rarity = "Exclusive", 
 		shiny = true, 
 		hill_unit = true, 
 		hide_from_banner = true, 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { ice_damage = true }, 
 		special_note = "[Limited] - Obtained by achieving a top 25 infinite run by Update 10", 
 		special_note_shiny = "[Limited] - Obtained by achieving a top 10 infinite run by Update 10", 
 		blessing = {
@@ -22388,7 +22749,7 @@ spawn_cap = 5,
 	metal_knight = {
 		id = "metal_knight", 
 		_rateup_banner_only = true, 
-		name = "Iron Knight", 
+		name = "Iron Sentinel", 
 		rarity = "Mythic", 
 		shiny = true, 
 		_base_damage_type = "magic", _secondary_damage_types = { lightning_damage = true, },
@@ -22523,7 +22884,7 @@ spawn_cap = 5,
 	metal_knight_evolved = {
 		id = "metal_knight_evolved", 
 		_rateup_banner_only = true, 
-		name = "Iron Knight (Arsenal)", 
+		name = "Iron Sentinel (Arsenal)", 
 		rarity = "Mythic", 
 		shiny = true, 
 		evolved = {
@@ -23682,7 +24043,7 @@ spawn_cap = 5,
 		_placement_group = "denji", 
 		spawn_attack = "denji_chainsaw:spawn", 
 		limited = {}, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		spawn_cap = 4, 
 		cost = 1300, 
 		primary_attack_no_upgrades = "denji_chainsaw:flip", 
@@ -23782,7 +24143,7 @@ spawn_cap = 5,
 		evolved = {
 			from = "denji"
 		}, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		spawn_cap = 4, 
 		cost = 1300, 
 		primary_attack_no_upgrades = "denji_chainsaw:flip", 
@@ -24651,9 +25012,7 @@ spawn_cap = 5,
 			shiny = "haku"
 		}, 
 		_base_damage_type = "physical", 
-		_show_secondary_damage_types = {
-			ice_damage = true
-		}, 
+		_show_secondary_damage_types = { water_damage = true }, 
 		spawn_cap = 4, 
 		cost = 1400, 
 		primary_attack_no_upgrades = "haku:attack_1", 
@@ -25008,9 +25367,7 @@ spawn_cap = 5,
 		}, 
 		hybrid_placement = true, 
 		_base_damage_type = "physical", 
-		_show_secondary_damage_types = {
-			ice_damage = true
-		}, 
+		_show_secondary_damage_types = { lightning_damage = true }, 
 		spawn_cap = 4, 
 		cost = 1350, 
 		primary_attack_no_upgrades = "toshiro:ice_projectiles", 
@@ -25276,7 +25633,7 @@ spawn_cap = 5,
 		shiny = true, 
 		animation_set = "hiei", 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { dark_damage = true }, 
 		special_note = "[Limited] - Obtained by achieving a top 25 infinite run by Update 8", 
 		special_note_shiny = "[Limited] - Obtained by achieving a top 10 infinite run by Update 8", 
 		blessing = {
@@ -25351,9 +25708,7 @@ spawn_cap = 5,
 		animation_set = "emilia", 
 		hide_from_banner = true, 
 		_base_damage_type = "magic", 
-		_secondary_damage_types = {
-			ice_damage = true
-		}, 
+		_secondary_damage_types = { lightning_damage = true }, 
 		special_note = "[Limited] - Obtained by reaching Room 100 in Update 7", 
 		special_note_shiny = "[Limited] - Obtained by reaching a rank of Master or higher in Update 7", 
 		base_evolve = true, 
@@ -25679,7 +26034,7 @@ spawn_cap = 5,
 		name = "Dolphin", 
 		rarity = "Mythic", 
 		animation_set = "jolyne", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { lightning_damage = true }, 
 		spawn_cap = 4, 
 		cost = 1600, 
 		shiny = true,
@@ -25845,7 +26200,7 @@ spawn_cap = 5,
 			from = "jolyne"
 		}, 
 		shared_setup_script = "jolyne_evolved", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { lightning_damage = true }, 
 		spawn_cap = 4, 
 		cost = 1600, 
 		primary_attack_no_upgrades = "stone_free:punch", 
@@ -25928,7 +26283,7 @@ spawn_cap = 5,
 		rarity = "Mythic", 
 		shiny = true,
 		animation_set = "pucci_whitesnake", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { light_damage = true }, 
 		spawn_cap = 3,
 		cost = 1753, 
 		primary_attack_no_upgrades = "whitesnake:punch", 
@@ -26032,7 +26387,7 @@ spawn_cap = 5,
 		name = "Priest (New Moon)", 
 		rarity = "Mythic", 
 		shiny = true,
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { light_damage = true }, 
 		spawn_cap = 3,
 		cost = 1753, 
 		primary_attack_no_upgrades = "cmoon:barrage", 
@@ -26468,7 +26823,7 @@ spawn_cap = 5,
 		 
 		 
 		animation_set = "ermes", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { light_damage = true }, 
 		spawn_cap = 5, 
 		cost = 1250, 
 		primary_attack_no_upgrades = "kiss:broom", 
@@ -26621,7 +26976,7 @@ spawn_cap = 5,
 			from = "ermes"
 		}, 
 		shared_setup_script = "ermes_evolved", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { light_damage = true }, 
 		spawn_cap = 5, 
 		cost = 1250, 
 		primary_attack_no_upgrades = "kiss:broom", 
@@ -27207,7 +27562,7 @@ spawn_cap = 5,
 		shiny = true, 
 		animation_set = "gin", 
 		limited = {}, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { lightning_damage = true }, 
 		spawn_cap = 4, 
 		cost = 1350, 
 		primary_attack_no_upgrades = "gin:pierce1", 
@@ -27636,7 +27991,7 @@ spawn_cap = 5,
 		evolved = {
 			from = "gin"
 		}, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { lightning_damage = true }, 
 		spawn_cap = 4, 
 		crit_chance = 0.5, 
 		cost = 1350, 
@@ -28135,7 +28490,7 @@ spawn_cap = 5,
 		spawn_cap = 1, 
 		upgrade = { {
 				cost = 5000, 
-				damage = 3520, 
+				damage = 3648, 
 				attack_cooldown = 7, 
 				range = 21
 			}, {
@@ -28169,7 +28524,7 @@ spawn_cap = 5,
 				range = 24
 			}, {
 				cost = 20000, 
-				damage = 11200, 
+				damage = 12480, 
 				attack_cooldown = 8, 
 				range = 24.5
 			}, {
@@ -28561,7 +28916,7 @@ spawn_cap = 5,
 		pet_animation_set = "default", 
 		cost = 700, 
 		primary_attack_no_upgrades = "zeke:rock_throw", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		hill_unit = true, 
 		damage = 30, 
 		health = 100, 
@@ -28620,7 +28975,7 @@ spawn_cap = 5,
 		speed = 15, 
 		animation_set = "default", 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { light_damage = true }, 
 		evolved = {
 			from = "eren", 
 			use_own_model = true
@@ -29666,52 +30021,52 @@ spawn_cap = 5,
 		cost = 800, 
 		shiny = true, 
 		primary_attack_no_upgrades = "magna:fireballs", 
-		damage = 90, 
+		damage = 112.5, 
 		attack_cooldown = 7, 
 		range = 15, 
 		spawn_cap = 4, 
 		upgrade = { {
 				cost = 1200, 
-				damage = 150, 
+				damage = 187.5, 
 				attack_cooldown = 7, 
 				range = 17
 			}, {
 				cost = 1600, 
-				damage = 250, 
+				damage = 312.5, 
 				attack_cooldown = 7, 
 				range = 18
 			}, {
 				cost = 1900, 
 				note = "+ Grand Slam", 
 				primary_attack = "magna:swing", 
-				damage = 300, 
+				damage = 375, 
 				attack_cooldown = 6.5, 
 				range = 20
 			}, {
 				cost = 2200, 
-				damage = 350, 
+				damage = 437.5, 
 				attack_cooldown = 6.5, 
 				range = 22
 			}, {
 				cost = 3000, 
-				damage = 450, 
+				damage = 562.5, 
 				attack_cooldown = 6.5, 
 				range = 23
 			}, {
 				cost = 3500, 
-				damage = 550, 
+				damage = 687.5, 
 				attack_cooldown = 6.5, 
 				range = 24
 			}, {
 				cost = 5000, 
 				note = "+ Maximum Firebomb", 
 				primary_attack = "magna:bomb", 
-				damage = 700, 
+				damage = 875, 
 				attack_cooldown = 6, 
 				range = 26
 			}, {
 				cost = 6000, 
-				damage = 900, 
+				damage = 1125, 
 				attack_cooldown = 6, 
 				range = 27
 			} }, 
@@ -29724,7 +30079,7 @@ spawn_cap = 5,
 	}, 
 	wendy = {
 		id = "wendy", 
-		name = "Wind Dragon", 
+		name = "Windsong", 
 		rarity = "Legendary", 
 
 
@@ -29737,7 +30092,7 @@ spawn_cap = 5,
 		cost = 800, 
 		shiny = true, 
 		primary_attack_no_upgrades = "wendy:throw", 
-		damage = 200, 
+		damage = 250, 
 		attack_cooldown = 15, 
 		range = 15, 
 		spawn_cap = "6 (Global)", 
@@ -29748,29 +30103,29 @@ spawn_cap = 5,
 		}, 
 		upgrade = { {
 				cost = 1200, 
-				damage = 400, 
+				damage = 500, 
 				attack_cooldown = 14
 			}, {
 				cost = 1750, 
-				damage = 700, 
+				damage = 937.5, 
 				attack_cooldown = 14
 			}, {
 				cost = 2500, 
-				damage = 1000, 
+				damage = 1250, 
 				attack_cooldown = 13
 			}, {
 				cost = 4000, 
 				note = "+ Sky Dragon's Roar", 
 				primary_attack = "wendy:beam", 
-				damage = 1000, 
+				damage = 1250, 
 				attack_cooldown = 12
 			}, {
 				cost = 6000, 
-				damage = 1800, 
+				damage = 2250, 
 				attack_cooldown = 11
 			}, {
 				cost = 8000, 
-				damage = 2500, 
+				damage = 3125, 
 				attack_cooldown = 10
 			} }, 
 		cooldown = 10, 
@@ -29911,44 +30266,44 @@ spawn_cap = 5,
 		_base_damage_type = "physical", _secondary_damage_types = { water_damage = true, },
 		primary_attack_no_upgrades = "grimmjow:cero_left", 
 		cost = 850, 
-		damage = 30, 
+		damage = 37.5, 
 		attack_cooldown = 8,
 		spawn_cap = 5,
 		upgrade = { {
 				cost = 1200, 
-				damage = 60, 
+				damage = 75, 
 				attack_cooldown = 7.5, 
 				range = 16.5
 			}, {
 				cost = 1600, 
-				damage = 100, 
+				damage = 125, 
 				attack_cooldown = 7, 
 				range = 17
 			}, {
 				cost = 2250, 
-				damage = 175, 
+				damage = 218.75, 
 				attack_cooldown = 7, 
 				range = 17.5
 			}, {
 				cost = 2500, 
-				damage = 250, 
+				damage = 312.5, 
 				attack_cooldown = 7, 
 				range = 18
 			}, {
 				note = "+ Blue Grand Cero", 
 				primary_attack = "grimmjow:grand_cero", 
 				cost = 4350, 
-				damage = 275, 
+				damage = 343.75, 
 				attack_cooldown = 6.5, 
 				range = 23
 			}, {
 				cost = 8000, 
-				damage = 325, 
+				damage = 406.25, 
 				attack_cooldown = 6.5, 
 				range = 25
 			}, {
 				cost = 12000, 
-				damage = 500, 
+				damage = 625, 
 				attack_cooldown = 6, 
 				range = 27
 			} }, 
@@ -29972,51 +30327,51 @@ spawn_cap = 5,
 		spawn_cap = 4, 
 		cost = 900, 
 		primary_attack_no_upgrades = "rukia:tsuki", 
-		damage = 100, 
+		damage = 125, 
 		attack_cooldown = 7, 
 		range = 12, 
 		upgrade = { {
 				cost = 1350, 
-				damage = 125, 
+				damage = 156.25, 
 				attack_cooldown = 7, 
 				range = 13
 			}, {
 				cost = 1700, 
-				damage = 150, 
+				damage = 187.5, 
 				attack_cooldown = 7, 
 				range = 15
 			}, {
 				note = "+ Second Dance: Hakuren", 
 				primary_attack = "rukia:juhaku", 
 				cost = 2150, 
-				damage = 175, 
+				damage = 218.75, 
 				attack_cooldown = 15, 
 				range = 20
 			}, {
 				cost = 2400, 
-				damage = 200, 
+				damage = 250, 
 				attack_cooldown = 15, 
 				range = 20
 			}, {
 				cost = 3100, 
-				damage = 250, 
+				damage = 312.5, 
 				attack_cooldown = 14, 
 				range = 20
 			}, {
 				cost = 3300, 
-				damage = 300, 
+				damage = 375, 
 				attack_cooldown = 14, 
 				range = 20
 			}, {
 				note = "+ Third Dance: Shirafune", 
 				primary_attack = "rukia:hakuren", 
 				cost = 5250, 
-				damage = 400, 
+				damage = 500, 
 				attack_cooldown = 13, 
 				range = 21
 			}, {
 				cost = 5500, 
-				damage = 500, 
+				damage = 625, 
 				attack_cooldown = 12, 
 				range = 22
 			} }, 
@@ -30128,9 +30483,7 @@ spawn_cap = 5,
 		rarity = "Mythic", 
 		shiny = true, 
 		_base_damage_type = "magic", 
-		_secondary_damage_types = {
-			dark_damage = true
-		}, 
+		_secondary_damage_types = { air_damage = true }, 
 		spawn_cap = 4, 
 		evolved = {
 			from = "ulquiorra", 
@@ -30574,49 +30927,49 @@ spawn_cap = 5,
 	},
 	byakuya = {
 		id = "byakuya", 
-		name = "Bakayua", 
+		name = "Lotus Samurai", 
 		rarity = "Epic", 
 		shiny = true, 
 
 
 		animation_set = "sword:1h", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { ice_damage = true }, 
 		cost = 550, 
 		shiny = true, 
 		primary_attack_no_upgrades = "byakuya:projectiles", 
-		damage = 10, 
+		damage = 15, 
 		attack_cooldown = 5, 
 		range = 15, 
 		upgrade = { {
 				cost = 650, 
-				damage = 20, 
+				damage = 30, 
 				attack_cooldown = 4.5, 
 				range = 16
 			}, {
 				cost = 700, 
-				damage = 25, 
+				damage = 37.5, 
 				attack_cooldown = 4, 
 				range = 17
 			}, {
 				cost = 850, 
-				damage = 30, 
+				damage = 45, 
 				attack_cooldown = 3.5, 
 				range = 18
 			}, {
 				cost = 1500, 
-				damage = 50, 
+				damage = 75, 
 				attack_cooldown = 3.5, 
 				range = 19
 			}, {
 				cost = 3000, 
 				note = "+ One Thousand Cherry Blossoms", 
 				primary_attack = "byakuya:bankai", 
-				damage = 80, 
+				damage = 120, 
 				attack_cooldown = 4, 
 				range = 22
 			}, {
 				cost = 4000, 
-				damage = 120, 
+				damage = 180, 
 				attack_cooldown = 4, 
 				range = 25
 			} }, 
@@ -30711,49 +31064,49 @@ spawn_cap = 5,
 		hill_unit = true, 
 		primary_attack_no_upgrades = "uryu:shot", 
 		cost = 1250, 
-		damage = 78, 
+		damage = 105, 
 		attack_cooldown = 6, 
 		range = 20, 
 		upgrade = { {
 				cost = 1500, 
-				damage = 130, 
+				damage = 176, 
 				attack_cooldown = 5.5, 
 				range = 20.5
 			}, {
 				cost = 2000, 
-				damage = 195, 
+				damage = 263, 
 				attack_cooldown = 5.5, 
 				range = 21
 			}, {
 				cost = 2500, 
-				damage = 260, 
+				damage = 351, 
 				attack_cooldown = 5, 
 				range = 22
 			}, {
 				cost = 3500, 
 				note = "+ Rain of Light", 
 				primary_attack = "uryu:volley", 
-				damage = 325, 
+				damage = 439, 
 				attack_cooldown = 5, 
 				range = 25
 			}, {
 				cost = 5000, 
-				damage = 455, 
+				damage = 614, 
 				attack_cooldown = 4.5, 
 				range = 27
 			}, {
 				cost = 6500, 
-				damage = 585, 
+				damage = 790, 
 				attack_cooldown = 4.5, 
 				range = 30
 			}, {
 				cost = 8000, 
-				damage = 715, 
+				damage = 965, 
 				attack_cooldown = 4, 
 				range = 35
 			}, {
 				cost = 9000, 
-				damage = 780, 
+				damage = 1053, 
 				attack_cooldown = 4, 
 				range = 40
 			} }, 
@@ -30819,44 +31172,44 @@ spawn_cap = 5,
 		crit_chance = 0.25, 
 		primary_attack_no_upgrades = "uryu:shot", 
 		cost = 1250, 
-		damage = 97.5, 
+		damage = 131.25, 
 		attack_cooldown = 6, 
 		range = 20, 
 		upgrade = { {
 				cost = 1500, 
-				damage = 162.5, 
+				damage = 220, 
 				attack_cooldown = 5.5, 
 				range = 20.5
 			}, {
 				cost = 2000, 
-				damage = 243.75, 
+				damage = 328.75, 
 				attack_cooldown = 5.5, 
 				range = 21
 			}, {
 				cost = 2500, 
-				damage = 325, 
+				damage = 438.75, 
 				attack_cooldown = 5, 
 				range = 22
 			}, {
 				cost = 3500, 
 				note = "+ Rain of Light", 
 				primary_attack = "uryu:volley", 
-				damage = 406.25, 
+				damage = 548.75, 
 				attack_cooldown = 5, 
 				range = 25
 			}, {
 				cost = 5000, 
-				damage = 568.75, 
+				damage = 767.5, 
 				attack_cooldown = 4.5, 
 				range = 27
 			}, {
 				cost = 6500, 
-				damage = 731.25, 
+				damage = 987.5, 
 				attack_cooldown = 4.5, 
 				range = 30
 			}, {
 				cost = 8000, 
-				damage = 893.75, 
+				damage = 1206.25, 
 				attack_cooldown = 4, 
 				range = 35
 			}, {
@@ -30866,12 +31219,12 @@ spawn_cap = 5,
 						id = "uryu:beam", 
 						priority = 0
 					} }, 
-				damage = 975, 
+				damage = 1316.25, 
 				attack_cooldown = 4, 
 				range = 40
 			}, {
 				cost = 10000, 
-				damage = 1137.5, 
+				damage = 1536.25, 
 				attack_cooldown = 3.5, 
 				range = 45
 			} }, 
@@ -30890,7 +31243,7 @@ spawn_cap = 5,
 
 
 		animation_set = "starrk", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { water_damage = true }, 
 		spawn_cap = 3, 
 		primary_attack_no_upgrades = "starrk:shoot", 
 		cost = 1600, 
@@ -30987,7 +31340,7 @@ spawn_cap = 5,
 		rarity = "Mythic", 
 		shiny = true, 
 		animation_set = "starrk", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { water_damage = true }, 
 		spawn_cap = 3, 
 		evolved = {
 			from = "starrk", 
@@ -31094,7 +31447,7 @@ spawn_cap = 5,
 
 
 		animation_set = "sword:1h", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { dark_damage = true }, 
 		spawn_cap = 3, 
 		cost = 1400, 
 		primary_attack_no_upgrades = "aizen:lightning", 
@@ -31192,7 +31545,7 @@ spawn_cap = 5,
 
 
 		animation_set = "sword:1h", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { dark_damage = true }, 
 		evolved = {
 			from = "aizen", 
 			use_own_model = true
@@ -31524,43 +31877,43 @@ spawn_cap = 5,
 	},
 	piccolo = {
 		id = "piccolo", 
-		name = "Piccoru", 
+		name = "Green Alien", 
 		rarity = "Epic", 
 		shiny = true, 
 
 		animation_set = "default", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { air_damage = true }, 
 		spawn_cap = 5, 
 		cost = 500, 
 		primary_attack_no_upgrades = "piccolo:special_beam_cannon", 
-		damage = 8, 
+		damage = 12, 
 		attack_cooldown = 10, 
 		range = 30, 
 		upgrade = { {
 				cost = 750, 
-				damage = 20, 
+				damage = 30, 
 				attack_cooldown = 10, 
 				range = 30
 			}, {
 				cost = 1100, 
-				damage = 25, 
+				damage = 37.5, 
 				attack_cooldown = 8, 
 				range = 35
 			}, {
 				cost = 1300, 
-				damage = 35, 
+				damage = 52.5, 
 				attack_cooldown = 8, 
 				range = 35
 			}, {
 				note = "+ Explosive Breath Cannon", 
 				primary_attack = "piccolo:mouth_beam", 
 				cost = 1750, 
-				damage = 45, 
+				damage = 67.5, 
 				attack_cooldown = 7, 
 				range = 40
 			}, {
 				cost = 2000, 
-				damage = 60, 
+				damage = 90, 
 				attack_cooldown = 6, 
 				range = 45
 			} }, 
@@ -31580,7 +31933,7 @@ spawn_cap = 5,
 		shiny = true, 
 
 		animation_set = "fly_1", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { light_damage = true }, 
 		spawn_cap = 5, 
 		shiny_animation_sets = {
 			pet = "frieza_pod", 
@@ -31588,35 +31941,35 @@ spawn_cap = 5,
 		}, 
 		primary_attack_no_upgrades = "frieza:death_beam", 
 		cost = 525, 
-		damage = 9, 
+		damage = 13.5, 
 		health = 100, 
 		attack_cooldown = 5, 
 		range = 15, 
 		upgrade = { {
 				cost = 1000, 
-				damage = 20, 
+				damage = 30, 
 				attack_cooldown = 4.5, 
 				range = 16
 			}, {
 				cost = 1550, 
-				damage = 35, 
+				damage = 52.5, 
 				attack_cooldown = 4, 
 				range = 17
 			}, {
 				cost = 1750, 
-				damage = 50, 
+				damage = 75, 
 				attack_cooldown = 4, 
 				range = 18
 			}, {
 				cost = 3250, 
 				note = "+ Death Ball", 
 				primary_attack = "frieza:ball", 
-				damage = 100, 
+				damage = 150, 
 				attack_cooldown = 8, 
 				range = 20
 			}, {
 				cost = 2000, 
-				damage = 125, 
+				damage = 187.5, 
 				attack_cooldown = 7, 
 				range = 22
 			} }, 
@@ -31647,34 +32000,34 @@ spawn_cap = 5,
 		spawn_cap = 5, 
 		cost = 525, 
 		primary_attack_no_upgrades = "zenitsu:lightning", 
-		damage = 15, 
+		damage = 22.5, 
 		attack_cooldown = 3, 
 		range = 15, 
 		upgrade = { {
 				cost = 400, 
-				damage = 25, 
+				damage = 37.5, 
 				attack_cooldown = 3, 
 				range = 16
 			}, {
 				cost = 500, 
-				damage = 30, 
+				damage = 45, 
 				attack_cooldown = 2.5, 
 				range = 17
 			}, {
 				cost = 600, 
-				damage = 40, 
+				damage = 60, 
 				attack_cooldown = 2.5, 
 				range = 18
 			}, {
 				cost = 3000, 
 				note = "+ Thunderclap and Flash", 
 				primary_attack = "zenitsu:lightning_2", 
-				damage = 55, 
+				damage = 82.5, 
 				attack_cooldown = 6, 
 				range = 20
 			}, {
 				cost = 5000, 
-				damage = 75, 
+				damage = 112.5, 
 				attack_cooldown = 4, 
 				range = 22
 			} }, 
@@ -31701,34 +32054,34 @@ spawn_cap = 5,
 		spawn_cap = 4, 
 		cost = 500, 
 		primary_attack_no_upgrades = "todoroki:ice", 
-		damage = 10, 
+		damage = 15, 
 		attack_cooldown = 5, 
 		range = 10, 
 		upgrade = { {
 				cost = 750, 
-				damage = 24, 
+				damage = 36, 
 				attack_cooldown = 5, 
 				range = 10
 			}, {
 				cost = 1250, 
-				damage = 37, 
+				damage = 55.5, 
 				attack_cooldown = 4.5, 
 				range = 11
 			}, {
 				cost = 1750, 
-				damage = 55, 
+				damage = 82.5, 
 				attack_cooldown = 4.5, 
 				range = 12
 			}, {
 				cost = 2250, 
-				damage = 75, 
+				damage = 112.5, 
 				attack_cooldown = 4, 
 				range = 12
 			}, {
 				cost = 3500, 
 				note = "+ Fire and Ice", 
 				primary_attack = "todoroki:ice_fire", 
-				damage = 100, 
+				damage = 150, 
 				attack_cooldown = 4, 
 				range = 13
 			} }, 
@@ -31752,34 +32105,34 @@ spawn_cap = 5,
 		spawn_cap = 6, 
 		cost = 575, 
 		primary_attack_no_upgrades = "ichigo_mask:cross", 
-		damage = 5, 
+		damage = 7.5, 
 		attack_cooldown = 5, 
 		range = 20, 
 		upgrade = { {
 				cost = 750, 
-				damage = 8, 
+				damage = 12, 
 				attack_cooldown = 4.5, 
 				range = 21
 			}, {
 				cost = 1150, 
-				damage = 14, 
+				damage = 21, 
 				attack_cooldown = 4.5, 
 				range = 22
 			}, {
 				cost = 1450, 
-				damage = 20, 
+				damage = 30, 
 				attack_cooldown = 4, 
 				range = 23
 			}, {
 				cost = 2500, 
 				note = "+ Getsuga Tensho", 
 				primary_attack = "ichigo_mask:slash", 
-				damage = 25, 
+				damage = 37.5, 
 				attack_cooldown = 4, 
 				range = 25
 			}, {
 				cost = 4000, 
-				damage = 30, 
+				damage = 45, 
 				attack_cooldown = 3, 
 				range = 30
 			} }, 
@@ -31805,39 +32158,39 @@ spawn_cap = 5,
 		spawn_cap = 5, 
 		cost = 525, 
 		primary_attack_no_upgrades = "killua:thunderbolt", 
-		damage = 8, 
+		damage = 12, 
 		attack_cooldown = 4, 
 		range = 10, 
 		upgrade = { {
 				cost = 750, 
-				damage = 15, 
+				damage = 22.5, 
 				attack_cooldown = 4, 
 				range = 11
 			}, {
 				cost = 1100, 
-				damage = 25, 
+				damage = 37.5, 
 				attack_cooldown = 3.5, 
 				range = 12
 			}, {
 				cost = 1450, 
-				damage = 40, 
+				damage = 60, 
 				attack_cooldown = 3.5, 
 				range = 13
 			}, {
 				cost = 1750, 
-				damage = 50, 
+				damage = 75, 
 				attack_cooldown = 3, 
 				range = 14
 			}, {
 				cost = 2500, 
 				note = "+ Godspeed", 
 				primary_attack = "killua:godspeed", 
-				damage = 70, 
+				damage = 105, 
 				attack_cooldown = 5, 
 				range = 20
 			}, {
 				cost = 3500, 
-				damage = 85, 
+				damage = 127.5, 
 				attack_cooldown = 4.5, 
 				range = 25
 			} }, 
@@ -31865,34 +32218,34 @@ spawn_cap = 5,
 		spawn_cap = 5, 
 		cost = 550, 
 		primary_attack_no_upgrades = "sasuke:chidori", 
-		damage = 7, 
+		damage = 10.5, 
 		attack_cooldown = 5, 
 		range = 12, 
 		upgrade = { {
 				cost = 750, 
-				damage = 16, 
+				damage = 24, 
 				attack_cooldown = 5, 
 				range = 13
 			}, {
 				cost = 1250, 
-				damage = 27, 
+				damage = 40.5, 
 				attack_cooldown = 4.5, 
 				range = 14
 			}, {
 				cost = 2000, 
-				damage = 45, 
+				damage = 67.5, 
 				attack_cooldown = 4.5, 
 				range = 15
 			}, {
 				cost = 3500, 
 				note = "+ Lightning Cutter", 
 				primary_attack = "kakashi:lightning", 
-				damage = 45, 
+				damage = 67.5, 
 				attack_cooldown = 4, 
 				range = 20
 			}, {
 				cost = 4500, 
-				damage = 55, 
+				damage = 82.5, 
 				attack_cooldown = 4, 
 				range = 25
 			} }, 
@@ -31911,38 +32264,38 @@ spawn_cap = 5,
 		speed = 15, 
 		health = 100, 
 		animation_set = "inosuke", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { lightning_damage = true }, 
 		spawn_cap = 6, 
 		cost = 550, 
 		primary_attack_no_upgrades = "inosuke:cross", 
-		damage = 17, 
+		damage = 25.5, 
 		attack_cooldown = 5, 
 		range = 8, 
 		upgrade = { {
 				cost = 750, 
-				damage = 40, 
+				damage = 60, 
 				attack_cooldown = 5, 
 				range = 8
 			}, {
 				cost = 1100, 
-				damage = 55, 
+				damage = 82.5, 
 				attack_cooldown = 4.5, 
 				range = 9
 			}, {
 				cost = 1500, 
-				damage = 75, 
+				damage = 112.5, 
 				attack_cooldown = 4.5, 
 				range = 10
 			}, {
 				cost = 2500, 
 				note = "+ Beast Spin", 
 				primary_attack = "inosuke:slashes", 
-				damage = 90, 
+				damage = 135, 
 				attack_cooldown = 4, 
 				range = 12
 			}, {
 				cost = 3250, 
-				damage = 105, 
+				damage = 157.5, 
 				attack_cooldown = 3.5, 
 				range = 13
 			} }, 
@@ -32006,49 +32359,49 @@ spawn_cap = 5,
 	}, 
 	overhaul = {
 		id = "overhaul", 
-		name = "Underhaul", 
+		name = "Restructure", 
 		rarity = "Epic", 
 		health = 5000, 
 		speed = 15, 
 		animation_set = "default", 
 		shiny = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { dark_damage = true }, 
 		spawn_cap = 5, 
 		cost = 525, 
 		primary_attack_no_upgrades = "overhaul:deconstruct", 
-		damage = 15, 
+		damage = 22.5, 
 		attack_cooldown = 3, 
 		range = 15, 
 		upgrade = { {
 				cost = 550, 
-				damage = 30, 
+				damage = 45, 
 				attack_cooldown = 3, 
 				range = 16
 			}, {
 				cost = 650, 
-				damage = 37, 
+				damage = 55.5, 
 				attack_cooldown = 2.5, 
 				range = 17
 			}, {
 				cost = 1250, 
-				damage = 60, 
+				damage = 90, 
 				attack_cooldown = 2.5, 
 				range = 18
 			}, {
 				cost = 1550, 
-				damage = 70, 
+				damage = 105, 
 				attack_cooldown = 2, 
 				range = 19
 			}, {
 				cost = 3500, 
 				note = "+ Reassemble", 
 				primary_attack = "overhaul:spikes", 
-				damage = 70, 
+				damage = 105, 
 				attack_cooldown = 5, 
 				range = 22
 			}, {
 				cost = 3000, 
-				damage = 80, 
+				damage = 120, 
 				attack_cooldown = 4.5, 
 				range = 25
 			} }, 
@@ -32420,7 +32773,7 @@ spawn_cap = 5,
 	}, 
 	gajeel = {
 		id = "gajeel", 
-		name = "Gajoze", 
+		name = "Blacksteel", 
 		rarity = "Legendary", 
 		shiny = true, 
 		animation_set = "gajeel", 
@@ -32479,7 +32832,7 @@ spawn_cap = 5,
 	}, 
 	juvia = {
 		id = "juvia", 
-		name = "Juvy", 
+		name = "Jane", 
 		rarity = "Legendary", 
 		shiny = true, 
 		animation_set = "juvia", 
@@ -32922,7 +33275,7 @@ spawn_cap = 5,
 	}, 
 	erza_samurai = {
 		id = "erza_samurai", 
-		name = "Elize (True Heart)", 
+		name = "Elize (True Soul)", 
 		rarity = "Mythic", 
 		shiny = true, 
 		animation_set = "erza_samurai", 
@@ -33173,11 +33526,7 @@ spawn_cap = 5,
 
 		animation_set = "lucy", 
 		_base_damage_type = "magic", 
-		_show_secondary_damage_types = {
-			physical = true, 
-			water_damage = true, 
-			light_damage = true
-		}, 
+		_show_secondary_damage_types = { light_damage = true }, 
 		unsellable = true, 
 		limited = {}, 
 		show_custom_unique_info = true, 
@@ -33284,11 +33633,7 @@ spawn_cap = 5,
 
 		animation_set = "lucy", 
 		_base_damage_type = "magic", 
-		_show_secondary_damage_types = {
-			physical = true, 
-			water_damage = true, 
-			light_damage = true
-		}, 
+		_show_secondary_damage_types = { light_damage = true }, 
 		unsellable = true, 
 		limited = {}, 
 		show_custom_unique_info = true, 
@@ -33451,7 +33796,7 @@ spawn_cap = 5,
 
 
 		animation_set = "gildarts", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		cost = 1500, 
 		primary_attack_no_upgrades = "gildarts:punch", 
 		damage = 150, 
@@ -33549,7 +33894,7 @@ spawn_cap = 5,
 
 
 		animation_set = "gildarts", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		evolved = {
 			from = "gildarts", 
 			use_own_model = true
@@ -33626,7 +33971,7 @@ spawn_cap = 5,
 	},
 	luffy_nightmare = {
 		id = "luffy_nightmare", 
-		name = "Nightmare Joykid", 
+		name = "Nightmare Joyo", 
 		rarity = "Legendary", 
 		shiny = true, 
 		animation_set = "luffy_nightmare", 
@@ -33696,7 +34041,7 @@ spawn_cap = 5,
 
 
 		animation_set = "perona", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { ice_damage = true }, 
 		limited = {}, 
 		hide_from_banner = true, 
 		hill_unit = true, 
@@ -33788,7 +34133,7 @@ spawn_cap = 5,
 		rarity = "Mythic", 
 		shiny = true, 
 		animation_set = "perona", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { ice_damage = true }, 
 		limited = {}, 
 		hide_from_banner = true, 
 		hill_unit = true, 
@@ -33960,7 +34305,7 @@ spawn_cap = 5,
 
 
 		animation_set = "brook", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		limited = {}, 
 		hide_from_banner = true, 
 		evolved = {
@@ -34471,7 +34816,7 @@ spawn_cap = 5,
 		speed = 15, 
 		health = 100, 
 		animation_set = "default", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { air_damage = true }, 
 		spawn_cap = 5, 
 		cost = 750, 
 		primary_attack_no_upgrades = "gon:scissors", 
@@ -34557,7 +34902,7 @@ spawn_cap = 5,
 		speed = 15, 
 		health = 100, 
 		animation_set = "meruem", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		spawn_cap = 4, 
 		cost = 1300, 
 		primary_attack_no_upgrades = "meruem:summersault", 
@@ -34653,7 +34998,7 @@ spawn_cap = 5,
 		speed = 15, 
 		health = 100, 
 		animation_set = "meruem_evolved", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true }, 
 		evolved = {
 			from = "meruem", 
 			use_own_model = true
@@ -34724,7 +35069,7 @@ spawn_cap = 5,
 		health = 100, 
 		animation_set = "pitou", 
 		passive_accessory_anim = "pitou_tail", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { water_damage = true }, 
 		spawn_cap = 4, 
 		cost = 1350, 
 		primary_attack_no_upgrades = "pitou:dash_slash", 
@@ -35079,7 +35424,7 @@ spawn_cap = 5,
 		speed = 15, 
 		health = 100, 
 		animation_set = "gon_adult", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { air_damage = true }, 
 		cost = 1750, 
 		primary_attack_no_upgrades = "gon_adult:single_smash", 
 		damage = 500, 
@@ -35125,7 +35470,7 @@ spawn_cap = 5,
 				range = 28
 			}, {
 				cost = 12500, 
-				damage = 6500, 
+				damage = 7500, 
 				attack_cooldown = 15, 
 				range = 30
 			} }, 
@@ -35175,7 +35520,7 @@ spawn_cap = 5,
 		speed = 15, 
 		health = 100, 
 		animation_set = "gon_adult", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { air_damage = true }, 
 		cost = 1750, 
 		primary_attack_no_upgrades = "gon_adult:single_smash", 
 		damage = 750, 
@@ -35421,14 +35766,14 @@ spawn_cap = 5,
 	}, 
 	yuta = {
 		id = "yuta", 
-		name = "Mimic Sorcerer", 
+		name = "Sora", 
 		rarity = "Mythic", 
 		shiny = true, 
 		animation_set = "yuta", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { ice_damage = true }, 
 		cost = 1400, 
 		primary_attack_no_upgrades = "yuta:slash", 
-		damage = 120, 
+		damage = 150, 
 		attack_cooldown = 6, 
 		range = 17, 
 		spawn_cap = 3, 
@@ -35441,12 +35786,12 @@ spawn_cap = 5,
 				cost = 2800, 
 				note = "+ Black Flash Punch", 
 				primary_attack = "yuta:flash", 
-				damage = 562.5, 
+				damage = 563, 
 				attack_cooldown = 5.5, 
 				range = 18
 			}, {
 				cost = 3500, 
-				damage = 812.5, 
+				damage = 813, 
 				attack_cooldown = 5, 
 				range = 19
 			}, {
@@ -35512,13 +35857,13 @@ spawn_cap = 5,
 	}, 
 	yuta_evolved = {
 		id = "yuta_evolved", 
-		name = "Mimic Sorcerer (Cursed Child)", 
+		name = "Sora (Phantom Air)", 
 		rarity = "Mythic", 
 		shiny = true, 
 
 
 		animation_set = "yuta", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { ice_damage = true }, 
 		evolved = {
 			from = "yuta", 
 			use_own_model = true
@@ -35541,12 +35886,12 @@ spawn_cap = 5,
 				cost = 2800, 
 				note = "+ Black Flash Punch", 
 				primary_attack = "yuta:flash", 
-				damage = 843.75, 
+				damage = 844.5, 
 				attack_cooldown = 5.5, 
 				range = 18
 			}, {
 				cost = 3500, 
-				damage = 1218.75, 
+				damage = 1219.5, 
 				attack_cooldown = 5, 
 				range = 19
 			}, {
@@ -35598,7 +35943,7 @@ spawn_cap = 5,
 	}, 
 	itadori = {
 		id = "itadori", 
-		name = "Itukoda", 
+		name = "Ian", 
 		rarity = "Mythic", 
 		shiny = true, 
 
@@ -35691,7 +36036,7 @@ spawn_cap = 5,
 	}, 
 	sukuna = {
 		id = "sukuna", 
-		name = "Cursed King", 
+		name = "Cursed Lord", 
 		rarity = "Mythic", 
 		shiny = true, 
 		animation_set = "sukuna", 
@@ -35713,7 +36058,7 @@ spawn_cap = 5,
 				range = 19
 			}, {
 				cost = 3000, 
-				damage = 1075, 
+				damage = 1125, 
 				attack_cooldown = 6.5, 
 				range = 19.5
 			}, {
@@ -36064,7 +36409,7 @@ spawn_cap = 5,
 		rarity = "Secret", 
 		shiny = true, 
 		animation_set = "kento", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { water_damage = true }, 
 		evolved = {
 			from = "kento"
 		}, 
@@ -36150,7 +36495,7 @@ spawn_cap = 5,
 		rarity = "Legendary", 
 		shiny = true, 
 		animation_set = "nobara", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { water_damage = true }, 
 		hill_unit = true, 
 		cost = 800, 
 		primary_attack_no_upgrades = "nobara:nail", 
@@ -36213,7 +36558,7 @@ spawn_cap = 5,
 
 
 		animation_set = "toge", 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { light_damage = true }, 
 		cost = 850, 
 		primary_attack_no_upgrades = "toge:shout_explode", 
 		damage = 100, 
@@ -36462,9 +36807,7 @@ spawn_cap = 5,
 		animation_set = "default", 
 		hide_from_banner = true, 
 		_base_damage_type = "magic", 
-		_secondary_damage_types = {
-			fire_damage = true
-		}, 
+		_secondary_damage_types = { water_damage = true }, 
 		special_note = "[Limited] - Obtained by achieving a top 25 infinite run in Update 1-2", 
 		special_note_shiny = "[Limited] - Obtained by achieving a top 10 infinite run in Update 1-2", 
 		spawn_cap = 5, 
@@ -36531,14 +36874,14 @@ spawn_cap = 5,
 	}, 
 	future_gohan = {
 		id = "future_gohan", 
-		name = "Future Guhon", 
+		name = "Future Savior", 
 		rarity = "Exclusive", 
 		health = 2000, 
 		speed = 15, 
 		shiny = true, 
 		animation_set = "default", 
 		hide_from_banner = true, 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { water_damage = true }, 
 		special_note = "[Limited] - Obtained by achieving a top 25 infinite run in Week 1", 
 		special_note_shiny = "[Limited] - Obtained by achieving a top 10 infinite run in Week 1", 
 		blessing = {
@@ -36615,7 +36958,7 @@ spawn_cap = 5,
 		shiny = true, 
 		animation_set = "default", 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { ice_damage = true }, 
 		hill_unit = true, 
 		special_note = "[Limited] - Obtained by achieving a top 25 infinite run in Update 3-4", 
 		special_note_shiny = "[Limited] - Obtained by achieving a top 10 infinite run in Update 3-4", 
@@ -36683,14 +37026,14 @@ spawn_cap = 5,
 	}, 
 	kuma_unit = {
 		id = "kuma_unit", 
-		name = "Komo", 
+		name = "Panda", 
 		rarity = "Exclusive", 
 		health = 2000, 
 		speed = 15, 
 		shiny = true, 
 		animation_set = "default", 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { lightning_damage = true }, 
 		special_note = "[Limited] - Obtained by achieving a top 25 infinite run by Update 7", 
 		special_note_shiny = "[Limited] - Obtained by achieving a top 10 infinite run by Update 7", 
 		blessing = {
@@ -36764,7 +37107,7 @@ spawn_cap = 5,
 		shiny = true, 
 		animation_set = "tengen", 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { ice_damage = true }, 
 		special_note = "[Limited] - Obtained by reaching Room 100 in Update 6", 
 		special_note_shiny = "[Limited] - Obtained by reaching a rank of Master or higher in Update 6", 
 		blessing = {
@@ -36831,7 +37174,7 @@ spawn_cap = 5,
 	},
 	pain = {
 		id = "pain", 
-		name = "Agony", 
+		name = "Raukai", 
 		shiny = true, 
 		rarity = "Legendary", 
 		animation_set = "naruto", 
@@ -36841,43 +37184,43 @@ spawn_cap = 5,
 		cooldown = 10, 
 		primary_attack_no_upgrades = "pain:meteor", 
 		attack_cooldown = 10, 
-		damage = 35, 
+		damage = 43.75, 
 		range = 10, 
 		upgrade = { {
 				cost = 1150, 
-				damage = 70, 
+				damage = 87.5, 
 				attack_cooldown = 9, 
 				range = 11
 			}, {
 				cost = 1250, 
-				damage = 100, 
+				damage = 125, 
 				attack_cooldown = 8.5, 
 				range = 12
 			}, {
 				cost = 1500, 
-				damage = 125, 
+				damage = 156.25, 
 				attack_cooldown = 8, 
 				range = 13
 			}, {
 				cost = 2500, 
-				damage = 150, 
+				damage = 187.5, 
 				attack_cooldown = 7, 
 				range = 14
 			}, {
 				note = "+ Almighty Push", 
 				primary_attack = "pain:almighty_push", 
 				cost = 6000, 
-				damage = 200, 
+				damage = 250, 
 				attack_cooldown = 6.5, 
 				range = 16
 			}, {
 				cost = 7500, 
-				damage = 225, 
+				damage = 281.25, 
 				attack_cooldown = 6, 
 				range = 17
 			}, {
 				cost = 8500, 
-				damage = 300, 
+				damage = 375, 
 				attack_cooldown = 6, 
 				range = 18.5
 			} }, 
@@ -36892,7 +37235,7 @@ spawn_cap = 5,
 		name = "Usurper", 
 		spawn_unit = true, 
 		unsellable = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { light_damage = true }, 
 		rarity = "Legendary", 
 		shiny = true, 
 
@@ -37029,38 +37372,38 @@ spawn_cap = 5,
 		cooldown = 10, 
 		primary_attack_no_upgrades = "gold_experience:frog_throw_2", 
 		attack_cooldown = 7, 
-		damage = 60, 
+		damage = 75, 
 		range = 9, 
 		upgrade = { {
 				cost = 1200, 
-				damage = 120, 
+				damage = 150, 
 				attack_cooldown = 6, 
 				range = 9.5
 			}, {
 				cost = 1750, 
-				damage = 175, 
+				damage = 218.75, 
 				attack_cooldown = 5, 
 				range = 10
 			}, {
 				cost = 2200, 
-				damage = 245, 
+				damage = 306.25, 
 				attack_cooldown = 5, 
 				range = 11.5
 			}, {
 				cost = 2750, 
-				damage = 300, 
+				damage = 375, 
 				attack_cooldown = 4.5, 
 				range = 12
 			}, {
 				note = "+ Life, spring forth!", 
 				primary_attack = "gold_experience:tree", 
 				cost = 6000, 
-				damage = 350, 
+				damage = 437.5, 
 				attack_cooldown = 4.5, 
 				range = 15
 			}, {
 				cost = 6500, 
-				damage = 400, 
+				damage = 500, 
 				attack_cooldown = 4.5, 
 				range = 17
 			} }, 
@@ -37090,42 +37433,42 @@ spawn_cap = 5,
 		range = 15, 
 		primary_attack_no_upgrades = "dabi:fire_punch", 
 		attack_cooldown = 7, 
-		damage = 25, 
+		damage = 31.25, 
 		upgrade = { {
 				cost = 1250, 
-				damage = 50, 
+				damage = 62.5, 
 				attack_cooldown = 6, 
 				range = 17
 			}, {
 				cost = 1700, 
-				damage = 65, 
+				damage = 81.25, 
 				attack_cooldown = 5, 
 				range = 18
 			}, {
 				cost = 2200, 
-				damage = 100, 
+				damage = 125, 
 				attack_cooldown = 5, 
 				range = 19
 			}, {
 				cost = 2500, 
-				damage = 125, 
+				damage = 156.25, 
 				attack_cooldown = 4.5, 
 				range = 20
 			}, {
 				note = "+ Cremation", 
 				primary_attack = "dabi:cremation", 
 				cost = 4000, 
-				damage = 225, 
+				damage = 281.25, 
 				attack_cooldown = 8.5, 
 				range = 22
 			}, {
 				cost = 8500, 
-				damage = 275, 
+				damage = 343.75, 
 				attack_cooldown = 8, 
 				range = 24
 			}, {
 				cost = 12500, 
-				damage = 400, 
+				damage = 500, 
 				attack_cooldown = 7, 
 				range = 26
 			} }, 
@@ -37150,37 +37493,37 @@ spawn_cap = 5,
 		spawn_cap = 5, 
 		primary_attack_no_upgrades = "goku_ssb:kamehameha", 
 		attack_cooldown = 10, 
-		damage = 25, 
+		damage = 31.25, 
 		upgrade = { {
 				cost = 1100, 
-				damage = 50, 
+				damage = 62.5, 
 				attack_cooldown = 9.5, 
 				range = 15.5
 			}, {
 				cost = 1500, 
-				damage = 75, 
+				damage = 93.75, 
 				attack_cooldown = 9.5, 
 				range = 16
 			}, {
 				cost = 3000, 
-				damage = 140, 
+				damage = 175, 
 				attack_cooldown = 9, 
 				range = 16.5
 			}, {
 				note = "+ Kaio-ken x20", 
 				primary_attack = "goku_ssb:kamehameha_kaio", 
 				cost = 5500, 
-				damage = 225, 
+				damage = 281.25, 
 				attack_cooldown = 8, 
 				range = 20
 			}, {
 				cost = 7500, 
-				damage = 350, 
+				damage = 437.5, 
 				attack_cooldown = 8, 
 				range = 22
 			}, {
 				cost = 9000, 
-				damage = 500, 
+				damage = 625, 
 				attack_cooldown = 7, 
 				range = 24
 			} }, 
@@ -37250,14 +37593,14 @@ spawn_cap = 5,
 	},
 	luffy_marineford = {
 		id = "luffy_marineford", 
-		name = "Joykid  (Navy Bay)", 
+		name = "Joyo (Navy Bay)", 
 		rarity = "Epic", 
 		shiny = false, 
 		hide_from_banner = true, 
 		health = 100, 
 
 		animation_set = "default", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true }, 
 		limited = {}, 
 		spawn_cap = 5, 
 		cost = 525, 
@@ -37311,39 +37654,39 @@ spawn_cap = 5,
 		_base_damage_type = "physical", _secondary_damage_types = { water_damage = true, },
 		cost = 525, 
 		primary_attack_no_upgrades = "law:shot", 
-		damage = 20, 
+		damage = 30, 
 		attack_cooldown = 4, 
 		range = 15, 
 		upgrade = { {
 				cost = 650, 
-				damage = 42, 
+				damage = 63, 
 				attack_cooldown = 4, 
 				range = 16
 			}, {
 				cost = 800, 
-				damage = 70, 
+				damage = 105, 
 				attack_cooldown = 4, 
 				range = 17
 			}, {
 				cost = 1300, 
-				damage = 95, 
+				damage = 142.5, 
 				attack_cooldown = 3.5, 
 				range = 18
 			}, {
 				cost = 2100, 
-				damage = 150, 
+				damage = 225, 
 				attack_cooldown = 3.5, 
 				range = 19
 			}, {
 				cost = 2750, 
 				note = "+ Gamma Knife", 
 				primary_attack = "law:gamma", 
-				damage = 225, 
+				damage = 337.5, 
 				attack_cooldown = 3.5, 
 				range = 20
 			}, {
 				cost = 3500, 
-				damage = 250, 
+				damage = 375, 
 				attack_cooldown = 3, 
 				range = 25
 			} }, 
@@ -37446,46 +37789,46 @@ spawn_cap = 5,
 		animation_set = "default", 
 		cost = 550, 
 		primary_attack_no_upgrades = "crocodile:spikes", 
-		damage = 10, 
+		damage = 15, 
 		attack_cooldown = 8, 
 		range = 19, 
 		upgrade = { {
 				cost = 1000, 
-				damage = 25, 
+				damage = 37.5, 
 				attack_cooldown = 8, 
 				range = 20
 			}, {
 				cost = 1250, 
-				damage = 37, 
+				damage = 55.5, 
 				attack_cooldown = 7.5, 
 				range = 21
 			}, {
 				note = "+ Pesado", 
 				primary_attack = "crocodile:throw_explosion", 
 				cost = 1500, 
-				damage = 55, 
+				damage = 82.5, 
 				attack_cooldown = 7, 
 				range = 21.5
 			}, {
 				cost = 2000, 
-				damage = 75, 
+				damage = 112.5, 
 				attack_cooldown = 6.5, 
 				range = 22
 			}, {
 				cost = 2500, 
-				damage = 90, 
+				damage = 135, 
 				attack_cooldown = 6, 
 				range = 22
 			}, {
 				note = "+ Sables", 
 				primary_attack = "crocodile:tornado", 
 				cost = 3000, 
-				damage = 150, 
+				damage = 225, 
 				attack_cooldown = 6.5, 
 				range = 22.5
 			}, {
 				cost = 3500, 
-				damage = 200, 
+				damage = 300, 
 				attack_cooldown = 6, 
 				range = 23
 			} }, 
@@ -37515,42 +37858,42 @@ spawn_cap = 5,
 		spawn_cap = 5, 
 		primary_attack_no_upgrades = "blackbeard:liberation", 
 		attack_cooldown = 8, 
-		damage = 30, 
+		damage = 37.5, 
 		upgrade = { {
 				cost = 1250, 
-				damage = 60, 
+				damage = 75, 
 				attack_cooldown = 7, 
 				range = 14
 			}, {
 				cost = 1500, 
-				damage = 80, 
+				damage = 100, 
 				attack_cooldown = 6.5, 
 				range = 15
 			}, {
 				cost = 2250, 
-				damage = 125, 
+				damage = 156.25, 
 				attack_cooldown = 6.5, 
 				range = 16
 			}, {
 				note = "+ Black Hole", 
 				primary_attack = "blackbeard:black_hole", 
 				cost = 5000, 
-				damage = 150, 
+				damage = 187.5, 
 				attack_cooldown = 6, 
 				range = 16
 			}, {
 				cost = 6500, 
-				damage = 200, 
+				damage = 250, 
 				attack_cooldown = 6, 
 				range = 16.5
 			}, {
 				cost = 7000, 
-				damage = 200, 
+				damage = 250, 
 				attack_cooldown = 5.5, 
 				range = 17
 			}, {
 				cost = 8000, 
-				damage = 250, 
+				damage = 312.5, 
 				attack_cooldown = 5, 
 				range = 17.5
 			} }, 
@@ -37565,7 +37908,7 @@ spawn_cap = 5,
 	}, 
 	mihawk = {
 		id = "mihawk", 
-		name = "Zorrawk", 
+		name = "Zenith", 
 		rarity = "Legendary", 
 		shiny = true, 
 		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true, },
@@ -37574,34 +37917,34 @@ spawn_cap = 5,
 		animation_set = "sword:1h_long", 
 		cost = 825, 
 		primary_attack_no_upgrades = "mihawk:rush", 
-		damage = 50, 
+		damage = 62.5, 
 		attack_cooldown = 6, 
 		range = 12, 
 		upgrade = { {
 				cost = 600, 
-				damage = 75, 
+				damage = 93.75, 
 				attack_cooldown = 6, 
 				range = 13
 			}, {
 				cost = 750, 
-				damage = 90, 
+				damage = 112.5, 
 				attack_cooldown = 5, 
 				range = 14
 			}, {
 				cost = 1250, 
-				damage = 130, 
+				damage = 162.5, 
 				attack_cooldown = 4, 
 				range = 15
 			}, {
 				note = "+ Yoru Slash", 
 				primary_attack = "mihawk:slash", 
 				cost = 7000, 
-				damage = 170, 
+				damage = 212.5, 
 				attack_cooldown = 5, 
 				range = 30
 			}, {
 				cost = 8000, 
-				damage = 250, 
+				damage = 312.5, 
 				attack_cooldown = 5, 
 				range = 35
 			} }, 
@@ -37617,7 +37960,7 @@ spawn_cap = 5,
 	}, 
 	kizaru_unit = {
 		id = "kizaru_unit", 
-		name = "Light Admiral", 
+		name = "Zap", 
 		rarity = "Legendary", 
 		shiny = true, 
 		hill_unit = true, 
@@ -37630,34 +37973,34 @@ spawn_cap = 5,
 		animation_set = "default", 
 		cost = 750, 
 		primary_attack_no_upgrades = "kizaru_unit:barrage", 
-		damage = 25, 
+		damage = 31.25, 
 		attack_cooldown = 6, 
 		range = 12, 
 		upgrade = { {
 				cost = 1500, 
-				damage = 50, 
+				damage = 62.5, 
 				attack_cooldown = 6, 
 				range = 13
 			}, {
 				cost = 2500, 
-				damage = 100, 
+				damage = 125, 
 				attack_cooldown = 5, 
 				range = 14
 			}, {
 				cost = 3500, 
-				damage = 200, 
+				damage = 250, 
 				attack_cooldown = 5, 
 				range = 15
 			}, {
 				note = "+ Mirror Kick", 
 				primary_attack = "kizaru:kick", 
 				cost = 5000, 
-				damage = 250, 
+				damage = 312.5, 
 				attack_cooldown = 4.5, 
 				range = 20
 			}, {
 				cost = 7500, 
-				damage = 300, 
+				damage = 375, 
 				attack_cooldown = 4, 
 				range = 25
 			} }, 
@@ -37676,7 +38019,7 @@ spawn_cap = 5,
 
 		health = 100, 
 		animation_set = "whitebeard", 
-		_base_damage_type = "physical",
+		_base_damage_type = "physical", _secondary_damage_types = { water_damage = true },
 		cost = 1750, 
 		primary_attack_no_upgrades = "whitebeard:slash", 
 		damage = 225, 
@@ -37953,7 +38296,7 @@ spawn_cap = 5,
 	}, 
 	akainu_evolved = {
 		id = "akainu_evolved", 
-		name = "Fleet Admiral Magma", 
+		name = "Captain Magma", 
 		rarity = "Mythic", 
 		shiny = true, 
 
@@ -37974,7 +38317,7 @@ spawn_cap = 5,
 		range = 20, 
 		upgrade = { {
 				cost = 1500, 
-				damage = 750, 
+				damage = 650, 
 				attack_cooldown = 8, 
 				range = 20.5
 			}, {
@@ -37996,7 +38339,7 @@ spawn_cap = 5,
 				range = 23
 			}, {
 				cost = 5000, 
-				damage = 1400, 
+				damage = 1560, 
 				attack_cooldown = 6, 
 				range = 24
 			}, {
@@ -38039,7 +38382,7 @@ spawn_cap = 5,
 		shiny = true, 
 		animation_set = "shanks", 
 		spawn_cap = 3, 
-		_base_damage_type = "physical",
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true },
 		gone_parts = { "Left Arm" }, 
 		primary_attack_no_upgrades = "shanks:slashes", 
 		cost = 1500, 
@@ -38135,7 +38478,7 @@ spawn_cap = 5,
 		shiny = true, 
 
 		animation_set = "shanks", 
-		_base_damage_type = "physical",
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true },
 		spawn_cap = 3, 
 		gone_parts = { "Left Arm" }, 
 		evolved = {
@@ -38214,60 +38557,58 @@ spawn_cap = 5,
 		rarity = "Mythic", 
 		shiny = true, 
 		_base_damage_type = "physical", 
-		_show_secondary_damage_types = {
-			fire_damage = true
-		}, 
+		_show_secondary_damage_types = { ice_damage = true }, 
 		spawn_cap = 4, 
 
 		health = 100, 
 		animation_set = "default", 
-		cost = 1400, 
+		cost = 1200, 
 		primary_attack_no_upgrades = "katakuri:donut", 
-		damage = 120, 
-		attack_cooldown = 7, 
-		range = 16, 
+		damage = 40, 
+		attack_cooldown = 7.5, 
+		range = 18, 
 		upgrade = { {
 				cost = 2100, 
-				damage = 360, 
+				damage = 120, 
 				attack_cooldown = 7, 
-				range = 17
+				range = 18.5
 			}, {
 				cost = 2750, 
-				damage = 600, 
+				damage = 200, 
 				attack_cooldown = 6.5, 
-				range = 18
+				range = 19
 			}, {
 				note = "+ Fire Mochi", 
 				primary_attack = "katakuri:fire_mochi", 
 				cost = 3500, 
-				damage = 900, 
+				damage = 300, 
 				attack_cooldown = 6.5, 
 				range = 20
 			}, {
 				cost = 4750, 
-				damage = 1050, 
+				damage = 350, 
 				attack_cooldown = 6, 
 				range = 21
 			}, {
 				cost = 5250, 
-				damage = 1200, 
+				damage = 400, 
 				attack_cooldown = 6, 
 				range = 22
 			}, {
 				cost = 7000, 
-				damage = 1350, 
+				damage = 450, 
 				attack_cooldown = 6, 
 				range = 22
 			}, {
 				note = "+ Mochi Barrage", 
 				primary_attack = "katakuri:mochi_barrage", 
 				cost = 9000, 
-				damage = 1650, 
+				damage = 550, 
 				attack_cooldown = 7, 
 				range = 23
 			}, {
 				cost = 12000, 
-				damage = 1800, 
+				damage = 600, 
 				attack_cooldown = 6.5, 
 				range = 25
 			} }, 
@@ -38317,9 +38658,7 @@ spawn_cap = 5,
 		rarity = "Mythic", 
 		shiny = true, 
 		_base_damage_type = "physical", 
-		_show_secondary_damage_types = {
-			fire_damage = true
-		}, 
+		_show_secondary_damage_types = { ice_damage = true }, 
 		spawn_cap = 4, 
 
 		health = 100, 
@@ -38327,21 +38666,21 @@ spawn_cap = 5,
 		evolved = {
 			from = "katakuri"
 		}, 
-		cost = 1400, 
+		cost = 1200, 
 		primary_attack_no_upgrades = "katakuri:donut_evolved", 
 		damage = 150, 
-		attack_cooldown = 7, 
-		range = 16, 
+		attack_cooldown = 7.5, 
+		range = 18, 
 		upgrade = { {
 				cost = 2100, 
 				damage = 450, 
 				attack_cooldown = 7, 
-				range = 17
+				range = 18.5
 			}, {
 				cost = 2750, 
 				damage = 750, 
 				attack_cooldown = 6.5, 
-				range = 18
+				range = 19
 			}, {
 				note = "+ Fire Mochi", 
 				primary_attack = "katakuri:fire_mochi_evolved", 
@@ -38630,7 +38969,7 @@ spawn_cap = 5,
 		health = 5000, 
 		speed = 15, 
 		animation_set = "3dmg", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true }, 
 		spawn_cap = 6, 
 		cost = 1500, 
 		primary_attack_no_upgrades = "levi:slashes_1", 
@@ -38723,7 +39062,7 @@ spawn_cap = 5,
 		animation_set = "3dmg", 
 		crit_chance = 0.5, 
 		crit_damage = 2, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true }, 
 		spawn_cap = 6, 
 		evolved = {
 			from = "levi"
@@ -38786,13 +39125,13 @@ spawn_cap = 5,
 	}, 
 	lelouch = {
 		id = "lelouch", 
-		name = "Lulu", 
+		name = "Phantom King", 
 		rarity = "Secret", 
 		shiny = true, 
 		speed = 15, 
 		animation_set = "lelouch", 
 		_show_secret_message = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { dark_damage = true }, 
 		unsellable = true, 
 		spawn_cap = 1, 
 		spawn_unit = true, 
@@ -38884,12 +39223,12 @@ spawn_cap = 5,
 	}, 
 	lelouch_evolved = {
 		id = "lelouch_evolved", 
-		name = "Lulu (Emperor)", 
+		name = "Phantom King (Emperor)", 
 		rarity = "Secret", 
 		shiny = true, 
 		speed = 15, 
 		animation_set = "lelouch", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { dark_damage = true }, 
 		spawn_cap = 1, 
 		evolved = {
 			from = "lelouch"
@@ -39011,13 +39350,13 @@ spawn_cap = 5,
 	},
 	naruto_pts = {
 		id = "naruto_pts", 
-		name = "Fox Ninja (Demon Cloak)", 
+		name = "Senkuro (Hellshroud)", 
 		rarity = "Legendary", 
 		shiny = true, 
 		hide_from_banner = true, 
 		health = 100, 
 		animation_set = "naruto_pts", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true }, 
 		spawn_cap = 5, 
 		cost = 850, 
 		primary_attack_no_upgrades = "naruto_pts:rasengan", 
@@ -39103,11 +39442,11 @@ spawn_cap = 5,
 	}, 
 	naruto_pts_evolved = {
 		id = "naruto_pts_evolved", 
-		name = "Fox Ninja (Beast Cloak)", 
+		name = "Senkuro (Beast Cloak)", 
 		rarity = "Mythic", 
 		shiny = true, 
 		hide_from_banner = true, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true }, 
 		evolved = {
 			from = "naruto_pts", 
 			use_own_model = true
@@ -40494,12 +40833,12 @@ spawn_cap = 5,
 	},
 	josuke = {
 		id = "josuke", 
-		name = "Josuka", 
+		name = "Jose", 
 		health = 2000, 
 		speed = 15, 
 		rarity = "Rare", 
 		shiny = true, 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { water_damage = true }, 
 		spawn_cap = 4, 
 		spawn_effects = { {
 				id = "summon_stand", 
@@ -40510,34 +40849,34 @@ spawn_cap = 5,
 		animation_set = "default", 
 		cost = 400, 
 		primary_attack_no_upgrades = "crazy_diamond_barrage", 
-		damage = 6, 
+		damage = 12, 
 		attack_cooldown = 4.5, 
 		range = 10, 
 		upgrade = { {
 				cost = 550, 
-				damage = 14, 
+				damage = 28, 
 				attack_cooldown = 4.5, 
 				range = 11
 			}, {
 				cost = 650, 
-				damage = 25, 
+				damage = 50, 
 				attack_cooldown = 4.5, 
 				range = 12
 			}, {
 				cost = 800, 
-				damage = 35, 
+				damage = 70, 
 				attack_cooldown = 4, 
 				range = 12
 			}, {
 				cost = 1750, 
 				note = "+ Disassembling Punch", 
 				primary_attack = "crazy_diamond:stun_punch", 
-				damage = 35, 
+				damage = 70, 
 				attack_cooldown = 5, 
 				range = 14
 			}, {
 				cost = 2000, 
-				damage = 50, 
+				damage = 100, 
 				attack_cooldown = 4.5, 
 				range = 15
 			} }, 
@@ -40553,7 +40892,7 @@ spawn_cap = 5,
 	}, 
 	nezuko = {
 		id = "nezuko", 
-		name = "Demon Girl", 
+		name = "Petal", 
 		rarity = "Rare", 
 		shiny = true, 
 		health = 2000, 
@@ -40563,34 +40902,34 @@ spawn_cap = 5,
 		spawn_cap = 5, 
 		cost = 400, 
 		primary_attack_no_upgrades = "nezuko:slashes", 
-		damage = 15, 
+		damage = 30, 
 		attack_cooldown = 5, 
 		range = 12, 
 		upgrade = { {
 				cost = 550, 
-				damage = 25, 
+				damage = 50, 
 				attack_cooldown = 4.5, 
 				range = 13
 			}, {
 				cost = 700, 
-				damage = 30, 
+				damage = 60, 
 				attack_cooldown = 4, 
 				range = 13
 			}, {
 				cost = 850, 
-				damage = 35, 
+				damage = 70, 
 				attack_cooldown = 3.5, 
 				range = 14
 			}, {
 				cost = 1500, 
 				note = "+ Demon Form", 
 				primary_attack = "nezuko:demon_slashes", 
-				damage = 35, 
+				damage = 70, 
 				attack_cooldown = 6, 
 				range = 15
 			}, {
 				cost = 2500, 
-				damage = 50, 
+				damage = 100, 
 				attack_cooldown = 5.5, 
 				range = 15
 			} }, 
@@ -40606,44 +40945,44 @@ spawn_cap = 5,
 	}, 
 	naruto = {
 		id = "naruto", 
-		name = "Fox Ninja", 
+		name = "Senkuro", 
 		rarity = "Rare", 
 		shiny = true, 
 
 		animation_set = "naruto", 
-		_base_damage_type = "physical", _secondary_damage_types = { lightning_damage = true, },
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true },
 		spawn_cap = 6, 
 		cost = 250, 
 		primary_attack_no_upgrades = "shuriken_throw", 
-		damage = 6, 
+		damage = 12, 
 		health = 100, 
 		attack_cooldown = 2.5, 
 		range = 10, 
 		upgrade = { {
 				cost = 300, 
-				damage = 12, 
+				damage = 24, 
 				attack_cooldown = 2.5, 
 				range = 11
 			}, {
 				cost = 450, 
-				damage = 16, 
+				damage = 32, 
 				attack_cooldown = 2, 
 				range = 12
 			}, {
 				cost = 600, 
-				damage = 17.5, 
+				damage = 35, 
 				attack_cooldown = 1.5, 
 				range = 13
 			}, {
 				cost = 800, 
-				damage = 17.5, 
+				damage = 35, 
 				attack_cooldown = 1, 
 				range = 14
 			}, {
 				cost = 1500, 
 				note = "+ Rasengan", 
 				primary_attack = "naruto:rasengan_base", 
-				damage = 25.5, 
+				damage = 51, 
 				attack_cooldown = 3, 
 				range = 15
 			} }, 
@@ -40657,7 +40996,7 @@ spawn_cap = 5,
 	}, 
 	usopp = {
 		id = "usopp", 
-		name = "Usoap", 
+		name = "Captain", 
 		rarity = "Rare", 
 		animation_set = "default", 
 		shiny = true, 
@@ -40665,29 +41004,29 @@ spawn_cap = 5,
 		spawn_cap = 6, 
 		cost = 300, 
 		primary_attack_no_upgrades = "usopp:slingshot_basic", 
-		damage = 3, 
+		damage = 6, 
 		attack_cooldown = 3, 
 		range = 25, 
 		upgrade = { {
 				cost = 450, 
-				damage = 5.5, 
+				damage = 11, 
 				attack_cooldown = 2.5, 
 				range = 25
 			}, {
 				cost = 650, 
-				damage = 7, 
+				damage = 14, 
 				attack_cooldown = 2, 
 				range = 27
 			}, {
 				cost = 1500, 
 				note = "+ Bamboo Shot", 
 				primary_attack = "usopp:bamboo", 
-				damage = 7, 
+				damage = 14, 
 				attack_cooldown = 2, 
 				range = 30
 			}, {
 				cost = 2500, 
-				damage = 8.5, 
+				damage = 17, 
 				attack_cooldown = 1.5, 
 				range = 35
 			} }, 
@@ -40712,29 +41051,29 @@ spawn_cap = 5,
 		spawn_cap = 6, 
 		cost = 300, 
 		primary_attack_no_upgrades = "goku:beam", 
-		damage = 6, 
+		damage = 12, 
 		health = 100, 
 		attack_cooldown = 4, 
 		range = 20, 
 		upgrade = { {
 				cost = 400, 
-				damage = 12, 
+				damage = 24, 
 				attack_cooldown = 4, 
 				range = 21
 			}, {
 				cost = 550, 
-				damage = 17, 
+				damage = 34, 
 				attack_cooldown = 3.5, 
 				range = 22
 			}, {
 				cost = 1250, 
-				damage = 30, 
+				damage = 60, 
 				attack_cooldown = 3, 
 				range = 23
 			}, {
 				cost = 2500, 
 				note = "+ Kaio-ken", 
-				damage = 65, 
+				damage = 130, 
 				attack_cooldown = 3, 
 				range = 25
 			} }, 
@@ -40847,29 +41186,29 @@ spawn_cap = 5,
 		spawn_cap = 6, 
 		cost = 400, 
 		primary_attack_no_upgrades = "zoro:spin", 
-		damage = 3, 
+		damage = 6, 
 		attack_cooldown = 3, 
 		range = 6, 
 		upgrade = { {
 				cost = 550, 
-				damage = 8, 
+				damage = 16, 
 				attack_cooldown = 3, 
 				range = 6
 			}, {
 				cost = 850, 
-				damage = 10, 
+				damage = 20, 
 				attack_cooldown = 2.5, 
 				range = 6.5
 			}, {
 				cost = 1500, 
 				note = "+ Three Sword Style", 
 				primary_attack = "zoro:slashes", 
-				damage = 20, 
+				damage = 40, 
 				attack_cooldown = 2.5, 
 				range = 10
 			}, {
 				cost = 2500, 
-				damage = 25, 
+				damage = 50, 
 				attack_cooldown = 2, 
 				range = 12
 			} }, 
@@ -40882,7 +41221,7 @@ spawn_cap = 5,
 	}, 
 	uraraka = {
 		id = "uraraka", 
-		name = "Urakara", 
+		name = "Gravity Hero", 
 		rarity = "Rare", 
 		shiny = true, 
 		animation_set = "default", 
@@ -40891,34 +41230,34 @@ spawn_cap = 5,
 		spawn_cap = 5, 
 		cost = 400, 
 		primary_attack_no_upgrades = "uraraka:rock_throw_single", 
-		damage = 2.5, 
+		damage = 5, 
 		attack_cooldown = 6.5, 
 		range = 20, 
 		upgrade = { {
 				cost = 550, 
-				damage = 5, 
+				damage = 10, 
 				attack_cooldown = 6, 
 				range = 21
 			}, {
 				cost = 750, 
-				damage = 8, 
+				damage = 16, 
 				attack_cooldown = 5.5, 
 				range = 22
 			}, {
 				cost = 900, 
-				damage = 12, 
+				damage = 24, 
 				attack_cooldown = 5.5, 
 				range = 23
 			}, {
 				note = "+ 2 Gravity Rocks", 
 				primary_attack = "uraraka:rock_throw", 
 				cost = 1500, 
-				damage = 18, 
+				damage = 36, 
 				attack_cooldown = 5, 
 				range = 24
 			}, {
 				cost = 2500, 
-				damage = 28, 
+				damage = 56, 
 				attack_cooldown = 5, 
 				range = 25
 			} }, 
@@ -40943,29 +41282,29 @@ spawn_cap = 5,
 		spawn_cap = 6, 
 		cost = 350, 
 		primary_attack_no_upgrades = "ichigo:slash", 
-		damage = 20, 
+		damage = 40, 
 		attack_cooldown = 3.5, 
 		range = 6, 
 		upgrade = { {
 				cost = 450, 
-				damage = 35, 
+				damage = 70, 
 				attack_cooldown = 3.5, 
 				range = 6
 			}, {
 				cost = 600, 
-				damage = 50, 
+				damage = 100, 
 				attack_cooldown = 3, 
 				range = 6.5
 			}, {
 				cost = 1500, 
-				damage = 70, 
+				damage = 140, 
 				attack_cooldown = 3, 
 				range = 6.5
 			}, {
 				cost = 2500, 
 				note = "+ Cross Slash", 
 				primary_attack = "ichigo:slash_2", 
-				damage = 100, 
+				damage = 200, 
 				attack_cooldown = 2.5, 
 				range = 7
 			} }, 
@@ -40991,34 +41330,34 @@ spawn_cap = 5,
 		spawn_cap = 5, 
 		cost = 400, 
 		primary_attack_no_upgrades = "deku:punch_1", 
-		damage = 3.5, 
+		damage = 7, 
 		attack_cooldown = 7, 
 		range = 15, 
 		upgrade = { {
 				cost = 550, 
-				damage = 8, 
+				damage = 16, 
 				attack_cooldown = 7, 
 				range = 15
 			}, {
 				cost = 750, 
-				damage = 14, 
+				damage = 28, 
 				attack_cooldown = 6.5, 
 				range = 16
 			}, {
 				cost = 900, 
-				damage = 20, 
+				damage = 40, 
 				attack_cooldown = 6.5, 
 				range = 16
 			}, {
 				cost = 1500, 
 				note = "+ Delaware Smash", 
 				primary_attack = "delaware_smash", 
-				damage = 23, 
+				damage = 46, 
 				attack_cooldown = 6, 
 				range = 20
 			}, {
 				cost = 2500, 
-				damage = 35, 
+				damage = 70, 
 				attack_cooldown = 6, 
 				range = 22
 			} }, 
@@ -41042,34 +41381,34 @@ spawn_cap = 5,
 		spawn_cap = 5, 
 		cost = 400, 
 		primary_attack_no_upgrades = "apshot", 
-		damage = 4.5, 
+		damage = 9, 
 		attack_cooldown = 6, 
 		range = 20, 
 		upgrade = { {
 				cost = 600, 
-				damage = 12, 
+				damage = 24, 
 				attack_cooldown = 6, 
 				range = 20
 			}, {
 				cost = 750, 
-				damage = 15, 
+				damage = 30, 
 				attack_cooldown = 5.5, 
 				range = 22
 			}, {
 				cost = 1250, 
-				damage = 20, 
+				damage = 40, 
 				attack_cooldown = 5.5, 
 				range = 22
 			}, {
 				cost = 2000, 
 				note = "+ Blast Rush", 
 				primary_attack = "bakugou:explosions_new", 
-				damage = 22, 
+				damage = 44, 
 				attack_cooldown = 5, 
 				range = 23
 			}, {
 				cost = 2500, 
-				damage = 35, 
+				damage = 70, 
 				attack_cooldown = 5, 
 				range = 23
 			} }, 
@@ -41083,7 +41422,7 @@ spawn_cap = 5,
 	}, 
 	tanjiro = {
 		id = "tanjiro", 
-		name = "Demonkiller", 
+		name = "Kato", 
 		rarity = "Rare", 
 		shiny = true, 
 		health = 2000, 
@@ -41096,29 +41435,29 @@ spawn_cap = 5,
 		spawn_cap = 6, 
 		cost = 350, 
 		primary_attack_no_upgrades = "tanjiro:wheel", 
-		damage = 15, 
+		damage = 30, 
 		attack_cooldown = 4, 
 		range = 6, 
 		upgrade = { {
 				cost = 500, 
-				damage = 25, 
+				damage = 50, 
 				attack_cooldown = 4, 
 				range = 6
 			}, {
 				cost = 700, 
-				damage = 40, 
+				damage = 80, 
 				attack_cooldown = 3.5, 
 				range = 6.5
 			}, {
 				cost = 850, 
-				damage = 50, 
+				damage = 100, 
 				attack_cooldown = 3.5, 
 				range = 6.5
 			}, {
 				cost = 4000, 
 				note = "+ Whirlpool", 
 				primary_attack = "tanjiro:whirlpool", 
-				damage = 55, 
+				damage = 110, 
 				attack_cooldown = 3, 
 				range = 7
 			} }, 
@@ -41131,7 +41470,7 @@ spawn_cap = 5,
 	},
 	amon = {
 		id = "amon", 
-		name = "Aman", 
+		name = "Amo", 
 		rarity = "Rare", 
 		speed = 15, 
 		animation_set = "default", 
@@ -41139,30 +41478,30 @@ spawn_cap = 5,
 		primary_attack_no_upgrades = "amon:smash_1", 
 		shiny = true, 
 		cost = 350, 
-		damage = 15, 
+		damage = 30, 
 		health = 100, 
 		attack_cooldown = 4, 
 		range = 10, 
 		upgrade = { {
 				cost = 500, 
-				damage = 25, 
+				damage = 50, 
 				attack_cooldown = 4, 
 				range = 13
 			}, {
 				cost = 700, 
-				damage = 40, 
+				damage = 80, 
 				attack_cooldown = 3.5, 
 				range = 14
 			}, {
 				cost = 850, 
-				damage = 50, 
+				damage = 100, 
 				attack_cooldown = 3.5, 
 				range = 15
 			}, {
 				cost = 5000, 
 				note = "+ Smash", 
 				primary_attack = "amon:smash_2", 
-				damage = 60, 
+				damage = 120, 
 				attack_cooldown = 5, 
 				range = 20
 			} }, 
@@ -41180,38 +41519,38 @@ spawn_cap = 5,
 		speed = 15, 
 		animation_set = "default", 
 		passive_accessory_anim = "kaneki_kagune", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true }, 
 		primary_attack_no_upgrades = "kaneki:stab", 
 		cost = 400, 
-		damage = 30, 
+		damage = 60, 
 		health = 100, 
 		attack_cooldown = 5, 
 		range = 6, 
 		upgrade = { {
 				cost = 550, 
-				damage = 50, 
+				damage = 100, 
 				attack_cooldown = 5, 
 				range = 6.5
 			}, {
 				cost = 650, 
-				damage = 60, 
+				damage = 120, 
 				attack_cooldown = 4.5, 
 				range = 7
 			}, {
 				cost = 800, 
-				damage = 70, 
+				damage = 140, 
 				attack_cooldown = 4.5, 
 				range = 7.5
 			}, {
 				cost = 1750, 
 				note = "+ Quad Tentacles", 
 				primary_attack = "kaneki:jump", 
-				damage = 70, 
+				damage = 140, 
 				attack_cooldown = 4, 
 				range = 10
 			}, {
 				cost = 2000, 
-				damage = 90, 
+				damage = 180, 
 				attack_cooldown = 4, 
 				range = 12
 			} }, 
@@ -41226,7 +41565,7 @@ spawn_cap = 5,
 	}, 
 	touka = {
 		id = "touka", 
-		name = "Touci", 
+		name = "Crystalwing", 
 		rarity = "Legendary", 
 		shiny = true, 
 		speed = 15, 
@@ -41237,45 +41576,45 @@ spawn_cap = 5,
 		}, 
 		primary_attack_no_upgrades = "touka:attack_1", 
 		cost = 800, 
-		damage = 25, 
+		damage = 31.25, 
 		health = 100, 
 		attack_cooldown = 6, 
 		range = 15, 
 		upgrade = { {
 				cost = 1250, 
-				damage = 50, 
+				damage = 62.5, 
 				attack_cooldown = 6, 
 				range = 16
 			}, {
 				cost = 1700, 
-				damage = 65, 
+				damage = 81.25, 
 				attack_cooldown = 5.5, 
 				range = 16.5
 			}, {
 				cost = 2200, 
-				damage = 100, 
+				damage = 125, 
 				attack_cooldown = 5.5, 
 				range = 17
 			}, {
 				cost = 2500, 
-				damage = 125, 
+				damage = 156.25, 
 				attack_cooldown = 5, 
 				range = 18
 			}, {
 				note = "+ Broken Wings", 
 				primary_attack = "touka:jump_attack", 
 				cost = 4000, 
-				damage = 225, 
+				damage = 281.25, 
 				attack_cooldown = 5, 
 				range = 20
 			}, {
 				cost = 8500, 
-				damage = 275, 
+				damage = 343.75, 
 				attack_cooldown = 4.5, 
 				range = 22
 			}, {
 				cost = 12500, 
-				damage = 375, 
+				damage = 468.75, 
 				attack_cooldown = 4.5, 
 				range = 24
 			} }, 
@@ -41297,43 +41636,43 @@ spawn_cap = 5,
 		speed = 15, 
 		animation_set = "default", 
 		passive_accessory_anim = "noro_kagune", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { ice_damage = true }, 
 		primary_attack_no_upgrades = "noro:attack_1", 
 		cost = 1000, 
-		damage = 75, 
+		damage = 93.75, 
 		health = 100, 
 		attack_cooldown = 9, 
 		range = 18, 
 		upgrade = { {
 				cost = 1250, 
-				damage = 150, 
+				damage = 187.5, 
 				attack_cooldown = 9, 
 				range = 19
 			}, {
 				cost = 1500, 
-				damage = 200, 
+				damage = 250, 
 				attack_cooldown = 9, 
 				range = 20
 			}, {
 				cost = 2500, 
-				damage = 250, 
+				damage = 312.5, 
 				attack_cooldown = 8.5, 
 				range = 21
 			}, {
 				note = "+ Worm Consume", 
 				primary_attack = "noro:attack_2", 
 				cost = 3000, 
-				damage = 300, 
+				damage = 375, 
 				attack_cooldown = 8.5, 
 				range = 22
 			}, {
 				cost = 4500, 
-				damage = 450, 
+				damage = 562.5, 
 				attack_cooldown = 8, 
 				range = 23
 			}, {
 				cost = 6000, 
-				damage = 600, 
+				damage = 750, 
 				attack_cooldown = 8, 
 				range = 24
 			} }, 
@@ -41354,48 +41693,48 @@ spawn_cap = 5,
 		speed = 15, 
 		animation_set = "kaneki_centipede", 
 		passive_accessory_anim = "centipede_kagune", 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { fire_damage = true }, 
 		primary_attack_no_upgrades = "kaneki_centipede:swipe", 
 		cost = 850, 
-		damage = 50, 
+		damage = 62.5, 
 		health = 100, 
 		attack_cooldown = 5, 
 		range = 10, 
 		upgrade = { {
 				cost = 1200, 
-				damage = 85, 
+				damage = 106.25, 
 				attack_cooldown = 6, 
 				range = 11
 			}, {
 				cost = 1750, 
-				damage = 150, 
+				damage = 187.5, 
 				attack_cooldown = 5, 
 				range = 12
 			}, {
 				cost = 2250, 
-				damage = 200, 
+				damage = 250, 
 				attack_cooldown = 5, 
 				range = 13
 			}, {
 				cost = 2750, 
-				damage = 250, 
+				damage = 312.5, 
 				attack_cooldown = 4.5, 
 				range = 14
 			}, {
 				note = "+ Kakuja Rush", 
 				primary_attack = "kaneki_centipede:jump", 
 				cost = 5000, 
-				damage = 350, 
+				damage = 437.5, 
 				attack_cooldown = 7, 
 				range = 15
 			}, {
 				cost = 6500, 
-				damage = 400, 
+				damage = 500, 
 				attack_cooldown = 6.5, 
 				range = 16
 			}, {
 				cost = 8000, 
-				damage = 500, 
+				damage = 625, 
 				attack_cooldown = 6, 
 				range = 17
 			} }, 
@@ -41481,7 +41820,7 @@ spawn_cap = 5,
 	}, 
 	arima = {
 		id = "arima", 
-		name = "Ariva", 
+		name = "White Ghost", 
 		rarity = "Mythic", 
 		health = 5000, 
 		speed = 15, 
@@ -41489,7 +41828,7 @@ spawn_cap = 5,
 		range = 22, 
 		animation_set = "3dmg", 
 		shiny = true, 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { light_damage = true }, 
 		spawn_cap = 4, 
 		primary_attack_no_upgrades = "arima:ixa_attack", 
 		attack_cooldown = 8, 
@@ -41533,7 +41872,7 @@ spawn_cap = 5,
 				range = 26.5
 			}, {
 				cost = 12500, 
-				damage = 1080, 
+				damage = 1260, 
 				attack_cooldown = 6, 
 				range = 27.5
 			} }, 
@@ -41579,7 +41918,7 @@ spawn_cap = 5,
 	}, 
 	arima_evolved = {
 		id = "arima_evolved", 
-		name = "Ariva (Reaper)", 
+		name = "White Ghost (Reaper)", 
 		rarity = "Mythic", 
 		health = 5000, 
 		speed = 15, 
@@ -41587,7 +41926,7 @@ spawn_cap = 5,
 		range = 22, 
 		animation_set = "3dmg", 
 		shiny = true, 
-		_base_damage_type = "magic", 
+		_base_damage_type = "magic", _secondary_damage_types = { light_damage = true }, 
 		spawn_cap = 4, 
 		evolved = {
 			from = "arima"
@@ -41625,7 +41964,7 @@ spawn_cap = 5,
 				range = 25
 			}, {
 				cost = 7250, 
-				damage = 1242.5000000000001, 
+				damage = 1228.5, 
 				attack_cooldown = 6.5, 
 				range = 26
 			}, {
@@ -41657,13 +41996,13 @@ spawn_cap = 5,
 	}, 
 	eto = {
 		id = "eto", 
-		name = "Eta", 
+		name = "Kyra", 
 		rarity = "Mythic", 
 		shiny = true, 
 		speed = 15, 
 		animation_set = "eto", 
 		spawn_cap = 3, 
-		_base_damage_type = "physical", 
+		_base_damage_type = "physical", _secondary_damage_types = { dark_damage = true }, 
 		pet_animation_set = "default", 
 		spawn_anim = "eto", 
 		primary_attack_no_upgrades = "eto:shards", 
@@ -41760,13 +42099,13 @@ spawn_cap = 5,
 	}, 
 	eto_evolved = {
 		id = "eto_evolved", 
-		name = "Eta (One-Eye)", 
+		name = "Kyra (Bloodeye)", 
 		rarity = "Mythic", 
 		shiny = true, 
 		speed = 15, 
 		animation_set = "eto", 
 		spawn_cap = 3, 
-		_base_damage_type = "physical", _secondary_damage_types = { air_damage = true, },
+		_base_damage_type = "physical", _secondary_damage_types = { dark_damage = true },
 		evolved = {
 			from = "eto"
 		}, 
@@ -41846,12 +42185,12 @@ spawn_cap = 5,
 	}, 
 	tatara = {
 		id = "tatara", 
-		name = "Tarata", 
+		name = "Ash Lord", 
 		rarity = "Mythic", 
 		shiny = true, 
 		speed = 15, 
 		animation_set = "default", 
-		_base_damage_type = "magic", _secondary_damage_types = { fire_damage = true, },
+		_base_damage_type = "magic", _secondary_damage_types = { water_damage = true },
 		_show_secondary_damage_types = {
 			fire_damage = true
 		}, 
@@ -41948,15 +42287,13 @@ spawn_cap = 5,
 	}, 
 	tatara_evolved = {
 		id = "tatara_evolved", 
-		name = "Tarata (Ignite)", _secondary_damage_types = { fire_damage = true, },
+		name = "Ash Lord (Ignite)", _secondary_damage_types = { water_damage = true },
 		rarity = "Mythic", 
 		shiny = true, 
 		speed = 15, 
 		animation_set = "default", 
 		_base_damage_type = "magic", 
-		_secondary_damage_types = {
-			fire_damage = true
-		}, 
+		_secondary_damage_types = { water_damage = true }, 
 		evolved = {
 			from = "tatara"
 		}, 
@@ -42029,7 +42366,7 @@ spawn_cap = 5,
 	}, 
 	juuzou = {
 		id = "juuzou", 
-		name = "Juozu", 
+		name = "Harlequin", 
 		rarity = "Mythic", 
 		shiny = true, 
 		speed = 15, 
@@ -42134,7 +42471,7 @@ spawn_cap = 5,
 	}, 
 	juuzou_evolved = {
 		id = "juuzou_evolved", 
-		name = "Juozu (Joker)", 
+		name = "Harlequin (Joker)", 
 		rarity = "Mythic", 
 		shiny = true, 
 		speed = 15, 

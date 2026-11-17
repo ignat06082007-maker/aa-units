@@ -1,4 +1,652 @@
 {
+ "thorfinn": {
+  "id": "thorfinn",
+  "name": "Viking",
+  "rarity": "Exclusive",
+  "shiny": true,
+  "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
+  "cost": 1000.0,
+  "damage": 400.0,
+  "attack_cooldown": 6.0,
+  "range": 20.0,
+  "upgrade": {}
+ },
+ "enel": {
+  "id": "enel",
+  "name": "Sky God",
+  "rarity": "Secret",
+  "limited": {},
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
+  "cost": 1400.0,
+  "damage": 571.4285714285714,
+  "attack_cooldown": 7.0,
+  "range": 22.0,
+  "upgrade": {},
+  "evolve": {
+   "normal": {
+    "item_requirement": [
+     {
+      "item_id": "enel_drums",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "enel",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "shiny": {
+    "item_requirement": [
+     {
+      "item_id": "enel_drums",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "enel",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "evolve_unit": "enel_evolved",
+   "evolve_text": "+15% Attack, +Skyfall, +Storm Ark"
+  }
+ },
+ "enel_evolved": {
+  "id": "enel_evolved",
+  "name": "Sky God (Rumble)",
+  "rarity": "Secret",
+  "limited": {},
+  "evolved": {
+   "from": "enel"
+  },
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
+  "cost": 1400.0,
+  "damage": 657.1428571428571,
+  "attack_cooldown": 7.0,
+  "range": 22.0,
+  "upgrade": {}
+ },
+ "marco": {
+  "id": "marco",
+  "name": "Phoenix",
+  "rarity": "Secret",
+  "limited": {},
+  "shiny": true,
+  "hybrid_placement": true,
+  "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
+  "cost": 1500.0,
+  "damage": 810.0,
+  "attack_cooldown": 8.0,
+  "range": 25.0,
+  "upgrade": {},
+  "evolve": {
+   "normal": {
+    "item_requirement": [
+     {
+      "item_id": "marco_belt",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "marco",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "shiny": {
+    "item_requirement": [
+     {
+      "item_id": "marco_belt",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "marco",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "evolve_unit": "marco_evolved",
+   "evolve_text": "+30% Attack, +Phoenix Flames, +Phoenix Burst, +Phoenix Dive, +Reincarnation"
+  }
+ },
+ "marco_evolved": {
+  "id": "marco_evolved",
+  "name": "Phoenix (Mythic Flames)",
+  "rarity": "Secret",
+  "limited": {},
+  "evolved": {
+   "from": "marco"
+  },
+  "shiny": true,
+  "hybrid_placement": true,
+  "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
+  "cost": 1500.0,
+  "damage": 1053.0,
+  "attack_cooldown": 8.0,
+  "range": 25.0,
+  "upgrade": {}
+ },
+ "megumin": {
+  "id": "megumin",
+  "name": "Explosion Mage",
+  "rarity": "Secret",
+  "limited": {},
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
+  "cost": 1750.0,
+  "damage": 900.0,
+  "attack_cooldown": 7.5,
+  "range": 18.0,
+  "upgrade": {},
+  "evolve": {
+   "normal": {
+    "item_requirement": [
+     {
+      "item_id": "megumin_staff",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "megumin",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "shiny": {
+    "item_requirement": [
+     {
+      "item_id": "megumin_staff",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "megumin",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "evolve_unit": "megumin_evolved",
+   "evolve_text": "+20% Attack, +Explosion 100%"
+  }
+ },
+ "megumin_evolved": {
+  "id": "megumin_evolved",
+  "name": "Explosion Mage (Archdemon)",
+  "rarity": "Secret",
+  "limited": {},
+  "evolved": {
+   "from": "megumin"
+  },
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
+  "cost": 1750.0,
+  "damage": 1080.0,
+  "attack_cooldown": 7.5,
+  "range": 18.0,
+  "upgrade": {}
+ },
+ "sailor": {
+  "id": "sailor",
+  "name": "Lunar Guardian",
+  "rarity": "Exclusive",
+  "shiny": true,
+  "hill_unit": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
+  "cost": 1000.0,
+  "damage": 700.0,
+  "attack_cooldown": 6.5,
+  "range": 26.0,
+  "upgrade": {}
+ },
+ "ishmael": {
+  "id": "ishmael",
+  "name": "Fishi",
+  "rarity": "Mythic",
+  "limited": {},
+  "shiny": true,
+  "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
+  "cost": 1300.0,
+  "damage": 770.0,
+  "attack_cooldown": 7.5,
+  "range": 22.0,
+  "upgrade": {},
+  "evolve": {
+   "normal": {
+    "item_requirement": [
+     {
+      "item_id": "ishmael_hat",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "ishmael",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "shiny": {
+    "item_requirement": [
+     {
+      "item_id": "ishmael_hat",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "ishmael",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "evolve_unit": "ishmael_evolved",
+   "evolve_text": "+25% Attack, +Sightless Maw, +Drowning"
+  }
+ },
+ "ishmael_evolved": {
+  "id": "ishmael_evolved",
+  "name": "Fishi (Obsession)",
+  "rarity": "Mythic",
+  "limited": {},
+  "evolved": {
+   "from": "ishmael"
+  },
+  "shiny": true,
+  "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
+  "cost": 1300.0,
+  "damage": 962.5,
+  "attack_cooldown": 7.5,
+  "range": 22.0,
+  "upgrade": {}
+ },
+ "aqua": {
+  "id": "aqua",
+  "name": "Water Goddess",
+  "rarity": "Mythic",
+  "limited": {},
+  "shiny": true,
+  "hill_unit": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
+  "cost": 1150.0,
+  "damage": 480.0,
+  "attack_cooldown": 7.5,
+  "range": 28.0,
+  "upgrade": {},
+  "evolve": {
+   "normal": {
+    "item_requirement": [
+     {
+      "item_id": "aqua_staff",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "aqua",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "shiny": {
+    "item_requirement": [
+     {
+      "item_id": "aqua_staff",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "aqua",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "evolve_unit": "aqua_evolved",
+   "evolve_text": "+35% Attack, +Torrent Prayer, +Goddess Presence"
+  }
+ },
+ "aqua_evolved": {
+  "id": "aqua_evolved",
+  "name": "Water Goddess (Holy)",
+  "rarity": "Mythic",
+  "limited": {},
+  "evolved": {
+   "from": "aqua"
+  },
+  "shiny": true,
+  "hill_unit": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
+  "cost": 1150.0,
+  "damage": 648.0,
+  "attack_cooldown": 7.5,
+  "range": 28.0,
+  "upgrade": {}
+ },
+ "levy": {
+  "id": "levy",
+  "name": "Word Mage",
+  "rarity": "Mythic",
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
+  "cost": 1100.0,
+  "damage": 450.0,
+  "attack_cooldown": 7.0,
+  "range": 27.0,
+  "upgrade": {},
+  "evolve": {
+   "normal": {
+    "item_requirement": [
+     {
+      "item_id": "levy_book",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "levy",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "shiny": {
+    "item_requirement": [
+     {
+      "item_id": "levy_book",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "levy",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "evolve_unit": "levy_evolved",
+   "evolve_text": "+50% Attack, +Writing: Black Hole, +Word Enchantment"
+  }
+ },
+ "levy_evolved": {
+  "id": "levy_evolved",
+  "name": "Word Mage (Script)",
+  "rarity": "Mythic",
+  "evolved": {
+   "from": "levy"
+  },
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
+  "cost": 1100.0,
+  "damage": 675.0,
+  "attack_cooldown": 7.0,
+  "range": 27.0,
+  "upgrade": {}
+ },
+ "rudeus": {
+  "id": "rudeus",
+  "name": "Rudo",
+  "rarity": "Mythic",
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
+  "cost": 1250.0,
+  "damage": 560.0,
+  "attack_cooldown": 7.5,
+  "range": 27.0,
+  "upgrade": {},
+  "evolve": {
+   "normal": {
+    "item_requirement": [
+     {
+      "item_id": "rudeus_staff",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "rudeus",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "shiny": {
+    "item_requirement": [
+     {
+      "item_id": "rudeus_staff",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "rudeus",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "evolve_unit": "rudeus_evolved",
+   "evolve_text": "+45% Attack, +Great Fireball, +Laplace"
+  }
+ },
+ "rudeus_evolved": {
+  "id": "rudeus_evolved",
+  "name": "Rudo (Prodigy)",
+  "rarity": "Mythic",
+  "evolved": {
+   "from": "rudeus"
+  },
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
+  "cost": 1250.0,
+  "damage": 812.0,
+  "attack_cooldown": 7.5,
+  "range": 27.0,
+  "upgrade": {}
+ },
+ "darkness": {
+  "id": "darkness",
+  "name": "Armored Crusader",
+  "rarity": "Mythic",
+  "limited": {},
+  "shiny": true,
+  "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
+  "cost": 1000.0,
+  "damage": 750.0,
+  "attack_cooldown": 7.0,
+  "range": 23.0,
+  "upgrade": {},
+  "evolve": {
+   "normal": {
+    "item_requirement": [
+     {
+      "item_id": "darkness_sword",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "darkness",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "shiny": {
+    "item_requirement": [
+     {
+      "item_id": "darkness_sword",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "darkness",
+      "amount": 1.0
+     }
+    ],
+    "_takedown_requirement": 7500.0
+   },
+   "evolve_unit": "darkness_evolved",
+   "evolve_text": "+25% Attack, +Decoy, +Noble Sacrifice"
+  }
+ },
+ "darkness_evolved": {
+  "id": "darkness_evolved",
+  "name": "Armored Crusader (Noble)",
+  "rarity": "Mythic",
+  "limited": {},
+  "evolved": {
+   "from": "darkness"
+  },
+  "shiny": true,
+  "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
+  "cost": 1000.0,
+  "damage": 937.5,
+  "attack_cooldown": 7.0,
+  "range": 23.0,
+  "upgrade": {}
+ },
+ "roy": {
+  "id": "roy",
+  "name": "Troy Flame",
+  "rarity": "Mythic",
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
+  "cost": 1350.0,
+  "damage": 620.0,
+  "attack_cooldown": 7.5,
+  "range": 22.0,
+  "upgrade": {},
+  "evolve": {
+   "normal": {
+    "item_requirement": [
+     {
+      "item_id": "roy_lighter",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "roy",
+      "amount": 1.0
+     }
+    ]
+   },
+   "shiny": {
+    "item_requirement": [
+     {
+      "item_id": "roy_lighter",
+      "amount": 1.0
+     }
+    ],
+    "unit_requirement": [
+     {
+      "unit_id": "roy",
+      "amount": 1.0
+     }
+    ]
+   },
+   "evolve_unit": "roy_evolved",
+   "evolve_text": "+35% Attack, +Chain Combustion, +Snap"
+  }
+ },
+ "roy_evolved": {
+  "id": "roy_evolved",
+  "name": "Troy Flame (Rage)",
+  "rarity": "Mythic",
+  "evolved": {
+   "from": "roy"
+  },
+  "shiny": true,
+  "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
+  "cost": 1350.0,
+  "damage": 837.0,
+  "attack_cooldown": 7.5,
+  "range": 22.0,
+  "upgrade": {}
+ },
  "rokuhira": {
   "id": "rokuhira",
   "name": "Vengeful Swordsman",
@@ -6632,7 +7280,7 @@
  },
  "pain_2": {
   "id": "pain_2",
-  "name": "Agony (Path)",
+  "name": "Raukai (Path)",
   "rarity": "Secret",
   "limited": {},
   "shiny": true,
@@ -6774,7 +7422,7 @@
  },
  "pain_2_evolved": {
   "id": "pain_2_evolved",
-  "name": "Agony (Divine)",
+  "name": "Raukai (Divine)",
   "rarity": "Secret",
   "limited": {},
   "evolved": {
@@ -7306,7 +7954,7 @@
  },
  "naruto_sage": {
   "id": "naruto_sage",
-  "name": "Fox Ninja (Sage)",
+  "name": "Senkuro (Sage)",
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "magic",
@@ -7447,7 +8095,7 @@
  },
  "naruto_6tails": {
   "id": "naruto_6tails",
-  "name": "Fox Ninja (Six Tails)",
+  "name": "Senkuro (Six Tails)",
   "rarity": "Mythic",
   "evolved": {
    "from": "naruto_sage",
@@ -7606,7 +8254,7 @@
  },
  "konan_unit": {
   "id": "konan_unit",
-  "name": "Origami",
+  "name": "Akane",
   "rarity": "Mythic",
   "hill_unit": true,
   "shiny": true,
@@ -7757,7 +8405,7 @@
  },
  "konan_unit_evolved": {
   "id": "konan_unit_evolved",
-  "name": "Origami (Paper Angel)",
+  "name": "Akane (Angel)",
   "rarity": "Mythic",
   "evolved": {
    "from": "konan_unit"
@@ -11185,7 +11833,7 @@
   "id": "bambietta",
   "_rateup_banner_only": true,
   "hide_from_banner": true,
-  "name": "Bombietta",
+  "name": "Bomb Angel",
   "rarity": "Mythic",
   "shiny": true,
   "hill_unit": true,
@@ -11272,7 +11920,7 @@
   "id": "kimimaro",
   "_rateup_banner_only": true,
   "hide_from_banner": true,
-  "name": "Kimoaro",
+  "name": "Bone Priest",
   "rarity": "Exclusive",
   "base_evolve": true,
   "shared_setup_script": "kimimaro",
@@ -13397,7 +14045,7 @@
  },
  "albedo_evolved": {
   "id": "albedo_evolved",
-  "name": "Cherub (Overseer)",
+  "name": "Cherub (Queen)",
   "rarity": "Mythic",
   "evolved": {
    "from": "albedo"
@@ -19278,6 +19926,9 @@
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "cost": 1250.0,
   "damage": 390.0,
   "attack_cooldown": 8.0,
@@ -19875,7 +20526,7 @@
  },
  "kyoko": {
   "id": "kyoko",
-  "name": "Kyko",
+  "name": "Kaori",
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "physical",
@@ -19972,7 +20623,7 @@
  },
  "kyoko_evolved": {
   "id": "kyoko_evolved",
-  "name": "Kyko (Crimson Spear)",
+  "name": "Kaori (Crimson Spear)",
   "rarity": "Mythic",
   "evolved": {
    "from": "kyoko"
@@ -20480,7 +21131,7 @@
  "luffy_g4": {
   "id": "luffy_g4",
   "_rateup_banner_only": true,
-  "name": "Joykid (Bounce)",
+  "name": "Joyo (Bounce)",
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "physical",
@@ -20643,7 +21294,7 @@
  "luffy_g4_evolved": {
   "id": "luffy_g4_evolved",
   "_rateup_banner_only": true,
-  "name": "Joykid (Mode IV)",
+  "name": "Joyo (Mode IV)",
   "rarity": "Mythic",
   "shiny": true,
   "evolved": {
@@ -20747,7 +21398,7 @@
  "law_2": {
   "id": "law_2",
   "_rateup_banner_only": true,
-  "name": "Operator (Heart)",
+  "name": "Operator (Place)",
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "magic",
@@ -20914,7 +21565,7 @@
  "law_2_evolved": {
   "id": "law_2_evolved",
   "_rateup_banner_only": true,
-  "name": "Operator (ROOM)",
+  "name": "Operator (ZONE)",
   "rarity": "Mythic",
   "shiny": true,
   "evolved": {
@@ -21118,7 +21769,7 @@
  "fujitora": {
   "id": "fujitora",
   "_rateup_banner_only": true,
-  "name": "Gravity Navy",
+  "name": "Gravity",
   "rarity": "Mythic",
   "shiny": true,
   "hill_unit": true,
@@ -21275,7 +21926,7 @@
  "fujitora_evolved": {
   "id": "fujitora_evolved",
   "_rateup_banner_only": true,
-  "name": "Gravity Navy (Admiral)",
+  "name": "Gravity (Sage)",
   "rarity": "Mythic",
   "evolved": {
    "from": "fujitora"
@@ -21995,6 +22646,9 @@
   "special_note": "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament",
   "special_note_shiny": "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "cost": 1000.0,
   "damage": 500.0,
   "attack_cooldown": 5.0,
@@ -22056,7 +22710,7 @@
   "id": "fugo",
   "_rateup_banner_only": true,
   "hide_from_banner": true,
-  "name": "Haze",
+  "name": "Toxic",
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "magic",
@@ -22163,7 +22817,7 @@
    "from": "fugo"
   },
   "shared_setup_script": "fugo_evolved",
-  "name": "Haze (Rage)",
+  "name": "Toxic (Rage)",
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "magic",
@@ -22723,6 +23377,9 @@
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "spawn_cap": 4.0,
   "cost": 1500.0,
   "primary_attack_no_upgrades": "gyutaro:one",
@@ -23435,7 +24092,7 @@
   },
   "_base_damage_type": "physical",
   "_secondary_damage_types": {
-   "lightning_damage": true
+   "air_damage": true
   },
   "spawn_cap": 4.0,
   "cost": 1350.0,
@@ -23728,6 +24385,9 @@
   "animation_set": "vash",
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "special_note": "[Limited] - Obtained as a reward in the Ammo Hunt Event",
   "special_note_shiny": "[Limited] - Obtained as a reward in the Ammo Hunt Event",
   "spawn_cap": 4.0,
@@ -23837,6 +24497,9 @@
   "animation_set": "vash_evolved",
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "evolved": {
    "from": "vash",
    "use_own_model": true
@@ -25287,7 +25950,7 @@
  },
  "unohana": {
   "id": "unohana",
-  "name": "Unohona",
+  "name": "Bleed Queen",
   "rarity": "Mythic",
   "health": 2000.0,
   "speed": 15.0,
@@ -25393,6 +26056,9 @@
   "hide_from_banner": true,
   "base_evolve": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
   "special_note": "[Limited] - Obtained as a reward from Alien God's Weekly Tournament",
   "special_note_shiny": "[Limited] - Obtained as a reward from Alien God's Weekly Tournament",
   "spawn_cap": 4.0,
@@ -25478,7 +26144,7 @@
  },
  "jozu": {
   "id": "jozu",
-  "name": "Jozo",
+  "name": "Bozo",
   "rarity": "Exclusive",
   "health": 2000.0,
   "speed": 15.0,
@@ -25487,6 +26153,9 @@
   "hide_from_banner": true,
   "base_evolve": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "special_note": "[Limited] - Obtained by achieving a top 50 infinite run by Update 12",
   "special_note_shiny": "[Limited] - Obtained by achieving a top 10 infinite run by Update 12",
   "spawn_cap": 3.0,
@@ -25851,6 +26520,9 @@
   "passive_accessory_anim": "pitou_tail",
   "limited": {},
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
   "spawn_cap": 5.0,
   "cost": 1200.0,
   "primary_attack_no_upgrades": "koneko:one",
@@ -25959,6 +26631,9 @@
   "passive_accessory_anim": "pitou_tail",
   "limited": {},
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
   "spawn_cap": 5.0,
   "cost": 1200.0,
   "primary_attack_no_upgrades": "koneko:one",
@@ -26041,7 +26716,7 @@
  "akeno": {
   "id": "akeno",
   "hide_from_banner": true,
-  "name": "Akemy",
+  "name": "Azure Seraph",
   "rarity": "Mythic",
   "health": 2000.0,
   "speed": 15.0,
@@ -26049,6 +26724,9 @@
   "animation_set": "akeno",
   "limited": {},
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "spawn_cap": 3.0,
   "cost": 2000.0,
   "primary_attack_no_upgrades": "akeno:one",
@@ -26143,7 +26821,7 @@
  "akeno_evolved": {
   "id": "akeno_evolved",
   "hide_from_banner": true,
-  "name": "Akemy (Fallen Angel)",
+  "name": "Azure Seraph (Fallen Angel)",
   "rarity": "Mythic",
   "health": 2000.0,
   "speed": 15.0,
@@ -26155,6 +26833,9 @@
   "animation_set": "akeno",
   "limited": {},
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "spawn_cap": 3.0,
   "cost": 2000.0,
   "primary_attack_no_upgrades": "akeno:one",
@@ -26368,7 +27049,7 @@
   },
   "_base_damage_type": "physical",
   "_secondary_damage_types": {
-   "air_damage": true
+   "fire_damage": true
   },
   "special_note": "[Limited] - Obtained as a reward in the Ammo Hunt Event",
   "special_note_shiny": "[Limited] - Obtained as a reward in the Ammo Hunt Event",
@@ -27152,6 +27833,9 @@
    "from": "vegeta_super"
   },
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "spawn_cap": 3.0,
   "cost": 1500.0,
   "primary_attack_no_upgrades": "vegeta_super:normal_blast",
@@ -27250,6 +27934,9 @@
   "animation_set": "inuyasha",
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "special_note": "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament",
   "special_note_shiny": "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament",
   "spawn_cap": 5.0,
@@ -27725,6 +28412,9 @@
   "hide_from_banner": true,
   "limited": {},
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "spawn_cap": 3.0,
   "cost": 1300.0,
   "primary_attack_no_upgrades": "merlin:blast",
@@ -27887,6 +28577,9 @@
   "hide_from_banner": true,
   "limited": {},
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "spawn_cap": 3.0,
   "cost": 1200.0,
   "primary_attack_no_upgrades": "merlin:blast",
@@ -27980,7 +28673,7 @@
  },
  "zabuza": {
   "id": "zabuza",
-  "name": "Mist Ninja",
+  "name": "Shade Hunter",
   "rarity": "Exclusive",
   "health": 2000.0,
   "speed": 15.0,
@@ -28075,7 +28768,7 @@
  },
  "boa": {
   "id": "boa",
-  "name": "Snake Princess",
+  "name": "Heart Princess",
   "rarity": "Mythic",
   "health": 2000.0,
   "speed": 15.0,
@@ -28085,7 +28778,7 @@
   "base_evolve": true,
   "_base_damage_type": "magic",
   "_secondary_damage_types": {
-   "rose_damage": true
+   "ice_damage": true
   },
   "special_note": "[Limited] - Obtained by reaching Room 100 in Update 10",
   "special_note_shiny": "[Limited] - Obtained by reaching a rank of Master or higher in Update 10",
@@ -29331,6 +30024,9 @@
   "_rateup_banner_only": true,
   "animation_set": "diane",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "spawn_cap": 3.0,
   "cost": 1400.0,
   "primary_attack_no_upgrades": "diane:stream",
@@ -29504,6 +30200,9 @@
   "_rateup_banner_only": true,
   "animation_set": "diane",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "evolved": {
    "from": "diane"
   },
@@ -29850,7 +30549,7 @@
   },
   "_base_damage_type": "magic",
   "_secondary_damage_types": {
-   "ice_damage": true
+   "lightning_damage": true
   },
   "spawn_cap": 5.0,
   "cost": 850.0,
@@ -30106,6 +30805,9 @@
   "limited": {},
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "spawn_cap": 3.0,
   "upgrade_script": true,
   "cost": 1450.0,
@@ -30759,6 +31461,9 @@
   "animation_set": "tatsumi",
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "special_note": "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament",
   "special_note_shiny": "[Limited] - Obtained as a reward from Zen-o's Weekly Tournament",
   "blessing": {
@@ -31069,12 +31774,15 @@
  },
  "android21": {
   "id": "android21",
-  "name": "Android AAA",
+  "name": "Artificial AAA",
   "rarity": "Exclusive",
   "shiny": true,
   "hill_unit": true,
   "hide_from_banner": true,
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "special_note": "[Limited] - Obtained by achieving a top 25 infinite run by Update 10",
   "special_note_shiny": "[Limited] - Obtained by achieving a top 10 infinite run by Update 10",
   "blessing": {
@@ -32037,7 +32745,7 @@
  "metal_knight": {
   "id": "metal_knight",
   "_rateup_banner_only": true,
-  "name": "Iron Knight",
+  "name": "Iron Sentinel",
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "magic",
@@ -32221,7 +32929,7 @@
  "metal_knight_evolved": {
   "id": "metal_knight_evolved",
   "_rateup_banner_only": true,
-  "name": "Iron Knight (Arsenal)",
+  "name": "Iron Sentinel (Arsenal)",
   "rarity": "Mythic",
   "shiny": true,
   "evolved": {
@@ -33722,6 +34430,9 @@
   "spawn_attack": "denji_chainsaw:spawn",
   "limited": {},
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "spawn_cap": 4.0,
   "cost": 1300.0,
   "primary_attack_no_upgrades": "denji_chainsaw:flip",
@@ -33850,6 +34561,9 @@
    "from": "denji"
   },
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "spawn_cap": 4.0,
   "cost": 1300.0,
   "primary_attack_no_upgrades": "denji_chainsaw:flip",
@@ -34952,7 +35666,7 @@
   },
   "_base_damage_type": "physical",
   "_show_secondary_damage_types": {
-   "ice_damage": true
+   "water_damage": true
   },
   "spawn_cap": 4.0,
   "cost": 1400.0,
@@ -35399,7 +36113,7 @@
   "hybrid_placement": true,
   "_base_damage_type": "physical",
   "_show_secondary_damage_types": {
-   "ice_damage": true
+   "lightning_damage": true
   },
   "spawn_cap": 4.0,
   "cost": 1350.0,
@@ -35726,6 +36440,9 @@
   "animation_set": "hiei",
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "special_note": "[Limited] - Obtained by achieving a top 25 infinite run by Update 8",
   "special_note_shiny": "[Limited] - Obtained by achieving a top 10 infinite run by Update 8",
   "blessing": {
@@ -35822,7 +36539,7 @@
   "hide_from_banner": true,
   "_base_damage_type": "magic",
   "_secondary_damage_types": {
-   "ice_damage": true
+   "lightning_damage": true
   },
   "special_note": "[Limited] - Obtained by reaching Room 100 in Update 7",
   "special_note_shiny": "[Limited] - Obtained by reaching a rank of Master or higher in Update 7",
@@ -36242,6 +36959,9 @@
   "rarity": "Mythic",
   "animation_set": "jolyne",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
   "spawn_cap": 4.0,
   "cost": 1600.0,
   "shiny": true,
@@ -36460,6 +37180,9 @@
   },
   "shared_setup_script": "jolyne_evolved",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
   "spawn_cap": 4.0,
   "cost": 1600.0,
   "primary_attack_no_upgrades": "stone_free:punch",
@@ -36568,6 +37291,9 @@
   "shiny": true,
   "animation_set": "pucci_whitesnake",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "spawn_cap": 3.0,
   "cost": 1753.0,
   "primary_attack_no_upgrades": "whitesnake:punch",
@@ -36703,6 +37429,9 @@
   "rarity": "Mythic",
   "shiny": true,
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "spawn_cap": 3.0,
   "cost": 1753.0,
   "primary_attack_no_upgrades": "cmoon:barrage",
@@ -37286,6 +38015,9 @@
   "shiny": true,
   "animation_set": "ermes",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "spawn_cap": 5.0,
   "cost": 1250.0,
   "primary_attack_no_upgrades": "kiss:broom",
@@ -37485,6 +38217,9 @@
   },
   "shared_setup_script": "ermes_evolved",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "spawn_cap": 5.0,
   "cost": 1250.0,
   "primary_attack_no_upgrades": "kiss:broom",
@@ -38287,6 +39022,9 @@
   "animation_set": "gin",
   "limited": {},
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
   "spawn_cap": 4.0,
   "cost": 1350.0,
   "primary_attack_no_upgrades": "gin:pierce1",
@@ -38853,6 +39591,9 @@
    "from": "gin"
   },
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
   "spawn_cap": 4.0,
   "crit_chance": 0.5,
   "cost": 1350.0,
@@ -39491,7 +40232,7 @@
   "upgrade": [
    {
     "cost": 5000.0,
-    "damage": 3520.0,
+    "damage": 3648.0,
     "attack_cooldown": 7.0,
     "range": 21.0
    },
@@ -39531,7 +40272,7 @@
    },
    {
     "cost": 20000.0,
-    "damage": 11200.0,
+    "damage": 12480.0,
     "attack_cooldown": 8.0,
     "range": 24.5
    },
@@ -40083,6 +40824,9 @@
   "cost": 700.0,
   "primary_attack_no_upgrades": "zeke:rock_throw",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "hill_unit": true,
   "damage": 30.0,
   "health": 100.0,
@@ -40171,6 +40915,9 @@
   "animation_set": "default",
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "evolved": {
    "from": "eren",
    "use_own_model": true
@@ -41515,20 +42262,20 @@
   "cost": 800.0,
   "shiny": true,
   "primary_attack_no_upgrades": "magna:fireballs",
-  "damage": 90.0,
+  "damage": 112.5,
   "attack_cooldown": 7.0,
   "range": 15.0,
   "spawn_cap": 4.0,
   "upgrade": [
    {
     "cost": 1200.0,
-    "damage": 150.0,
+    "damage": 187.5,
     "attack_cooldown": 7.0,
     "range": 17.0
    },
    {
     "cost": 1600.0,
-    "damage": 250.0,
+    "damage": 312.5,
     "attack_cooldown": 7.0,
     "range": 18.0
    },
@@ -41536,25 +42283,25 @@
     "cost": 1900.0,
     "note": "+ Grand Slam",
     "primary_attack": "magna:swing",
-    "damage": 300.0,
+    "damage": 375.0,
     "attack_cooldown": 6.5,
     "range": 20.0
    },
    {
     "cost": 2200.0,
-    "damage": 350.0,
+    "damage": 437.5,
     "attack_cooldown": 6.5,
     "range": 22.0
    },
    {
     "cost": 3000.0,
-    "damage": 450.0,
+    "damage": 562.5,
     "attack_cooldown": 6.5,
     "range": 23.0
    },
    {
     "cost": 3500.0,
-    "damage": 550.0,
+    "damage": 687.5,
     "attack_cooldown": 6.5,
     "range": 24.0
    },
@@ -41562,13 +42309,13 @@
     "cost": 5000.0,
     "note": "+ Maximum Firebomb",
     "primary_attack": "magna:bomb",
-    "damage": 700.0,
+    "damage": 875.0,
     "attack_cooldown": 6.0,
     "range": 26.0
    },
    {
     "cost": 6000.0,
-    "damage": 900.0,
+    "damage": 1125.0,
     "attack_cooldown": 6.0,
     "range": 27.0
    }
@@ -41592,7 +42339,7 @@
  },
  "wendy": {
   "id": "wendy",
-  "name": "Wind Dragon",
+  "name": "Windsong",
   "rarity": "Legendary",
   "animation_set": "wendy",
   "_base_damage_type": "magic",
@@ -41603,7 +42350,7 @@
   "cost": 800.0,
   "shiny": true,
   "primary_attack_no_upgrades": "wendy:throw",
-  "damage": 200.0,
+  "damage": 250.0,
   "attack_cooldown": 15.0,
   "range": 15.0,
   "spawn_cap": "6 (Global)",
@@ -41615,34 +42362,34 @@
   "upgrade": [
    {
     "cost": 1200.0,
-    "damage": 400.0,
+    "damage": 500.0,
     "attack_cooldown": 14.0
    },
    {
     "cost": 1750.0,
-    "damage": 700.0,
+    "damage": 937.5,
     "attack_cooldown": 14.0
    },
    {
     "cost": 2500.0,
-    "damage": 1000.0,
+    "damage": 1250.0,
     "attack_cooldown": 13.0
    },
    {
     "cost": 4000.0,
     "note": "+ Sky Dragon's Roar",
     "primary_attack": "wendy:beam",
-    "damage": 1000.0,
+    "damage": 1250.0,
     "attack_cooldown": 12.0
    },
    {
     "cost": 6000.0,
-    "damage": 1800.0,
+    "damage": 2250.0,
     "attack_cooldown": 11.0
    },
    {
     "cost": 8000.0,
-    "damage": 2500.0,
+    "damage": 3125.0,
     "attack_cooldown": 10.0
    }
   ],
@@ -41667,38 +42414,41 @@
  },
  "byakuya": {
   "id": "byakuya",
-  "name": "Bakayua",
+  "name": "Lotus Samurai",
   "rarity": "Epic",
   "shiny": true,
   "animation_set": "sword:1h",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "cost": 550.0,
   "primary_attack_no_upgrades": "byakuya:projectiles",
-  "damage": 10.0,
+  "damage": 15.0,
   "attack_cooldown": 5.0,
   "range": 15.0,
   "upgrade": [
    {
     "cost": 650.0,
-    "damage": 20.0,
+    "damage": 30.0,
     "attack_cooldown": 4.5,
     "range": 16.0
    },
    {
     "cost": 700.0,
-    "damage": 25.0,
+    "damage": 37.5,
     "attack_cooldown": 4.0,
     "range": 17.0
    },
    {
     "cost": 850.0,
-    "damage": 30.0,
+    "damage": 45.0,
     "attack_cooldown": 3.5,
     "range": 18.0
    },
    {
     "cost": 1500.0,
-    "damage": 50.0,
+    "damage": 75.0,
     "attack_cooldown": 3.5,
     "range": 19.0
    },
@@ -41706,13 +42456,13 @@
     "cost": 3000.0,
     "note": "+ One Thousand Cherry Blossoms",
     "primary_attack": "byakuya:bankai",
-    "damage": 80.0,
+    "damage": 120.0,
     "attack_cooldown": 4.0,
     "range": 22.0
    },
    {
     "cost": 4000.0,
-    "damage": 120.0,
+    "damage": 180.0,
     "attack_cooldown": 4.0,
     "range": 25.0
    }
@@ -41837,31 +42587,31 @@
   },
   "primary_attack_no_upgrades": "grimmjow:cero_left",
   "cost": 850.0,
-  "damage": 30.0,
+  "damage": 37.5,
   "attack_cooldown": 8.0,
   "spawn_cap": 5.0,
   "upgrade": [
    {
     "cost": 1200.0,
-    "damage": 60.0,
+    "damage": 75.0,
     "attack_cooldown": 7.5,
     "range": 16.5
    },
    {
     "cost": 1600.0,
-    "damage": 100.0,
+    "damage": 125.0,
     "attack_cooldown": 7.0,
     "range": 17.0
    },
    {
     "cost": 2250.0,
-    "damage": 175.0,
+    "damage": 218.75,
     "attack_cooldown": 7.0,
     "range": 17.5
    },
    {
     "cost": 2500.0,
-    "damage": 250.0,
+    "damage": 312.5,
     "attack_cooldown": 7.0,
     "range": 18.0
    },
@@ -41869,19 +42619,19 @@
     "note": "+ Blue Grand Cero",
     "primary_attack": "grimmjow:grand_cero",
     "cost": 4350.0,
-    "damage": 275.0,
+    "damage": 343.75,
     "attack_cooldown": 6.5,
     "range": 23.0
    },
    {
     "cost": 8000.0,
-    "damage": 325.0,
+    "damage": 406.25,
     "attack_cooldown": 6.5,
     "range": 25.0
    },
    {
     "cost": 12000.0,
-    "damage": 500.0,
+    "damage": 625.0,
     "attack_cooldown": 6.0,
     "range": 27.0
    }
@@ -41915,19 +42665,19 @@
   "spawn_cap": 4.0,
   "cost": 900.0,
   "primary_attack_no_upgrades": "rukia:tsuki",
-  "damage": 100.0,
+  "damage": 125.0,
   "attack_cooldown": 7.0,
   "range": 12.0,
   "upgrade": [
    {
     "cost": 1350.0,
-    "damage": 125.0,
+    "damage": 156.25,
     "attack_cooldown": 7.0,
     "range": 13.0
    },
    {
     "cost": 1700.0,
-    "damage": 150.0,
+    "damage": 187.5,
     "attack_cooldown": 7.0,
     "range": 15.0
    },
@@ -41935,25 +42685,25 @@
     "note": "+ Second Dance: Hakuren",
     "primary_attack": "rukia:juhaku",
     "cost": 2150.0,
-    "damage": 175.0,
+    "damage": 218.75,
     "attack_cooldown": 15.0,
     "range": 20.0
    },
    {
     "cost": 2400.0,
-    "damage": 200.0,
+    "damage": 250.0,
     "attack_cooldown": 15.0,
     "range": 20.0
    },
    {
     "cost": 3100.0,
-    "damage": 250.0,
+    "damage": 312.5,
     "attack_cooldown": 14.0,
     "range": 20.0
    },
    {
     "cost": 3300.0,
-    "damage": 300.0,
+    "damage": 375.0,
     "attack_cooldown": 14.0,
     "range": 20.0
    },
@@ -41961,13 +42711,13 @@
     "note": "+ Third Dance: Shirafune",
     "primary_attack": "rukia:hakuren",
     "cost": 5250.0,
-    "damage": 400.0,
+    "damage": 500.0,
     "attack_cooldown": 13.0,
     "range": 21.0
    },
    {
     "cost": 5500.0,
-    "damage": 500.0,
+    "damage": 625.0,
     "attack_cooldown": 12.0,
     "range": 22.0
    }
@@ -42129,7 +42879,7 @@
   "shiny": true,
   "_base_damage_type": "magic",
   "_secondary_damage_types": {
-   "dark_damage": true
+   "air_damage": true
   },
   "spawn_cap": 4.0,
   "evolved": {
@@ -42233,6 +42983,9 @@
   "shiny": true,
   "animation_set": "sword:1h",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "spawn_cap": 3.0,
   "cost": 1400.0,
   "primary_attack_no_upgrades": "aizen:lightning",
@@ -42360,6 +43113,9 @@
   "shiny": true,
   "animation_set": "sword:1h",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "evolved": {
    "from": "aizen",
    "use_own_model": true
@@ -42732,25 +43488,25 @@
   "hill_unit": true,
   "primary_attack_no_upgrades": "uryu:shot",
   "cost": 1250.0,
-  "damage": 78.0,
+  "damage": 105.0,
   "attack_cooldown": 6.0,
   "range": 20.0,
   "upgrade": [
    {
     "cost": 1500.0,
-    "damage": 130.0,
+    "damage": 176.0,
     "attack_cooldown": 5.5,
     "range": 20.5
    },
    {
     "cost": 2000.0,
-    "damage": 195.0,
+    "damage": 263.0,
     "attack_cooldown": 5.5,
     "range": 21.0
    },
    {
     "cost": 2500.0,
-    "damage": 260.0,
+    "damage": 351.0,
     "attack_cooldown": 5.0,
     "range": 22.0
    },
@@ -42758,31 +43514,31 @@
     "cost": 3500.0,
     "note": "+ Rain of Light",
     "primary_attack": "uryu:volley",
-    "damage": 325.0,
+    "damage": 439.0,
     "attack_cooldown": 5.0,
     "range": 25.0
    },
    {
     "cost": 5000.0,
-    "damage": 455.0,
+    "damage": 614.0,
     "attack_cooldown": 4.5,
     "range": 27.0
    },
    {
     "cost": 6500.0,
-    "damage": 585.0,
+    "damage": 790.0,
     "attack_cooldown": 4.5,
     "range": 30.0
    },
    {
     "cost": 8000.0,
-    "damage": 715.0,
+    "damage": 965.0,
     "attack_cooldown": 4.0,
     "range": 35.0
    },
    {
     "cost": 9000.0,
-    "damage": 780.0,
+    "damage": 1053.0,
     "attack_cooldown": 4.0,
     "range": 40.0
    }
@@ -42868,25 +43624,25 @@
   "crit_chance": 0.25,
   "primary_attack_no_upgrades": "uryu:shot",
   "cost": 1250.0,
-  "damage": 97.5,
+  "damage": 131.25,
   "attack_cooldown": 6.0,
   "range": 20.0,
   "upgrade": [
    {
     "cost": 1500.0,
-    "damage": 162.5,
+    "damage": 220.0,
     "attack_cooldown": 5.5,
     "range": 20.5
    },
    {
     "cost": 2000.0,
-    "damage": 243.75,
+    "damage": 328.75,
     "attack_cooldown": 5.5,
     "range": 21.0
    },
    {
     "cost": 2500.0,
-    "damage": 325.0,
+    "damage": 438.75,
     "attack_cooldown": 5.0,
     "range": 22.0
    },
@@ -42894,25 +43650,25 @@
     "cost": 3500.0,
     "note": "+ Rain of Light",
     "primary_attack": "uryu:volley",
-    "damage": 406.25,
+    "damage": 548.75,
     "attack_cooldown": 5.0,
     "range": 25.0
    },
    {
     "cost": 5000.0,
-    "damage": 568.75,
+    "damage": 767.5,
     "attack_cooldown": 4.5,
     "range": 27.0
    },
    {
     "cost": 6500.0,
-    "damage": 731.25,
+    "damage": 987.5,
     "attack_cooldown": 4.5,
     "range": 30.0
    },
    {
     "cost": 8000.0,
-    "damage": 893.75,
+    "damage": 1206.25,
     "attack_cooldown": 4.0,
     "range": 35.0
    },
@@ -42925,13 +43681,13 @@
       "priority": 0.0
      }
     ],
-    "damage": 975.0,
+    "damage": 1316.25,
     "attack_cooldown": 4.0,
     "range": 40.0
    },
    {
     "cost": 10000.0,
-    "damage": 1137.5,
+    "damage": 1536.25,
     "attack_cooldown": 3.5,
     "range": 45.0
    }
@@ -42962,6 +43718,9 @@
   "shiny": true,
   "animation_set": "starrk",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
   "spawn_cap": 3.0,
   "primary_attack_no_upgrades": "starrk:shoot",
   "cost": 1600.0,
@@ -43095,6 +43854,9 @@
   "shiny": true,
   "animation_set": "starrk",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
   "spawn_cap": 3.0,
   "evolved": {
    "from": "starrk",
@@ -43580,33 +44342,36 @@
  },
  "piccolo": {
   "id": "piccolo",
-  "name": "Piccoru",
+  "name": "Green Alien",
   "rarity": "Epic",
   "shiny": true,
   "animation_set": "default",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "spawn_cap": 5.0,
   "cost": 500.0,
   "primary_attack_no_upgrades": "piccolo:special_beam_cannon",
-  "damage": 8.0,
+  "damage": 12.0,
   "attack_cooldown": 10.0,
   "range": 30.0,
   "upgrade": [
    {
     "cost": 750.0,
-    "damage": 20.0,
+    "damage": 30.0,
     "attack_cooldown": 10.0,
     "range": 30.0
    },
    {
     "cost": 1100.0,
-    "damage": 25.0,
+    "damage": 37.5,
     "attack_cooldown": 8.0,
     "range": 35.0
    },
    {
     "cost": 1300.0,
-    "damage": 35.0,
+    "damage": 52.5,
     "attack_cooldown": 8.0,
     "range": 35.0
    },
@@ -43614,13 +44379,13 @@
     "note": "+ Explosive Breath Cannon",
     "primary_attack": "piccolo:mouth_beam",
     "cost": 1750.0,
-    "damage": 45.0,
+    "damage": 67.5,
     "attack_cooldown": 7.0,
     "range": 40.0
    },
    {
     "cost": 2000.0,
-    "damage": 60.0,
+    "damage": 90.0,
     "attack_cooldown": 6.0,
     "range": 45.0
    }
@@ -43654,6 +44419,9 @@
   "shiny": true,
   "animation_set": "fly_1",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "spawn_cap": 5.0,
   "shiny_animation_sets": {
    "pet": "frieza_pod",
@@ -43661,26 +44429,26 @@
   },
   "primary_attack_no_upgrades": "frieza:death_beam",
   "cost": 525.0,
-  "damage": 9.0,
+  "damage": 13.5,
   "health": 100.0,
   "attack_cooldown": 5.0,
   "range": 15.0,
   "upgrade": [
    {
     "cost": 1000.0,
-    "damage": 20.0,
+    "damage": 30.0,
     "attack_cooldown": 4.5,
     "range": 16.0
    },
    {
     "cost": 1550.0,
-    "damage": 35.0,
+    "damage": 52.5,
     "attack_cooldown": 4.0,
     "range": 17.0
    },
    {
     "cost": 1750.0,
-    "damage": 50.0,
+    "damage": 75.0,
     "attack_cooldown": 4.0,
     "range": 18.0
    },
@@ -43688,13 +44456,13 @@
     "cost": 3250.0,
     "note": "+ Death Ball",
     "primary_attack": "frieza:ball",
-    "damage": 100.0,
+    "damage": 150.0,
     "attack_cooldown": 8.0,
     "range": 20.0
    },
    {
     "cost": 2000.0,
-    "damage": 125.0,
+    "damage": 187.5,
     "attack_cooldown": 7.0,
     "range": 22.0
    }
@@ -43741,25 +44509,25 @@
   "spawn_cap": 5.0,
   "cost": 525.0,
   "primary_attack_no_upgrades": "zenitsu:lightning",
-  "damage": 15.0,
+  "damage": 22.5,
   "attack_cooldown": 3.0,
   "range": 15.0,
   "upgrade": [
    {
     "cost": 400.0,
-    "damage": 25.0,
+    "damage": 37.5,
     "attack_cooldown": 3.0,
     "range": 16.0
    },
    {
     "cost": 500.0,
-    "damage": 30.0,
+    "damage": 45.0,
     "attack_cooldown": 2.5,
     "range": 17.0
    },
    {
     "cost": 600.0,
-    "damage": 40.0,
+    "damage": 60.0,
     "attack_cooldown": 2.5,
     "range": 18.0
    },
@@ -43767,13 +44535,13 @@
     "cost": 3000.0,
     "note": "+ Thunderclap and Flash",
     "primary_attack": "zenitsu:lightning_2",
-    "damage": 55.0,
+    "damage": 82.5,
     "attack_cooldown": 6.0,
     "range": 20.0
    },
    {
     "cost": 5000.0,
-    "damage": 75.0,
+    "damage": 112.5,
     "attack_cooldown": 4.0,
     "range": 22.0
    }
@@ -43813,31 +44581,31 @@
   "spawn_cap": 4.0,
   "cost": 500.0,
   "primary_attack_no_upgrades": "todoroki:ice",
-  "damage": 10.0,
+  "damage": 15.0,
   "attack_cooldown": 5.0,
   "range": 10.0,
   "upgrade": [
    {
     "cost": 750.0,
-    "damage": 24.0,
+    "damage": 36.0,
     "attack_cooldown": 5.0,
     "range": 10.0
    },
    {
     "cost": 1250.0,
-    "damage": 37.0,
+    "damage": 55.5,
     "attack_cooldown": 4.5,
     "range": 11.0
    },
    {
     "cost": 1750.0,
-    "damage": 55.0,
+    "damage": 82.5,
     "attack_cooldown": 4.5,
     "range": 12.0
    },
    {
     "cost": 2250.0,
-    "damage": 75.0,
+    "damage": 112.5,
     "attack_cooldown": 4.0,
     "range": 12.0
    },
@@ -43845,7 +44613,7 @@
     "cost": 3500.0,
     "note": "+ Fire and Ice",
     "primary_attack": "todoroki:ice_fire",
-    "damage": 100.0,
+    "damage": 150.0,
     "attack_cooldown": 4.0,
     "range": 13.0
    }
@@ -43883,25 +44651,25 @@
   "spawn_cap": 6.0,
   "cost": 575.0,
   "primary_attack_no_upgrades": "ichigo_mask:cross",
-  "damage": 5.0,
+  "damage": 7.5,
   "attack_cooldown": 5.0,
   "range": 20.0,
   "upgrade": [
    {
     "cost": 750.0,
-    "damage": 8.0,
+    "damage": 12.0,
     "attack_cooldown": 4.5,
     "range": 21.0
    },
    {
     "cost": 1150.0,
-    "damage": 14.0,
+    "damage": 21.0,
     "attack_cooldown": 4.5,
     "range": 22.0
    },
    {
     "cost": 1450.0,
-    "damage": 20.0,
+    "damage": 30.0,
     "attack_cooldown": 4.0,
     "range": 23.0
    },
@@ -43909,13 +44677,13 @@
     "cost": 2500.0,
     "note": "+ Getsuga Tensho",
     "primary_attack": "ichigo_mask:slash",
-    "damage": 25.0,
+    "damage": 37.5,
     "attack_cooldown": 4.0,
     "range": 25.0
    },
    {
     "cost": 4000.0,
-    "damage": 30.0,
+    "damage": 45.0,
     "attack_cooldown": 3.0,
     "range": 30.0
    }
@@ -43951,31 +44719,31 @@
   "spawn_cap": 5.0,
   "cost": 525.0,
   "primary_attack_no_upgrades": "killua:thunderbolt",
-  "damage": 8.0,
+  "damage": 12.0,
   "attack_cooldown": 4.0,
   "range": 10.0,
   "upgrade": [
    {
     "cost": 750.0,
-    "damage": 15.0,
+    "damage": 22.5,
     "attack_cooldown": 4.0,
     "range": 11.0
    },
    {
     "cost": 1100.0,
-    "damage": 25.0,
+    "damage": 37.5,
     "attack_cooldown": 3.5,
     "range": 12.0
    },
    {
     "cost": 1450.0,
-    "damage": 40.0,
+    "damage": 60.0,
     "attack_cooldown": 3.5,
     "range": 13.0
    },
    {
     "cost": 1750.0,
-    "damage": 50.0,
+    "damage": 75.0,
     "attack_cooldown": 3.0,
     "range": 14.0
    },
@@ -43983,13 +44751,13 @@
     "cost": 2500.0,
     "note": "+ Godspeed",
     "primary_attack": "killua:godspeed",
-    "damage": 70.0,
+    "damage": 105.0,
     "attack_cooldown": 5.0,
     "range": 20.0
    },
    {
     "cost": 3500.0,
-    "damage": 85.0,
+    "damage": 127.5,
     "attack_cooldown": 4.5,
     "range": 25.0
    }
@@ -44035,25 +44803,25 @@
   "spawn_cap": 5.0,
   "cost": 550.0,
   "primary_attack_no_upgrades": "sasuke:chidori",
-  "damage": 7.0,
+  "damage": 10.5,
   "attack_cooldown": 5.0,
   "range": 12.0,
   "upgrade": [
    {
     "cost": 750.0,
-    "damage": 16.0,
+    "damage": 24.0,
     "attack_cooldown": 5.0,
     "range": 13.0
    },
    {
     "cost": 1250.0,
-    "damage": 27.0,
+    "damage": 40.5,
     "attack_cooldown": 4.5,
     "range": 14.0
    },
    {
     "cost": 2000.0,
-    "damage": 45.0,
+    "damage": 67.5,
     "attack_cooldown": 4.5,
     "range": 15.0
    },
@@ -44061,13 +44829,13 @@
     "cost": 3500.0,
     "note": "+ Lightning Cutter",
     "primary_attack": "kakashi:lightning",
-    "damage": 45.0,
+    "damage": 67.5,
     "attack_cooldown": 4.0,
     "range": 20.0
    },
    {
     "cost": 4500.0,
-    "damage": 55.0,
+    "damage": 82.5,
     "attack_cooldown": 4.0,
     "range": 25.0
    }
@@ -44096,28 +44864,31 @@
   "health": 100.0,
   "animation_set": "inosuke",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
   "spawn_cap": 6.0,
   "cost": 550.0,
   "primary_attack_no_upgrades": "inosuke:cross",
-  "damage": 17.0,
+  "damage": 25.5,
   "attack_cooldown": 5.0,
   "range": 8.0,
   "upgrade": [
    {
     "cost": 750.0,
-    "damage": 40.0,
+    "damage": 60.0,
     "attack_cooldown": 5.0,
     "range": 8.0
    },
    {
     "cost": 1100.0,
-    "damage": 55.0,
+    "damage": 82.5,
     "attack_cooldown": 4.5,
     "range": 9.0
    },
    {
     "cost": 1500.0,
-    "damage": 75.0,
+    "damage": 112.5,
     "attack_cooldown": 4.5,
     "range": 10.0
    },
@@ -44125,13 +44896,13 @@
     "cost": 2500.0,
     "note": "+ Beast Spin",
     "primary_attack": "inosuke:slashes",
-    "damage": 90.0,
+    "damage": 135.0,
     "attack_cooldown": 4.0,
     "range": 12.0
    },
    {
     "cost": 3250.0,
-    "damage": 105.0,
+    "damage": 157.5,
     "attack_cooldown": 3.5,
     "range": 13.0
    }
@@ -44218,41 +44989,44 @@
  },
  "overhaul": {
   "id": "overhaul",
-  "name": "Underhaul",
+  "name": "Restructure",
   "rarity": "Epic",
   "health": 5000.0,
   "speed": 15.0,
   "animation_set": "default",
   "shiny": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "spawn_cap": 5.0,
   "cost": 525.0,
   "primary_attack_no_upgrades": "overhaul:deconstruct",
-  "damage": 15.0,
+  "damage": 22.5,
   "attack_cooldown": 3.0,
   "range": 15.0,
   "upgrade": [
    {
     "cost": 550.0,
-    "damage": 30.0,
+    "damage": 45.0,
     "attack_cooldown": 3.0,
     "range": 16.0
    },
    {
     "cost": 650.0,
-    "damage": 37.0,
+    "damage": 55.5,
     "attack_cooldown": 2.5,
     "range": 17.0
    },
    {
     "cost": 1250.0,
-    "damage": 60.0,
+    "damage": 90.0,
     "attack_cooldown": 2.5,
     "range": 18.0
    },
    {
     "cost": 1550.0,
-    "damage": 70.0,
+    "damage": 105.0,
     "attack_cooldown": 2.0,
     "range": 19.0
    },
@@ -44260,13 +45034,13 @@
     "cost": 3500.0,
     "note": "+ Reassemble",
     "primary_attack": "overhaul:spikes",
-    "damage": 70.0,
+    "damage": 105.0,
     "attack_cooldown": 5.0,
     "range": 22.0
    },
    {
     "cost": 3000.0,
-    "damage": 80.0,
+    "damage": 120.0,
     "attack_cooldown": 4.5,
     "range": 25.0
    }
@@ -44763,7 +45537,7 @@
  },
  "gajeel": {
   "id": "gajeel",
-  "name": "Gajoze",
+  "name": "Blacksteel",
   "rarity": "Legendary",
   "shiny": true,
   "animation_set": "gajeel",
@@ -44843,7 +45617,7 @@
  },
  "juvia": {
   "id": "juvia",
-  "name": "Juvy",
+  "name": "Jane",
   "rarity": "Legendary",
   "shiny": true,
   "animation_set": "juvia",
@@ -45411,7 +46185,7 @@
  },
  "erza_samurai": {
   "id": "erza_samurai",
-  "name": "Elize (True Heart)",
+  "name": "Elize (True Soul)",
   "rarity": "Mythic",
   "shiny": true,
   "animation_set": "erza_samurai",
@@ -45737,8 +46511,6 @@
   "animation_set": "lucy",
   "_base_damage_type": "magic",
   "_show_secondary_damage_types": {
-   "physical": true,
-   "water_damage": true,
    "light_damage": true
   },
   "unsellable": true,
@@ -45877,8 +46649,6 @@
   "animation_set": "lucy",
   "_base_damage_type": "magic",
   "_show_secondary_damage_types": {
-   "physical": true,
-   "water_damage": true,
    "light_damage": true
   },
   "unsellable": true,
@@ -46076,6 +46846,9 @@
   "shiny": true,
   "animation_set": "gildarts",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "cost": 1500.0,
   "primary_attack_no_upgrades": "gildarts:punch",
   "damage": 150.0,
@@ -46202,6 +46975,9 @@
   "shiny": true,
   "animation_set": "gildarts",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "evolved": {
    "from": "gildarts",
    "use_own_model": true
@@ -46300,7 +47076,7 @@
  },
  "luffy_nightmare": {
   "id": "luffy_nightmare",
-  "name": "Nightmare Joykid",
+  "name": "Nightmare Joyo",
   "rarity": "Legendary",
   "shiny": true,
   "animation_set": "luffy_nightmare",
@@ -46389,6 +47165,9 @@
   "shiny": true,
   "animation_set": "perona",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "limited": {},
   "hide_from_banner": true,
   "hill_unit": true,
@@ -46510,6 +47289,9 @@
   "shiny": true,
   "animation_set": "perona",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "limited": {},
   "hide_from_banner": true,
   "hill_unit": true,
@@ -46728,6 +47510,9 @@
   "shiny": true,
   "animation_set": "brook",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "limited": {},
   "hide_from_banner": true,
   "evolved": {
@@ -47382,6 +48167,9 @@
   "health": 100.0,
   "animation_set": "default",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "spawn_cap": 5.0,
   "cost": 750.0,
   "primary_attack_no_upgrades": "gon:scissors",
@@ -47490,6 +48278,9 @@
   "health": 100.0,
   "animation_set": "meruem",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "spawn_cap": 4.0,
   "cost": 1300.0,
   "primary_attack_no_upgrades": "meruem:summersault",
@@ -47612,6 +48403,9 @@
   "health": 100.0,
   "animation_set": "meruem_evolved",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "evolved": {
    "from": "meruem",
    "use_own_model": true
@@ -47705,6 +48499,9 @@
   "animation_set": "pitou",
   "passive_accessory_anim": "pitou_tail",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
   "spawn_cap": 4.0,
   "cost": 1350.0,
   "primary_attack_no_upgrades": "pitou:dash_slash",
@@ -48167,6 +48964,9 @@
   "health": 100.0,
   "animation_set": "gon_adult",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "cost": 1750.0,
   "primary_attack_no_upgrades": "gon_adult:single_smash",
   "damage": 500.0,
@@ -48220,7 +49020,7 @@
    },
    {
     "cost": 12500.0,
-    "damage": 6500.0,
+    "damage": 7500.0,
     "attack_cooldown": 15.0,
     "range": 30.0
    }
@@ -48299,6 +49099,9 @@
   "health": 100.0,
   "animation_set": "gon_adult",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "air_damage": true
+  },
   "cost": 1750.0,
   "primary_attack_no_upgrades": "gon_adult:single_smash",
   "damage": 750.0,
@@ -48642,14 +49445,17 @@
  },
  "yuta": {
   "id": "yuta",
-  "name": "Mimic Sorcerer",
+  "name": "Sora",
   "rarity": "Mythic",
   "shiny": true,
   "animation_set": "yuta",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "cost": 1400.0,
   "primary_attack_no_upgrades": "yuta:slash",
-  "damage": 120.0,
+  "damage": 150.0,
   "attack_cooldown": 6.0,
   "range": 17.0,
   "spawn_cap": 3.0,
@@ -48664,13 +49470,13 @@
     "cost": 2800.0,
     "note": "+ Black Flash Punch",
     "primary_attack": "yuta:flash",
-    "damage": 562.5,
+    "damage": 563.0,
     "attack_cooldown": 5.5,
     "range": 18.0
    },
    {
     "cost": 3500.0,
-    "damage": 812.5,
+    "damage": 813.0,
     "attack_cooldown": 5.0,
     "range": 19.0
    },
@@ -48763,11 +49569,14 @@
  },
  "yuta_evolved": {
   "id": "yuta_evolved",
-  "name": "Mimic Sorcerer (Cursed Child)",
+  "name": "Sora (Phantom Air)",
   "rarity": "Mythic",
   "shiny": true,
   "animation_set": "yuta",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "evolved": {
    "from": "yuta",
    "use_own_model": true
@@ -48792,13 +49601,13 @@
     "cost": 2800.0,
     "note": "+ Black Flash Punch",
     "primary_attack": "yuta:flash",
-    "damage": 843.75,
+    "damage": 844.5,
     "attack_cooldown": 5.5,
     "range": 18.0
    },
    {
     "cost": 3500.0,
-    "damage": 1218.75,
+    "damage": 1219.5,
     "attack_cooldown": 5.0,
     "range": 19.0
    },
@@ -48870,7 +49679,7 @@
  },
  "itadori": {
   "id": "itadori",
-  "name": "Itukoda",
+  "name": "Ian",
   "rarity": "Mythic",
   "shiny": true,
   "animation_set": "itadori",
@@ -48993,7 +49802,7 @@
  },
  "sukuna": {
   "id": "sukuna",
-  "name": "Cursed King",
+  "name": "Cursed Lord",
   "rarity": "Mythic",
   "shiny": true,
   "animation_set": "sukuna",
@@ -49020,7 +49829,7 @@
    },
    {
     "cost": 3000.0,
-    "damage": 1075.0,
+    "damage": 1125.0,
     "attack_cooldown": 6.5,
     "range": 19.5
    },
@@ -49493,6 +50302,9 @@
   "shiny": true,
   "animation_set": "kento",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
   "evolved": {
    "from": "kento"
   },
@@ -49605,6 +50417,9 @@
   "shiny": true,
   "animation_set": "nobara",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
   "hill_unit": true,
   "cost": 800.0,
   "primary_attack_no_upgrades": "nobara:nail",
@@ -49684,6 +50499,9 @@
   "shiny": true,
   "animation_set": "toge",
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "cost": 850.0,
   "primary_attack_no_upgrades": "toge:shout_explode",
   "damage": 100.0,
@@ -50001,7 +50819,7 @@
   "hide_from_banner": true,
   "_base_damage_type": "magic",
   "_secondary_damage_types": {
-   "fire_damage": true
+   "water_damage": true
   },
   "special_note": "[Limited] - Obtained by achieving a top 25 infinite run in Update 1-2",
   "special_note_shiny": "[Limited] - Obtained by achieving a top 10 infinite run in Update 1-2",
@@ -50089,7 +50907,7 @@
  },
  "future_gohan": {
   "id": "future_gohan",
-  "name": "Future Guhon",
+  "name": "Future Savior",
   "rarity": "Exclusive",
   "health": 2000.0,
   "speed": 15.0,
@@ -50097,6 +50915,9 @@
   "animation_set": "default",
   "hide_from_banner": true,
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
   "special_note": "[Limited] - Obtained by achieving a top 25 infinite run in Week 1",
   "special_note_shiny": "[Limited] - Obtained by achieving a top 10 infinite run in Week 1",
   "blessing": {
@@ -50197,6 +51018,9 @@
   "animation_set": "default",
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "hill_unit": true,
   "special_note": "[Limited] - Obtained by achieving a top 25 infinite run in Update 3-4",
   "special_note_shiny": "[Limited] - Obtained by achieving a top 10 infinite run in Update 3-4",
@@ -50286,7 +51110,7 @@
  },
  "kuma_unit": {
   "id": "kuma_unit",
-  "name": "Komo",
+  "name": "Panda",
   "rarity": "Exclusive",
   "health": 2000.0,
   "speed": 15.0,
@@ -50294,6 +51118,9 @@
   "animation_set": "default",
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "lightning_damage": true
+  },
   "special_note": "[Limited] - Obtained by achieving a top 25 infinite run by Update 7",
   "special_note_shiny": "[Limited] - Obtained by achieving a top 10 infinite run by Update 7",
   "blessing": {
@@ -50390,6 +51217,9 @@
   "animation_set": "tengen",
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "special_note": "[Limited] - Obtained by reaching Room 100 in Update 6",
   "special_note_shiny": "[Limited] - Obtained by reaching a rank of Master or higher in Update 6",
   "blessing": {
@@ -50476,7 +51306,7 @@
  },
  "pain": {
   "id": "pain",
-  "name": "Agony",
+  "name": "Raukai",
   "shiny": true,
   "rarity": "Legendary",
   "animation_set": "naruto",
@@ -50489,30 +51319,30 @@
   "cooldown": 10.0,
   "primary_attack_no_upgrades": "pain:meteor",
   "attack_cooldown": 10.0,
-  "damage": 35.0,
+  "damage": 43.75,
   "range": 10.0,
   "upgrade": [
    {
     "cost": 1150.0,
-    "damage": 70.0,
+    "damage": 87.5,
     "attack_cooldown": 9.0,
     "range": 11.0
    },
    {
     "cost": 1250.0,
-    "damage": 100.0,
+    "damage": 125.0,
     "attack_cooldown": 8.5,
     "range": 12.0
    },
    {
     "cost": 1500.0,
-    "damage": 125.0,
+    "damage": 156.25,
     "attack_cooldown": 8.0,
     "range": 13.0
    },
    {
     "cost": 2500.0,
-    "damage": 150.0,
+    "damage": 187.5,
     "attack_cooldown": 7.0,
     "range": 14.0
    },
@@ -50520,19 +51350,19 @@
     "note": "+ Almighty Push",
     "primary_attack": "pain:almighty_push",
     "cost": 6000.0,
-    "damage": 200.0,
+    "damage": 250.0,
     "attack_cooldown": 6.5,
     "range": 16.0
    },
    {
     "cost": 7500.0,
-    "damage": 225.0,
+    "damage": 281.25,
     "attack_cooldown": 6.0,
     "range": 17.0
    },
    {
     "cost": 8500.0,
-    "damage": 300.0,
+    "damage": 375.0,
     "attack_cooldown": 6.0,
     "range": 18.5
    }
@@ -50561,6 +51391,9 @@
   "spawn_unit": true,
   "unsellable": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "rarity": "Legendary",
   "shiny": true,
   "animation_set": "titan",
@@ -50736,30 +51569,30 @@
   "cooldown": 10.0,
   "primary_attack_no_upgrades": "gold_experience:frog_throw_2",
   "attack_cooldown": 7.0,
-  "damage": 60.0,
+  "damage": 75.0,
   "range": 9.0,
   "upgrade": [
    {
     "cost": 1200.0,
-    "damage": 120.0,
+    "damage": 150.0,
     "attack_cooldown": 6.0,
     "range": 9.5
    },
    {
     "cost": 1750.0,
-    "damage": 175.0,
+    "damage": 218.75,
     "attack_cooldown": 5.0,
     "range": 10.0
    },
    {
     "cost": 2200.0,
-    "damage": 245.0,
+    "damage": 306.25,
     "attack_cooldown": 5.0,
     "range": 11.5
    },
    {
     "cost": 2750.0,
-    "damage": 300.0,
+    "damage": 375.0,
     "attack_cooldown": 4.5,
     "range": 12.0
    },
@@ -50767,13 +51600,13 @@
     "note": "+ Life, spring forth!",
     "primary_attack": "gold_experience:tree",
     "cost": 6000.0,
-    "damage": 350.0,
+    "damage": 437.5,
     "attack_cooldown": 4.5,
     "range": 15.0
    },
    {
     "cost": 6500.0,
-    "damage": 400.0,
+    "damage": 500.0,
     "attack_cooldown": 4.5,
     "range": 17.0
    }
@@ -50814,29 +51647,29 @@
   "range": 15.0,
   "primary_attack_no_upgrades": "dabi:fire_punch",
   "attack_cooldown": 7.0,
-  "damage": 25.0,
+  "damage": 31.25,
   "upgrade": [
    {
     "cost": 1250.0,
-    "damage": 50.0,
+    "damage": 62.5,
     "attack_cooldown": 6.0,
     "range": 17.0
    },
    {
     "cost": 1700.0,
-    "damage": 65.0,
+    "damage": 81.25,
     "attack_cooldown": 5.0,
     "range": 18.0
    },
    {
     "cost": 2200.0,
-    "damage": 100.0,
+    "damage": 125.0,
     "attack_cooldown": 5.0,
     "range": 19.0
    },
    {
     "cost": 2500.0,
-    "damage": 125.0,
+    "damage": 156.25,
     "attack_cooldown": 4.5,
     "range": 20.0
    },
@@ -50844,19 +51677,19 @@
     "note": "+ Cremation",
     "primary_attack": "dabi:cremation",
     "cost": 4000.0,
-    "damage": 225.0,
+    "damage": 281.25,
     "attack_cooldown": 8.5,
     "range": 22.0
    },
    {
     "cost": 8500.0,
-    "damage": 275.0,
+    "damage": 343.75,
     "attack_cooldown": 8.0,
     "range": 24.0
    },
    {
     "cost": 12500.0,
-    "damage": 400.0,
+    "damage": 500.0,
     "attack_cooldown": 7.0,
     "range": 26.0
    }
@@ -50897,23 +51730,23 @@
   "spawn_cap": 5.0,
   "primary_attack_no_upgrades": "goku_ssb:kamehameha",
   "attack_cooldown": 10.0,
-  "damage": 25.0,
+  "damage": 31.25,
   "upgrade": [
    {
     "cost": 1100.0,
-    "damage": 50.0,
+    "damage": 62.5,
     "attack_cooldown": 9.5,
     "range": 15.5
    },
    {
     "cost": 1500.0,
-    "damage": 75.0,
+    "damage": 93.75,
     "attack_cooldown": 9.5,
     "range": 16.0
    },
    {
     "cost": 3000.0,
-    "damage": 140.0,
+    "damage": 175.0,
     "attack_cooldown": 9.0,
     "range": 16.5
    },
@@ -50921,19 +51754,19 @@
     "note": "+ Kaio-ken x20",
     "primary_attack": "goku_ssb:kamehameha_kaio",
     "cost": 5500.0,
-    "damage": 225.0,
+    "damage": 281.25,
     "attack_cooldown": 8.0,
     "range": 20.0
    },
    {
     "cost": 7500.0,
-    "damage": 350.0,
+    "damage": 437.5,
     "attack_cooldown": 8.0,
     "range": 22.0
    },
    {
     "cost": 9000.0,
-    "damage": 500.0,
+    "damage": 625.0,
     "attack_cooldown": 7.0,
     "range": 24.0
    }
@@ -51036,13 +51869,16 @@
  },
  "luffy_marineford": {
   "id": "luffy_marineford",
-  "name": "Joykid  (Navy Bay)",
+  "name": "Joyo (Navy Bay)",
   "rarity": "Epic",
   "shiny": false,
   "hide_from_banner": true,
   "health": 100.0,
   "animation_set": "default",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
   "limited": {},
   "spawn_cap": 5.0,
   "cost": 525.0,
@@ -51113,31 +51949,31 @@
   },
   "cost": 525.0,
   "primary_attack_no_upgrades": "law:shot",
-  "damage": 20.0,
+  "damage": 30.0,
   "attack_cooldown": 4.0,
   "range": 15.0,
   "upgrade": [
    {
     "cost": 650.0,
-    "damage": 42.0,
+    "damage": 63.0,
     "attack_cooldown": 4.0,
     "range": 16.0
    },
    {
     "cost": 800.0,
-    "damage": 70.0,
+    "damage": 105.0,
     "attack_cooldown": 4.0,
     "range": 17.0
    },
    {
     "cost": 1300.0,
-    "damage": 95.0,
+    "damage": 142.5,
     "attack_cooldown": 3.5,
     "range": 18.0
    },
    {
     "cost": 2100.0,
-    "damage": 150.0,
+    "damage": 225.0,
     "attack_cooldown": 3.5,
     "range": 19.0
    },
@@ -51145,13 +51981,13 @@
     "cost": 2750.0,
     "note": "+ Gamma Knife",
     "primary_attack": "law:gamma",
-    "damage": 225.0,
+    "damage": 337.5,
     "attack_cooldown": 3.5,
     "range": 20.0
    },
    {
     "cost": 3500.0,
-    "damage": 250.0,
+    "damage": 375.0,
     "attack_cooldown": 3.0,
     "range": 25.0
    }
@@ -51293,19 +52129,19 @@
   "animation_set": "default",
   "cost": 550.0,
   "primary_attack_no_upgrades": "crocodile:spikes",
-  "damage": 10.0,
+  "damage": 15.0,
   "attack_cooldown": 8.0,
   "range": 19.0,
   "upgrade": [
    {
     "cost": 1000.0,
-    "damage": 25.0,
+    "damage": 37.5,
     "attack_cooldown": 8.0,
     "range": 20.0
    },
    {
     "cost": 1250.0,
-    "damage": 37.0,
+    "damage": 55.5,
     "attack_cooldown": 7.5,
     "range": 21.0
    },
@@ -51313,19 +52149,19 @@
     "note": "+ Pesado",
     "primary_attack": "crocodile:throw_explosion",
     "cost": 1500.0,
-    "damage": 55.0,
+    "damage": 82.5,
     "attack_cooldown": 7.0,
     "range": 21.5
    },
    {
     "cost": 2000.0,
-    "damage": 75.0,
+    "damage": 112.5,
     "attack_cooldown": 6.5,
     "range": 22.0
    },
    {
     "cost": 2500.0,
-    "damage": 90.0,
+    "damage": 135.0,
     "attack_cooldown": 6.0,
     "range": 22.0
    },
@@ -51333,13 +52169,13 @@
     "note": "+ Sables",
     "primary_attack": "crocodile:tornado",
     "cost": 3000.0,
-    "damage": 150.0,
+    "damage": 225.0,
     "attack_cooldown": 6.5,
     "range": 22.5
    },
    {
     "cost": 3500.0,
-    "damage": 200.0,
+    "damage": 300.0,
     "attack_cooldown": 6.0,
     "range": 23.0
    }
@@ -51380,23 +52216,23 @@
   "spawn_cap": 5.0,
   "primary_attack_no_upgrades": "blackbeard:liberation",
   "attack_cooldown": 8.0,
-  "damage": 30.0,
+  "damage": 37.5,
   "upgrade": [
    {
     "cost": 1250.0,
-    "damage": 60.0,
+    "damage": 75.0,
     "attack_cooldown": 7.0,
     "range": 14.0
    },
    {
     "cost": 1500.0,
-    "damage": 80.0,
+    "damage": 100.0,
     "attack_cooldown": 6.5,
     "range": 15.0
    },
    {
     "cost": 2250.0,
-    "damage": 125.0,
+    "damage": 156.25,
     "attack_cooldown": 6.5,
     "range": 16.0
    },
@@ -51404,25 +52240,25 @@
     "note": "+ Black Hole",
     "primary_attack": "blackbeard:black_hole",
     "cost": 5000.0,
-    "damage": 150.0,
+    "damage": 187.5,
     "attack_cooldown": 6.0,
     "range": 16.0
    },
    {
     "cost": 6500.0,
-    "damage": 200.0,
+    "damage": 250.0,
     "attack_cooldown": 6.0,
     "range": 16.5
    },
    {
     "cost": 7000.0,
-    "damage": 200.0,
+    "damage": 250.0,
     "attack_cooldown": 5.5,
     "range": 17.0
    },
    {
     "cost": 8000.0,
-    "damage": 250.0,
+    "damage": 312.5,
     "attack_cooldown": 5.0,
     "range": 17.5
    }
@@ -51449,7 +52285,7 @@
  },
  "mihawk": {
   "id": "mihawk",
-  "name": "Zorrawk",
+  "name": "Zenith",
   "rarity": "Legendary",
   "shiny": true,
   "_base_damage_type": "physical",
@@ -51460,25 +52296,25 @@
   "animation_set": "sword:1h_long",
   "cost": 825.0,
   "primary_attack_no_upgrades": "mihawk:rush",
-  "damage": 50.0,
+  "damage": 62.5,
   "attack_cooldown": 6.0,
   "range": 12.0,
   "upgrade": [
    {
     "cost": 600.0,
-    "damage": 75.0,
+    "damage": 93.75,
     "attack_cooldown": 6.0,
     "range": 13.0
    },
    {
     "cost": 750.0,
-    "damage": 90.0,
+    "damage": 112.5,
     "attack_cooldown": 5.0,
     "range": 14.0
    },
    {
     "cost": 1250.0,
-    "damage": 130.0,
+    "damage": 162.5,
     "attack_cooldown": 4.0,
     "range": 15.0
    },
@@ -51486,13 +52322,13 @@
     "note": "+ Yoru Slash",
     "primary_attack": "mihawk:slash",
     "cost": 7000.0,
-    "damage": 170.0,
+    "damage": 212.5,
     "attack_cooldown": 5.0,
     "range": 30.0
    },
    {
     "cost": 8000.0,
-    "damage": 250.0,
+    "damage": 312.5,
     "attack_cooldown": 5.0,
     "range": 35.0
    }
@@ -51526,7 +52362,7 @@
  },
  "kizaru_unit": {
   "id": "kizaru_unit",
-  "name": "Light Admiral",
+  "name": "Zap",
   "rarity": "Legendary",
   "shiny": true,
   "hill_unit": true,
@@ -51538,25 +52374,25 @@
   "animation_set": "default",
   "cost": 750.0,
   "primary_attack_no_upgrades": "kizaru_unit:barrage",
-  "damage": 25.0,
+  "damage": 31.25,
   "attack_cooldown": 6.0,
   "range": 12.0,
   "upgrade": [
    {
     "cost": 1500.0,
-    "damage": 50.0,
+    "damage": 62.5,
     "attack_cooldown": 6.0,
     "range": 13.0
    },
    {
     "cost": 2500.0,
-    "damage": 100.0,
+    "damage": 125.0,
     "attack_cooldown": 5.0,
     "range": 14.0
    },
    {
     "cost": 3500.0,
-    "damage": 200.0,
+    "damage": 250.0,
     "attack_cooldown": 5.0,
     "range": 15.0
    },
@@ -51564,13 +52400,13 @@
     "note": "+ Mirror Kick",
     "primary_attack": "kizaru:kick",
     "cost": 5000.0,
-    "damage": 250.0,
+    "damage": 312.5,
     "attack_cooldown": 4.5,
     "range": 20.0
    },
    {
     "cost": 7500.0,
-    "damage": 300.0,
+    "damage": 375.0,
     "attack_cooldown": 4.0,
     "range": 25.0
    }
@@ -51599,6 +52435,9 @@
   "health": 100.0,
   "animation_set": "whitebeard",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
   "cost": 1750.0,
   "primary_attack_no_upgrades": "whitebeard:slash",
   "damage": 225.0,
@@ -51976,7 +52815,7 @@
  },
  "akainu_evolved": {
   "id": "akainu_evolved",
-  "name": "Fleet Admiral Magma",
+  "name": "Captain Magma",
   "rarity": "Mythic",
   "shiny": true,
   "animation_set": "default",
@@ -51997,7 +52836,7 @@
   "upgrade": [
    {
     "cost": 1500.0,
-    "damage": 750.0,
+    "damage": 650.0,
     "attack_cooldown": 8.0,
     "range": 20.5
    },
@@ -52023,7 +52862,7 @@
    },
    {
     "cost": 5000.0,
-    "damage": 1400.0,
+    "damage": 1560.0,
     "attack_cooldown": 6.0,
     "range": 24.0
    },
@@ -52087,6 +52926,9 @@
   "animation_set": "shanks",
   "spawn_cap": 3.0,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
   "gone_parts": [
    "Left Arm"
   ],
@@ -52212,6 +53054,9 @@
   "shiny": true,
   "animation_set": "shanks",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
   "spawn_cap": 3.0,
   "gone_parts": [
    "Left Arm"
@@ -52312,52 +53157,52 @@
   "shiny": true,
   "_base_damage_type": "physical",
   "_show_secondary_damage_types": {
-   "fire_damage": true
+   "ice_damage": true
   },
   "spawn_cap": 4.0,
   "health": 100.0,
   "animation_set": "default",
-  "cost": 1400.0,
+  "cost": 1200.0,
   "primary_attack_no_upgrades": "katakuri:donut",
-  "damage": 120.0,
-  "attack_cooldown": 7.0,
-  "range": 16.0,
+  "damage": 40.0,
+  "attack_cooldown": 7.5,
+  "range": 18.0,
   "upgrade": [
    {
     "cost": 2100.0,
-    "damage": 360.0,
+    "damage": 120.0,
     "attack_cooldown": 7.0,
-    "range": 17.0
+    "range": 18.5
    },
    {
     "cost": 2750.0,
-    "damage": 600.0,
+    "damage": 200.0,
     "attack_cooldown": 6.5,
-    "range": 18.0
+    "range": 19.0
    },
    {
     "note": "+ Fire Mochi",
     "primary_attack": "katakuri:fire_mochi",
     "cost": 3500.0,
-    "damage": 900.0,
+    "damage": 300.0,
     "attack_cooldown": 6.5,
     "range": 20.0
    },
    {
     "cost": 4750.0,
-    "damage": 1050.0,
+    "damage": 350.0,
     "attack_cooldown": 6.0,
     "range": 21.0
    },
    {
     "cost": 5250.0,
-    "damage": 1200.0,
+    "damage": 400.0,
     "attack_cooldown": 6.0,
     "range": 22.0
    },
    {
     "cost": 7000.0,
-    "damage": 1350.0,
+    "damage": 450.0,
     "attack_cooldown": 6.0,
     "range": 22.0
    },
@@ -52365,13 +53210,13 @@
     "note": "+ Mochi Barrage",
     "primary_attack": "katakuri:mochi_barrage",
     "cost": 9000.0,
-    "damage": 1650.0,
+    "damage": 550.0,
     "attack_cooldown": 7.0,
     "range": 23.0
    },
    {
     "cost": 12000.0,
-    "damage": 1800.0,
+    "damage": 600.0,
     "attack_cooldown": 6.5,
     "range": 25.0
    }
@@ -52445,7 +53290,7 @@
   "shiny": true,
   "_base_damage_type": "physical",
   "_show_secondary_damage_types": {
-   "fire_damage": true
+   "ice_damage": true
   },
   "spawn_cap": 4.0,
   "health": 100.0,
@@ -52453,23 +53298,23 @@
   "evolved": {
    "from": "katakuri"
   },
-  "cost": 1400.0,
+  "cost": 1200.0,
   "primary_attack_no_upgrades": "katakuri:donut_evolved",
   "damage": 150.0,
-  "attack_cooldown": 7.0,
-  "range": 16.0,
+  "attack_cooldown": 7.5,
+  "range": 18.0,
   "upgrade": [
    {
     "cost": 2100.0,
     "damage": 450.0,
     "attack_cooldown": 7.0,
-    "range": 17.0
+    "range": 18.5
    },
    {
     "cost": 2750.0,
     "damage": 750.0,
     "attack_cooldown": 6.5,
-    "range": 18.0
+    "range": 19.0
    },
    {
     "note": "+ Fire Mochi",
@@ -52861,6 +53706,9 @@
   "speed": 15.0,
   "animation_set": "3dmg",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
   "spawn_cap": 6.0,
   "cost": 1500.0,
   "primary_attack_no_upgrades": "levi:slashes_1",
@@ -52983,6 +53831,9 @@
   "crit_chance": 0.5,
   "crit_damage": 2.0,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
   "spawn_cap": 6.0,
   "evolved": {
    "from": "levi"
@@ -53066,13 +53917,16 @@
  },
  "lelouch": {
   "id": "lelouch",
-  "name": "Lulu",
+  "name": "Phantom King",
   "rarity": "Secret",
   "shiny": true,
   "speed": 15.0,
   "animation_set": "lelouch",
   "_show_secret_message": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "unsellable": true,
   "spawn_cap": 1.0,
   "spawn_unit": true,
@@ -53201,12 +54055,15 @@
  },
  "lelouch_evolved": {
   "id": "lelouch_evolved",
-  "name": "Lulu (Emperor)",
+  "name": "Phantom King (Emperor)",
   "rarity": "Secret",
   "shiny": true,
   "speed": 15.0,
   "animation_set": "lelouch",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "spawn_cap": 1.0,
   "evolved": {
    "from": "lelouch"
@@ -53363,13 +54220,16 @@
  },
  "naruto_pts": {
   "id": "naruto_pts",
-  "name": "Fox Ninja (Demon Cloak)",
+  "name": "Senkuro (Hellshroud)",
   "rarity": "Legendary",
   "shiny": true,
   "hide_from_banner": true,
   "health": 100.0,
   "animation_set": "naruto_pts",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
   "spawn_cap": 5.0,
   "cost": 850.0,
   "primary_attack_no_upgrades": "naruto_pts:rasengan",
@@ -53483,11 +54343,14 @@
  },
  "naruto_pts_evolved": {
   "id": "naruto_pts_evolved",
-  "name": "Fox Ninja (Beast Cloak)",
+  "name": "Senkuro (Beast Cloak)",
   "rarity": "Mythic",
   "shiny": true,
   "hide_from_banner": true,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
   "evolved": {
    "from": "naruto_pts",
    "use_own_model": true
@@ -55359,12 +56222,15 @@
  },
  "josuke": {
   "id": "josuke",
-  "name": "Josuka",
+  "name": "Jose",
   "health": 2000.0,
   "speed": 15.0,
   "rarity": "Rare",
   "shiny": true,
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "water_damage": true
+  },
   "spawn_cap": 4.0,
   "spawn_effects": [
    {
@@ -55377,25 +56243,25 @@
   "animation_set": "default",
   "cost": 400.0,
   "primary_attack_no_upgrades": "crazy_diamond_barrage",
-  "damage": 6.0,
+  "damage": 12.0,
   "attack_cooldown": 4.5,
   "range": 10.0,
   "upgrade": [
    {
     "cost": 550.0,
-    "damage": 14.0,
+    "damage": 28.0,
     "attack_cooldown": 4.5,
     "range": 11.0
    },
    {
     "cost": 650.0,
-    "damage": 25.0,
+    "damage": 50.0,
     "attack_cooldown": 4.5,
     "range": 12.0
    },
    {
     "cost": 800.0,
-    "damage": 35.0,
+    "damage": 70.0,
     "attack_cooldown": 4.0,
     "range": 12.0
    },
@@ -55403,13 +56269,13 @@
     "cost": 1750.0,
     "note": "+ Disassembling Punch",
     "primary_attack": "crazy_diamond:stun_punch",
-    "damage": 35.0,
+    "damage": 70.0,
     "attack_cooldown": 5.0,
     "range": 14.0
    },
    {
     "cost": 2000.0,
-    "damage": 50.0,
+    "damage": 100.0,
     "attack_cooldown": 4.5,
     "range": 15.0
    }
@@ -55438,7 +56304,7 @@
  },
  "nezuko": {
   "id": "nezuko",
-  "name": "Demon Girl",
+  "name": "Petal",
   "rarity": "Rare",
   "shiny": true,
   "health": 2000.0,
@@ -55451,25 +56317,25 @@
   "spawn_cap": 5.0,
   "cost": 400.0,
   "primary_attack_no_upgrades": "nezuko:slashes",
-  "damage": 15.0,
+  "damage": 30.0,
   "attack_cooldown": 5.0,
   "range": 12.0,
   "upgrade": [
    {
     "cost": 550.0,
-    "damage": 25.0,
+    "damage": 50.0,
     "attack_cooldown": 4.5,
     "range": 13.0
    },
    {
     "cost": 700.0,
-    "damage": 30.0,
+    "damage": 60.0,
     "attack_cooldown": 4.0,
     "range": 13.0
    },
    {
     "cost": 850.0,
-    "damage": 35.0,
+    "damage": 70.0,
     "attack_cooldown": 3.5,
     "range": 14.0
    },
@@ -55477,13 +56343,13 @@
     "cost": 1500.0,
     "note": "+ Demon Form",
     "primary_attack": "nezuko:demon_slashes",
-    "damage": 35.0,
+    "damage": 70.0,
     "attack_cooldown": 6.0,
     "range": 15.0
    },
    {
     "cost": 2500.0,
-    "damage": 50.0,
+    "damage": 100.0,
     "attack_cooldown": 5.5,
     "range": 15.0
    }
@@ -55511,43 +56377,43 @@
  },
  "naruto": {
   "id": "naruto",
-  "name": "Fox Ninja",
+  "name": "Senkuro",
   "rarity": "Rare",
   "shiny": true,
   "animation_set": "naruto",
   "_base_damage_type": "physical",
   "_secondary_damage_types": {
-   "lightning_damage": true
+   "fire_damage": true
   },
   "spawn_cap": 6.0,
   "cost": 250.0,
   "primary_attack_no_upgrades": "shuriken_throw",
-  "damage": 6.0,
+  "damage": 12.0,
   "health": 100.0,
   "attack_cooldown": 2.5,
   "range": 10.0,
   "upgrade": [
    {
     "cost": 300.0,
-    "damage": 12.0,
+    "damage": 24.0,
     "attack_cooldown": 2.5,
     "range": 11.0
    },
    {
     "cost": 450.0,
-    "damage": 16.0,
+    "damage": 32.0,
     "attack_cooldown": 2.0,
     "range": 12.0
    },
    {
     "cost": 600.0,
-    "damage": 17.5,
+    "damage": 35.0,
     "attack_cooldown": 1.5,
     "range": 13.0
    },
    {
     "cost": 800.0,
-    "damage": 17.5,
+    "damage": 35.0,
     "attack_cooldown": 1.0,
     "range": 14.0
    },
@@ -55555,7 +56421,7 @@
     "cost": 1500.0,
     "note": "+ Rasengan",
     "primary_attack": "naruto:rasengan_base",
-    "damage": 25.5,
+    "damage": 51.0,
     "attack_cooldown": 3.0,
     "range": 15.0
    }
@@ -55580,7 +56446,7 @@
  },
  "usopp": {
   "id": "usopp",
-  "name": "Usoap",
+  "name": "Captain",
   "rarity": "Rare",
   "animation_set": "default",
   "shiny": true,
@@ -55591,19 +56457,19 @@
   "spawn_cap": 6.0,
   "cost": 300.0,
   "primary_attack_no_upgrades": "usopp:slingshot_basic",
-  "damage": 3.0,
+  "damage": 6.0,
   "attack_cooldown": 3.0,
   "range": 25.0,
   "upgrade": [
    {
     "cost": 450.0,
-    "damage": 5.5,
+    "damage": 11.0,
     "attack_cooldown": 2.5,
     "range": 25.0
    },
    {
     "cost": 650.0,
-    "damage": 7.0,
+    "damage": 14.0,
     "attack_cooldown": 2.0,
     "range": 27.0
    },
@@ -55611,13 +56477,13 @@
     "cost": 1500.0,
     "note": "+ Bamboo Shot",
     "primary_attack": "usopp:bamboo",
-    "damage": 7.0,
+    "damage": 14.0,
     "attack_cooldown": 2.0,
     "range": 30.0
    },
    {
     "cost": 2500.0,
-    "damage": 8.5,
+    "damage": 17.0,
     "attack_cooldown": 1.5,
     "range": 35.0
    }
@@ -55656,33 +56522,33 @@
   "spawn_cap": 6.0,
   "cost": 300.0,
   "primary_attack_no_upgrades": "goku:beam",
-  "damage": 6.0,
+  "damage": 12.0,
   "health": 100.0,
   "attack_cooldown": 4.0,
   "range": 20.0,
   "upgrade": [
    {
     "cost": 400.0,
-    "damage": 12.0,
+    "damage": 24.0,
     "attack_cooldown": 4.0,
     "range": 21.0
    },
    {
     "cost": 550.0,
-    "damage": 17.0,
+    "damage": 34.0,
     "attack_cooldown": 3.5,
     "range": 22.0
    },
    {
     "cost": 1250.0,
-    "damage": 30.0,
+    "damage": 60.0,
     "attack_cooldown": 3.0,
     "range": 23.0
    },
    {
     "cost": 2500.0,
     "note": "+ Kaio-ken",
-    "damage": 65.0,
+    "damage": 130.0,
     "attack_cooldown": 3.0,
     "range": 25.0
    }
@@ -55836,19 +56702,19 @@
   "spawn_cap": 6.0,
   "cost": 400.0,
   "primary_attack_no_upgrades": "zoro:spin",
-  "damage": 3.0,
+  "damage": 6.0,
   "attack_cooldown": 3.0,
   "range": 6.0,
   "upgrade": [
    {
     "cost": 550.0,
-    "damage": 8.0,
+    "damage": 16.0,
     "attack_cooldown": 3.0,
     "range": 6.0
    },
    {
     "cost": 850.0,
-    "damage": 10.0,
+    "damage": 20.0,
     "attack_cooldown": 2.5,
     "range": 6.5
    },
@@ -55856,13 +56722,13 @@
     "cost": 1500.0,
     "note": "+ Three Sword Style",
     "primary_attack": "zoro:slashes",
-    "damage": 20.0,
+    "damage": 40.0,
     "attack_cooldown": 2.5,
     "range": 10.0
    },
    {
     "cost": 2500.0,
-    "damage": 25.0,
+    "damage": 50.0,
     "attack_cooldown": 2.0,
     "range": 12.0
    }
@@ -55883,7 +56749,7 @@
  },
  "uraraka": {
   "id": "uraraka",
-  "name": "Urakara",
+  "name": "Gravity Hero",
   "rarity": "Rare",
   "shiny": true,
   "animation_set": "default",
@@ -55895,25 +56761,25 @@
   "spawn_cap": 5.0,
   "cost": 400.0,
   "primary_attack_no_upgrades": "uraraka:rock_throw_single",
-  "damage": 2.5,
+  "damage": 5.0,
   "attack_cooldown": 6.5,
   "range": 20.0,
   "upgrade": [
    {
     "cost": 550.0,
-    "damage": 5.0,
+    "damage": 10.0,
     "attack_cooldown": 6.0,
     "range": 21.0
    },
    {
     "cost": 750.0,
-    "damage": 8.0,
+    "damage": 16.0,
     "attack_cooldown": 5.5,
     "range": 22.0
    },
    {
     "cost": 900.0,
-    "damage": 12.0,
+    "damage": 24.0,
     "attack_cooldown": 5.5,
     "range": 23.0
    },
@@ -55921,13 +56787,13 @@
     "note": "+ 2 Gravity Rocks",
     "primary_attack": "uraraka:rock_throw",
     "cost": 1500.0,
-    "damage": 18.0,
+    "damage": 36.0,
     "attack_cooldown": 5.0,
     "range": 24.0
    },
    {
     "cost": 2500.0,
-    "damage": 28.0,
+    "damage": 56.0,
     "attack_cooldown": 5.0,
     "range": 25.0
    }
@@ -55967,25 +56833,25 @@
   "spawn_cap": 6.0,
   "cost": 350.0,
   "primary_attack_no_upgrades": "ichigo:slash",
-  "damage": 20.0,
+  "damage": 40.0,
   "attack_cooldown": 3.5,
   "range": 6.0,
   "upgrade": [
    {
     "cost": 450.0,
-    "damage": 35.0,
+    "damage": 70.0,
     "attack_cooldown": 3.5,
     "range": 6.0
    },
    {
     "cost": 600.0,
-    "damage": 50.0,
+    "damage": 100.0,
     "attack_cooldown": 3.0,
     "range": 6.5
    },
    {
     "cost": 1500.0,
-    "damage": 70.0,
+    "damage": 140.0,
     "attack_cooldown": 3.0,
     "range": 6.5
    },
@@ -55993,7 +56859,7 @@
     "cost": 2500.0,
     "note": "+ Cross Slash",
     "primary_attack": "ichigo:slash_2",
-    "damage": 100.0,
+    "damage": 200.0,
     "attack_cooldown": 2.5,
     "range": 7.0
    }
@@ -56027,25 +56893,25 @@
   "spawn_cap": 5.0,
   "cost": 400.0,
   "primary_attack_no_upgrades": "deku:punch_1",
-  "damage": 3.5,
+  "damage": 7.0,
   "attack_cooldown": 7.0,
   "range": 15.0,
   "upgrade": [
    {
     "cost": 550.0,
-    "damage": 8.0,
+    "damage": 16.0,
     "attack_cooldown": 7.0,
     "range": 15.0
    },
    {
     "cost": 750.0,
-    "damage": 14.0,
+    "damage": 28.0,
     "attack_cooldown": 6.5,
     "range": 16.0
    },
    {
     "cost": 900.0,
-    "damage": 20.0,
+    "damage": 40.0,
     "attack_cooldown": 6.5,
     "range": 16.0
    },
@@ -56053,13 +56919,13 @@
     "cost": 1500.0,
     "note": "+ Delaware Smash",
     "primary_attack": "delaware_smash",
-    "damage": 23.0,
+    "damage": 46.0,
     "attack_cooldown": 6.0,
     "range": 20.0
    },
    {
     "cost": 2500.0,
-    "damage": 35.0,
+    "damage": 70.0,
     "attack_cooldown": 6.0,
     "range": 22.0
    }
@@ -56096,25 +56962,25 @@
   "spawn_cap": 5.0,
   "cost": 400.0,
   "primary_attack_no_upgrades": "apshot",
-  "damage": 4.5,
+  "damage": 9.0,
   "attack_cooldown": 6.0,
   "range": 20.0,
   "upgrade": [
    {
     "cost": 600.0,
-    "damage": 12.0,
+    "damage": 24.0,
     "attack_cooldown": 6.0,
     "range": 20.0
    },
    {
     "cost": 750.0,
-    "damage": 15.0,
+    "damage": 30.0,
     "attack_cooldown": 5.5,
     "range": 22.0
    },
    {
     "cost": 1250.0,
-    "damage": 20.0,
+    "damage": 40.0,
     "attack_cooldown": 5.5,
     "range": 22.0
    },
@@ -56122,13 +56988,13 @@
     "cost": 2000.0,
     "note": "+ Blast Rush",
     "primary_attack": "bakugou:explosions_new",
-    "damage": 22.0,
+    "damage": 44.0,
     "attack_cooldown": 5.0,
     "range": 23.0
    },
    {
     "cost": 2500.0,
-    "damage": 35.0,
+    "damage": 70.0,
     "attack_cooldown": 5.0,
     "range": 23.0
    }
@@ -56157,7 +57023,7 @@
  },
  "tanjiro": {
   "id": "tanjiro",
-  "name": "Demonkiller",
+  "name": "Kato",
   "rarity": "Rare",
   "shiny": true,
   "health": 2000.0,
@@ -56170,25 +57036,25 @@
   "spawn_cap": 6.0,
   "cost": 350.0,
   "primary_attack_no_upgrades": "tanjiro:wheel",
-  "damage": 15.0,
+  "damage": 30.0,
   "attack_cooldown": 4.0,
   "range": 6.0,
   "upgrade": [
    {
     "cost": 500.0,
-    "damage": 25.0,
+    "damage": 50.0,
     "attack_cooldown": 4.0,
     "range": 6.0
    },
    {
     "cost": 700.0,
-    "damage": 40.0,
+    "damage": 80.0,
     "attack_cooldown": 3.5,
     "range": 6.5
    },
    {
     "cost": 850.0,
-    "damage": 50.0,
+    "damage": 100.0,
     "attack_cooldown": 3.5,
     "range": 6.5
    },
@@ -56196,7 +57062,7 @@
     "cost": 4000.0,
     "note": "+ Whirlpool",
     "primary_attack": "tanjiro:whirlpool",
-    "damage": 55.0,
+    "damage": 110.0,
     "attack_cooldown": 3.0,
     "range": 7.0
    }
@@ -56219,7 +57085,7 @@
  },
  "amon": {
   "id": "amon",
-  "name": "Aman",
+  "name": "Amo",
   "rarity": "Rare",
   "speed": 15.0,
   "animation_set": "default",
@@ -56230,26 +57096,26 @@
   "primary_attack_no_upgrades": "amon:smash_1",
   "shiny": true,
   "cost": 350.0,
-  "damage": 15.0,
+  "damage": 30.0,
   "health": 100.0,
   "attack_cooldown": 4.0,
   "range": 10.0,
   "upgrade": [
    {
     "cost": 500.0,
-    "damage": 25.0,
+    "damage": 50.0,
     "attack_cooldown": 4.0,
     "range": 13.0
    },
    {
     "cost": 700.0,
-    "damage": 40.0,
+    "damage": 80.0,
     "attack_cooldown": 3.5,
     "range": 14.0
    },
    {
     "cost": 850.0,
-    "damage": 50.0,
+    "damage": 100.0,
     "attack_cooldown": 3.5,
     "range": 15.0
    },
@@ -56257,7 +57123,7 @@
     "cost": 5000.0,
     "note": "+ Smash",
     "primary_attack": "amon:smash_2",
-    "damage": 60.0,
+    "damage": 120.0,
     "attack_cooldown": 5.0,
     "range": 20.0
    }
@@ -56282,28 +57148,31 @@
   "animation_set": "default",
   "passive_accessory_anim": "kaneki_kagune",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
   "primary_attack_no_upgrades": "kaneki:stab",
   "cost": 400.0,
-  "damage": 30.0,
+  "damage": 60.0,
   "health": 100.0,
   "attack_cooldown": 5.0,
   "range": 6.0,
   "upgrade": [
    {
     "cost": 550.0,
-    "damage": 50.0,
+    "damage": 100.0,
     "attack_cooldown": 5.0,
     "range": 6.5
    },
    {
     "cost": 650.0,
-    "damage": 60.0,
+    "damage": 120.0,
     "attack_cooldown": 4.5,
     "range": 7.0
    },
    {
     "cost": 800.0,
-    "damage": 70.0,
+    "damage": 140.0,
     "attack_cooldown": 4.5,
     "range": 7.5
    },
@@ -56311,13 +57180,13 @@
     "cost": 1750.0,
     "note": "+ Quad Tentacles",
     "primary_attack": "kaneki:jump",
-    "damage": 70.0,
+    "damage": 140.0,
     "attack_cooldown": 4.0,
     "range": 10.0
    },
    {
     "cost": 2000.0,
-    "damage": 90.0,
+    "damage": 180.0,
     "attack_cooldown": 4.0,
     "range": 12.0
    }
@@ -56342,7 +57211,7 @@
  },
  "touka": {
   "id": "touka",
-  "name": "Touci",
+  "name": "Crystalwing",
   "rarity": "Legendary",
   "shiny": true,
   "speed": 15.0,
@@ -56353,32 +57222,32 @@
   },
   "primary_attack_no_upgrades": "touka:attack_1",
   "cost": 800.0,
-  "damage": 25.0,
+  "damage": 31.25,
   "health": 100.0,
   "attack_cooldown": 6.0,
   "range": 15.0,
   "upgrade": [
    {
     "cost": 1250.0,
-    "damage": 50.0,
+    "damage": 62.5,
     "attack_cooldown": 6.0,
     "range": 16.0
    },
    {
     "cost": 1700.0,
-    "damage": 65.0,
+    "damage": 81.25,
     "attack_cooldown": 5.5,
     "range": 16.5
    },
    {
     "cost": 2200.0,
-    "damage": 100.0,
+    "damage": 125.0,
     "attack_cooldown": 5.5,
     "range": 17.0
    },
    {
     "cost": 2500.0,
-    "damage": 125.0,
+    "damage": 156.25,
     "attack_cooldown": 5.0,
     "range": 18.0
    },
@@ -56386,19 +57255,19 @@
     "note": "+ Broken Wings",
     "primary_attack": "touka:jump_attack",
     "cost": 4000.0,
-    "damage": 225.0,
+    "damage": 281.25,
     "attack_cooldown": 5.0,
     "range": 20.0
    },
    {
     "cost": 8500.0,
-    "damage": 275.0,
+    "damage": 343.75,
     "attack_cooldown": 4.5,
     "range": 22.0
    },
    {
     "cost": 12500.0,
-    "damage": 375.0,
+    "damage": 468.75,
     "attack_cooldown": 4.5,
     "range": 24.0
    }
@@ -56431,28 +57300,31 @@
   "animation_set": "default",
   "passive_accessory_anim": "noro_kagune",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "ice_damage": true
+  },
   "primary_attack_no_upgrades": "noro:attack_1",
   "cost": 1000.0,
-  "damage": 75.0,
+  "damage": 93.75,
   "health": 100.0,
   "attack_cooldown": 9.0,
   "range": 18.0,
   "upgrade": [
    {
     "cost": 1250.0,
-    "damage": 150.0,
+    "damage": 187.5,
     "attack_cooldown": 9.0,
     "range": 19.0
    },
    {
     "cost": 1500.0,
-    "damage": 200.0,
+    "damage": 250.0,
     "attack_cooldown": 9.0,
     "range": 20.0
    },
    {
     "cost": 2500.0,
-    "damage": 250.0,
+    "damage": 312.5,
     "attack_cooldown": 8.5,
     "range": 21.0
    },
@@ -56460,19 +57332,19 @@
     "note": "+ Worm Consume",
     "primary_attack": "noro:attack_2",
     "cost": 3000.0,
-    "damage": 300.0,
+    "damage": 375.0,
     "attack_cooldown": 8.5,
     "range": 22.0
    },
    {
     "cost": 4500.0,
-    "damage": 450.0,
+    "damage": 562.5,
     "attack_cooldown": 8.0,
     "range": 23.0
    },
    {
     "cost": 6000.0,
-    "damage": 600.0,
+    "damage": 750.0,
     "attack_cooldown": 8.0,
     "range": 24.0
    }
@@ -56508,34 +57380,37 @@
   "animation_set": "kaneki_centipede",
   "passive_accessory_anim": "centipede_kagune",
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "fire_damage": true
+  },
   "primary_attack_no_upgrades": "kaneki_centipede:swipe",
   "cost": 850.0,
-  "damage": 50.0,
+  "damage": 62.5,
   "health": 100.0,
   "attack_cooldown": 5.0,
   "range": 10.0,
   "upgrade": [
    {
     "cost": 1200.0,
-    "damage": 85.0,
+    "damage": 106.25,
     "attack_cooldown": 6.0,
     "range": 11.0
    },
    {
     "cost": 1750.0,
-    "damage": 150.0,
+    "damage": 187.5,
     "attack_cooldown": 5.0,
     "range": 12.0
    },
    {
     "cost": 2250.0,
-    "damage": 200.0,
+    "damage": 250.0,
     "attack_cooldown": 5.0,
     "range": 13.0
    },
    {
     "cost": 2750.0,
-    "damage": 250.0,
+    "damage": 312.5,
     "attack_cooldown": 4.5,
     "range": 14.0
    },
@@ -56543,19 +57418,19 @@
     "note": "+ Kakuja Rush",
     "primary_attack": "kaneki_centipede:jump",
     "cost": 5000.0,
-    "damage": 350.0,
+    "damage": 437.5,
     "attack_cooldown": 7.0,
     "range": 15.0
    },
    {
     "cost": 6500.0,
-    "damage": 400.0,
+    "damage": 500.0,
     "attack_cooldown": 6.5,
     "range": 16.0
    },
    {
     "cost": 8000.0,
-    "damage": 500.0,
+    "damage": 625.0,
     "attack_cooldown": 6.0,
     "range": 17.0
    }
@@ -56670,7 +57545,7 @@
  },
  "arima": {
   "id": "arima",
-  "name": "Ariva",
+  "name": "White Ghost",
   "rarity": "Mythic",
   "health": 5000.0,
   "speed": 15.0,
@@ -56679,6 +57554,9 @@
   "animation_set": "3dmg",
   "shiny": true,
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "spawn_cap": 4.0,
   "primary_attack_no_upgrades": "arima:ixa_attack",
   "attack_cooldown": 8.0,
@@ -56730,7 +57608,7 @@
    },
    {
     "cost": 12500.0,
-    "damage": 1080.0,
+    "damage": 1260.0,
     "attack_cooldown": 6.0,
     "range": 27.5
    }
@@ -56809,7 +57687,7 @@
  },
  "arima_evolved": {
   "id": "arima_evolved",
-  "name": "Ariva (Reaper)",
+  "name": "White Ghost (Reaper)",
   "rarity": "Mythic",
   "health": 5000.0,
   "speed": 15.0,
@@ -56818,6 +57696,9 @@
   "animation_set": "3dmg",
   "shiny": true,
   "_base_damage_type": "magic",
+  "_secondary_damage_types": {
+   "light_damage": true
+  },
   "spawn_cap": 4.0,
   "evolved": {
    "from": "arima"
@@ -56861,7 +57742,7 @@
    },
    {
     "cost": 7250.0,
-    "damage": 1242.5,
+    "damage": 1228.5,
     "attack_cooldown": 6.5,
     "range": 26.0
    },
@@ -56919,13 +57800,16 @@
  },
  "eto": {
   "id": "eto",
-  "name": "Eta",
+  "name": "Kyra",
   "rarity": "Mythic",
   "shiny": true,
   "speed": 15.0,
   "animation_set": "eto",
   "spawn_cap": 3.0,
   "_base_damage_type": "physical",
+  "_secondary_damage_types": {
+   "dark_damage": true
+  },
   "pet_animation_set": "default",
   "spawn_anim": "eto",
   "primary_attack_no_upgrades": "eto:shards",
@@ -57063,7 +57947,7 @@
  },
  "eto_evolved": {
   "id": "eto_evolved",
-  "name": "Eta (One-Eye)",
+  "name": "Kyra (Bloodeye)",
   "rarity": "Mythic",
   "shiny": true,
   "speed": 15.0,
@@ -57071,7 +57955,7 @@
   "spawn_cap": 3.0,
   "_base_damage_type": "physical",
   "_secondary_damage_types": {
-   "air_damage": true
+   "dark_damage": true
   },
   "evolved": {
    "from": "eto"
@@ -57184,14 +58068,14 @@
  },
  "tatara": {
   "id": "tatara",
-  "name": "Tarata",
+  "name": "Ash Lord",
   "rarity": "Mythic",
   "shiny": true,
   "speed": 15.0,
   "animation_set": "default",
   "_base_damage_type": "magic",
   "_secondary_damage_types": {
-   "fire_damage": true
+   "water_damage": true
   },
   "_show_secondary_damage_types": {
    "fire_damage": true
@@ -57319,9 +58203,9 @@
  },
  "tatara_evolved": {
   "id": "tatara_evolved",
-  "name": "Tarata (Ignite)",
+  "name": "Ash Lord (Ignite)",
   "_secondary_damage_types": {
-   "fire_damage": true
+   "water_damage": true
   },
   "rarity": "Mythic",
   "shiny": true,
@@ -57421,7 +58305,7 @@
  },
  "juuzou": {
   "id": "juuzou",
-  "name": "Juozu",
+  "name": "Harlequin",
   "rarity": "Mythic",
   "shiny": true,
   "speed": 15.0,
@@ -57556,7 +58440,7 @@
  },
  "juuzou_evolved": {
   "id": "juuzou_evolved",
-  "name": "Juozu (Joker)",
+  "name": "Harlequin (Joker)",
   "rarity": "Mythic",
   "shiny": true,
   "speed": 15.0,
