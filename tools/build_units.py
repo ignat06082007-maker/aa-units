@@ -60,8 +60,8 @@ DMG_RU = {'physical': 'Физ', 'magic': 'Маг', 'true_damage': 'Чистый'
 BUFFS = [
     ('Commander (1 шт.)', 'Урон', 25, 'Физ', 'Commander: +25% физ. урона юнитам в радиусе, 30 с, КД 60 с'),
     ('Commander ×4 (бесконечный баф)', 'Урон', 100, 'Физ', 'Commander: цепочка из 4 шт. с проклятием +SPA держит 100%'),
-    ('Wind Dragon (1 шт.)', 'Урон', 30, 'Маг', 'Wind Dragon: +30% маг. урона в радиусе, 30 с, КД 60 с'),
-    ('Wind Dragon ×4 (бесконечный баф)', 'Урон', 100, 'Маг', 'Wind Dragon: цепочка из 4 шт. держит 100%'),
+    ('Windsong (1 шт.)', 'Урон', 30, 'Маг', 'Windsong: +30% маг. урона в радиусе, 30 с, КД 60 с'),
+    ('Windsong ×4 (бесконечный баф)', 'Урон', 100, 'Маг', 'Windsong: цепочка из 4 шт. держит 100%'),
     ('Elfy (Sylph)', 'Урон', 50, 'Маг', 'Elfy (Sylph): +50% маг. урона в радиусе, 30 с, КД 60 с'),
     ('Blossom', 'Урон', 10, 'Все', 'Blossom: аура +10% урона юнитам в радиусе'),
     ('Griffin (Reincarnation)', 'Урон', 100, 'Все', 'Griffin (Reincarnation) / Гриффит: +100% урона всем юнитам, глобально'),
@@ -72,7 +72,7 @@ BUFFS = [
     ('Trickster (Release) — SPA', 'SPA', 10, 'Все', 'Trickster (Release): −10% SPA союзникам'),
     ('Trickster (Release) — радиус', 'Радиус', 20, 'Все', 'Trickster (Release): +20% радиуса союзникам'),
     ('Gambler (Jackpot)', 'Крит', 50, 'Все', 'Gambler (Jackpot): Frenzy +50% крит-шанса юнитам в радиусе'),
-    ('Дебафф: Cursed King / Switchblade', 'Урон', 20, 'Физ', 'Враги навсегда получают +20% физ. урона (вики Effects)'),
+    ('Дебафф: Cursed Lord / Switchblade', 'Урон', 20, 'Физ', 'Враги навсегда получают +20% физ. урона (вики Effects)'),
     ('Дебафф: Blackhair', 'Урон', 15, 'Маг', 'Враги получают +15% маг. урона (вики Effects)'),
     ('Дебафф: Hexed / Shadow Sorcerer', 'Урон', 30, 'Маг', 'Враги получают +30% маг. урона (Hexed — навсегда)'),
     # усилители DoT: вид «DoT», в «На кого» — какой DoT (Кровотечение / Горение / Яд / Иссушение / Все)
@@ -98,7 +98,7 @@ DOT_KINDS = ('Кровотечение', 'Горение', 'Яд', 'Иссуше
 DOT_RU = {'Bleed': 'Кровотечение', 'Burn': 'Горение', 'Poison': 'Яд', 'Wither': 'Иссушение'}
 # Чёрное пламя = горение на 100% урона (вики, страница Effects)
 BLACK_BURN = {'Izo (Black Fire)', 'Izo (Samurai)', 'Izo', 'Shinobi (Eternal)', 'Shinobi (Awakened)'}
-BUFFERS = {'Commander', 'Wind Dragon', 'Elfy (Sylph)', 'Blossom', 'Griffin (Reincarnation)',
+BUFFERS = {'Commander', 'Windsong', 'Elfy (Sylph)', 'Blossom', 'Griffin (Reincarnation)',
            'Skeleton (Soul King)', 'Idol', 'Idol (Star)', 'Trickster (Release)', 'Gambler (Jackpot)'}
 # Пометки, которых нет в данных вики, но без них таблица вводит в заблуждение
 SPECIAL = {
@@ -122,13 +122,13 @@ SUMMON_RULES = {
                               'Soul Restraint (ульта с апгрейда 10, КД 120 с): 15 Ghoul + 5 Ghoul Rider (2 полоски) = 25 × HP (= урону)'),
     'Supreme Being (Sovereign)': (lambda i, hp: dict(k='{hp}/10', hit='{hp}', ram=1, own=1) if hp else {},
                                   'Shade Birth за каждые 10 СВОИХ убийств (до 3): таран, HP = 5× урона. Убийств в секунду — не больше '
-                                  '«целей / SPA» самого юнита. Бафы: только физ. урона (Commander, Griffin), Elfy / Wind Dragon / Idol не действуют'),
+                                  '«целей / SPA» самого юнита. Бафы: только физ. урона (Commander, Griffin), Elfy / Windsong / Idol не действуют'),
     'Jackal (Alpha)': (lambda i, hp: dict(t='{E}/3', c='spa', hit='{E}/3') if i >= 8 else {},
                        'Spirit Wolf (с апгрейда 8): взрыв при смерти на ⅓ урона Jackal, ~1 за атаку (предположение)'),
     # дрон: ОДИН удар (3 «хита» делят урон) 25% урона, SPA 5,5, живёт 30 с; с апгрейда 6 — 50%, SPA 4, 60 с; за 20 убийств
-    'Iron Knight (Arsenal)': (lambda i, hp: (dict(k='0.5*{E}*60/4/20', hit='0.5*{E}') if i >= 6 else
+    'Iron Sentinel (Arsenal)': (lambda i, hp: (dict(k='0.5*{E}*60/4/20', hit='0.5*{E}') if i >= 6 else
                                              dict(k='0.25*{E}*30/5.5/20', hit='0.25*{E}')),
-                              'дрон за каждые 20 убийств: 1 удар на 25% урона Iron Knight, SPA 5,5, живёт 30 с; с апгрейда 6 — 50%, SPA 4, 60 с'),
+                              'дрон за каждые 20 убийств: 1 удар на 25% урона Iron Sentinel, SPA 5,5, живёт 30 с; с апгрейда 6 — 50%, SPA 4, 60 с'),
     # медуза: раз в SPA без врага, ≤3 на Elyssia, урон = урону Elyssia, после смерти откат 1,5×SPA (+ путь до врага)
     'Elyssia': (lambda i, hp: dict(t='{E}', c=JELLY, hit='{E}'),
                 'Abyssal Jelly: раз в SPA (без врага), до 3 на Elyssia; взрыв = урон Elyssia; после смерти откат 1,5×SPA. '
@@ -148,7 +148,7 @@ SUMMON_RULES = {
 HIDDEN_HIT = {'Ghost-kun (Bound)': {6: 3, 7: 3, 8: 3}, 'Legendary Assassin (Prime)': {6: 2, 7: 2}}
 NO_OWN_HITS = {'Elyssia', 'Elyssia (Abyssal)'}   # урон только призывами (noown=1 в правиле — то же для одного апгрейда)
 # Призывы-тараны (ram=1) наносят ФИЗИЧЕСКИЙ урон: их усиливают только бафы физ. урона + «Все», кроме Idol
-# (вики, Supreme Being (Sovereign): «Elfy, Wind Dragon, Idol не влияют; Griffin и Commander — да»). own=1 — убийства только свои.
+# (вики, Supreme Being (Sovereign): «Elfy, Windsong, Idol не влияют; Griffin и Commander — да»). own=1 — убийства только свои.
 RAM_EXCLUDE = ('Idol (макс. апгрейд)', 'Idol (Star) — урон')
 # статов нет в базе вики — со страницы (шаблон Stats Box): (цена шага, урон, SPA, радиус)
 STATS_OVERRIDE = {
@@ -157,8 +157,8 @@ STATS_OVERRIDE = {
                           (70000, 42000, 4, 15)],
 }
 SUMMON_NOTES = {   # призыватели, у которых урон призыва на вики не описан — только текст
-    'Lulu': 'призывает 3 Britannia Soldier + Shinjira; урон призывов на вики не описан — DPS юнита считается по его урону',
-    'Lulu (Emperor)': 'призывает 3 Britannia Soldier + Shinjira (лазер); урон призывов на вики не описан',
+    'Phantom King': 'призывает 3 Britannia Soldier + Shinjira; урон призывов на вики не описан — DPS юнита считается по его урону',
+    'Phantom King (Emperor)': 'призывает 3 Britannia Soldier + Shinjira (лазер); урон призывов на вики не описан',
     'Lyla': 'призывает духов зодиака (Taurus/Aquarius/Leo); урон духов на вики не описан — считается по урону юнита',
     'Lyla (Celestial)': 'призывает духов зодиака (Taurus/Aquarius/Leo); урон духов на вики не описан — считается по урону юнита',
     'Ghosty (Sacrifice)': 'Final Sacrifice (апгрейд 8, один раз): юнит исчезает, Ghost Devil бьёт 2 раза по ½ урона',
@@ -216,7 +216,7 @@ PASSIVE_NOTES = {
     'Paradox (Divine Sight)': ('Unlimited Void: +100% урона себе на 8 с, КД 60 с ≈ +13% в среднем; Limitless: +10% урона за уровень', 13, 0, 0, 0),
     'Hubris (The One)': ('Sunshine: до +125% урона и +67,5% радиуса к 15-й волне; с апгрейда 17 Griffin усиливает Sunshine', 0, 0, 0, 0),
     'Honey (Hive)': ('с апгрейда 3 иногда поле пчёл 3× урона за 3 тика, с апгрейда 6 — Nectar Cannon 5× урона; частота на вики не указана', 0, 0, 0, 0),
-    'Iron Knight (Arsenal)': ('дроны за каждые 20 убийств: 25% урона (с апгрейда 6 — 50%), SPA 5,5 / 4', 0, 0, 0, 0),
+    'Iron Sentinel (Arsenal)': ('дроны за каждые 20 убийств: 25% урона (с апгрейда 6 — 50%), SPA 5,5 / 4', 0, 0, 0, 0),
     'Jackal (Alpha)': ('Spirit Wolf взрывается на ⅓ урона Jackal', 0, 0, 0, 0),
     'Supreme Being (Sovereign)': ('Shade Birth каждые 10 убийств (до 3), урон 5× показанного; Nihilism: 5× урона по всем в радиусе', 0, 0, 0, 0),
     'Fiery Commander (Hellfire)': ('Zanka no Tachi (ульта): +2% урона за каждую душу, до +1000% на 500 душах', 0, 0, 0, 0),
@@ -284,6 +284,103 @@ RELIC_CLOCK = {'Miracle Timepiece': (40, 100)}
 # PWR реликвий по умолчанию 0: у всех реликвий PWR — один из случайных роллов (вместо урона/PEN), вписывается свой
 RELIC_PWR = {}
 RELIC_COPIES = 3      # каждая реликвия в 3 экземплярах: «X», «X #2», «X #3» — разные роллы/стихии на разных юнитах
+
+
+# Переименования юнитов в игре (по id данных вики): старое имя → новое. Нужны, чтобы перенести сохранённое игроком
+# (жёлтые ячейки Excel, ★/трейты/сравнение на сайте) на новые имена. Новые случаи добавлять сюда.
+RENAMES = {
+    "Agony (Path)": "Raukai (Path)",
+    "Agony (Divine)": "Raukai (Divine)",
+    "Fox Ninja (Sage)": "Senkuro (Sage)",
+    "Fox Ninja (Six Tails)": "Senkuro (Six Tails)",
+    "Origami": "Akane",
+    "Origami (Paper Angel)": "Akane (Angel)",
+    "Bombietta": "Bomb Angel",
+    "Kimoaro": "Bone Priest",
+    "Cherub (Overseer)": "Cherub (Queen)",
+    "Kyko": "Kaori",
+    "Kyko (Crimson Spear)": "Kaori (Crimson Spear)",
+    "Joykid (Bounce)": "Joyo (Bounce)",
+    "Joykid (Mode IV)": "Joyo (Mode IV)",
+    "Operator (Heart)": "Operator (Place)",
+    "Operator (ROOM)": "Operator (ZONE)",
+    "Gravity Navy": "Gravity",
+    "Gravity Navy (Admiral)": "Gravity (Sage)",
+    "Haze": "Toxic",
+    "Haze (Rage)": "Toxic (Rage)",
+    "Unohona": "Bleed Queen",
+    "Jozo": "Bozo",
+    "Akemy": "Azure Seraph",
+    "Akemy (Fallen Angel)": "Azure Seraph (Fallen Angel)",
+    "Mist Ninja": "Shade Hunter",
+    "Snake Princess": "Heart Princess",
+    "Android AAA": "Artificial AAA",
+    "Iron Knight": "Iron Sentinel",
+    "Iron Knight (Arsenal)": "Iron Sentinel (Arsenal)",
+    "Wind Dragon": "Windsong",
+    "Bakayua": "Lotus Samurai",
+    "Piccoru": "Green Alien",
+    "Underhaul": "Restructure",
+    "Gajoze": "Blacksteel",
+    "Juvy": "Jane",
+    "Elize (True Heart)": "Elize (True Soul)",
+    "Nightmare Joykid": "Nightmare Joyo",
+    "Mimic Sorcerer": "Sora",
+    "Mimic Sorcerer (Cursed Child)": "Sora (Phantom Air)",
+    "Itukoda": "Ian",
+    "Cursed King": "Cursed Lord",
+    "Future Guhon": "Future Savior",
+    "Komo": "Panda",
+    "Agony": "Raukai",
+    "Joykid  (Navy Bay)": "Joyo (Navy Bay)",
+    "Zorrawk": "Zenith",
+    "Light Admiral": "Zap",
+    "Fleet Admiral Magma": "Captain Magma",
+    "Lulu": "Phantom King",
+    "Lulu (Emperor)": "Phantom King (Emperor)",
+    "Fox Ninja (Demon Cloak)": "Senkuro (Hellshroud)",
+    "Fox Ninja (Beast Cloak)": "Senkuro (Beast Cloak)",
+    "Josuka": "Jose",
+    "Demon Girl": "Petal",
+    "Fox Ninja": "Senkuro",
+    "Usoap": "Captain",
+    "Urakara": "Gravity Hero",
+    "Demonkiller": "Kato",
+    "Aman": "Amo",
+    "Touci": "Crystalwing",
+    "Ariva": "White Ghost",
+    "Ariva (Reaper)": "White Ghost (Reaper)",
+    "Eta": "Kyra",
+    "Eta (One-Eye)": "Kyra (Bloodeye)",
+    "Tarata": "Ash Lord",
+    "Tarata (Ignite)": "Ash Lord (Ignite)",
+    "Juozu": "Harlequin",
+    "Juozu (Joker)": "Harlequin (Joker)",
+}
+
+
+def buff_renames():
+    """Старые имена бафов (с прежними именами юнитов) → новые, например «Wind Dragon ×4 …» → «Windsong ×4 …»."""
+    out = {}
+    for b in BUFFS:
+        old = b[0]
+        for o, n in RENAMES.items():
+            old = re.sub(r'(?<![A-Za-z])' + re.escape(n) + r'(?![A-Za-z])', o, old)
+        if old != b[0]:
+            out[old] = b[0]
+    return out
+
+
+def rename_value(v):
+    """Значение ячейки / ключа со старым именем юнита или бафа → новое (прочее без изменений)."""
+    if isinstance(v, str):
+        return RENAMES.get(v) or BUFF_RENAMES.get(v) or v
+    if isinstance(v, tuple):
+        return tuple(rename_value(x) for x in v)
+    return v
+
+
+BUFF_RENAMES = buff_renames()
 
 
 def relic_rows():
@@ -713,7 +810,7 @@ def sheet_settings(wb):
     ws['J8'] = 'для «Урона за время боя»; вики его не указывает — по умолчанию 1 с'; ws['J8'].font = HINT
     ws['H9'] = 'Врагов убивается в секунду'; ws['H9'].border = BOX
     inp(ws['I9'], 1)
-    ws['J9'] = 'для призывов «за убийства»: Supreme Being, дроны Iron Knight, угри Elyssia'; ws['J9'].font = HINT
+    ws['J9'] = 'для призывов «за убийства»: Supreme Being, дроны Iron Sentinel, угри Elyssia'; ws['J9'].font = HINT
     ws['H10'] = 'Время пути призыва до врага, с'; ws['H10'].border = BOX
     inp(ws['I10'], 5)
     ws['J10'] = 'медузы Elyssia ждут, пока дойдут до врага; урон призывов за бой начинается через это время'; ws['J10'].font = HINT
@@ -1017,7 +1114,7 @@ def sheet_upgrades(wb, units, end):
             # уровень × общий/LB × свой ранг × проклятие × (пассивка + реликвия) × трейт × сопротивление × PWR
             ws.cell(r, 39, f'={LVL}*(1+{GD}/100)*(1+{cd}/100)*(1+{curD}/100)*(1+({pas}+{rD})/100)*(1+{tD}/100)*{resm}'
                            f'*(1+{rPwr}*{PWRP}/100)')
-            # AI — с бафами саппортов: бафы складываются между собой и умножают урон (Wind Dragon ×4 / Griffin = ×2)
+            # AI — с бафами саппортов: бафы складываются между собой и умножают урон (Windsong ×4 / Griffin = ×2)
             ws.cell(r, 35, f'=AM{r}*(1+IF(P{r}="Физ",{BF},IF(P{r}="Маг",{BM},{BT}))/100)')
             ws.cell(r, 18, f'=E{r}*AI{r}*IF(N(AR{r})>0,AR{r},1)')
             ws.cell(r, 38, 'Да' if row['own_hits'] else 'Нет').fill = GREY
@@ -1189,7 +1286,7 @@ def engine(x, end, buf):
             # множители урона юнита: mul0 — только своё (без бафов саппортов), mulx — со всеми бафами
             'mul0': f'={x["lvl"]}*(1+{GD}/100)*(1+{x["cd"]}/100)*(1+{x["kD"]}/100)*(1+{x["own"]}/100)'
                     f'*(1+{x["tD"]}/100)*{x["resm"]}*(1+{x["rPwr"]}*{PWRP}/100)',
-            # бафы саппортов — отдельный множитель (внутри группы складываются): Wind Dragon ×4 / Griffin = ×2
+            # бафы саппортов — отдельный множитель (внутри группы складываются): Windsong ×4 / Griffin = ×2
             'mulx': f'={x["mul0"]}*(1+{x["bd"]}/100)',
             'own_hit': f'=IF({ok},"Нет",{A("AL")}&"")',
             # цикл призыва по SPA ЭТОЙ строки (её бафы SPA): spa — 1 призыв за SPA; jelly — медузы Elyssia
@@ -1395,7 +1492,7 @@ def picker_formulas(r, name_col, upg_col, urow, used, arow, end):
 # Названия — строки таблицы бафов «Настроек», значения берутся оттуда (их можно поправить).
 TEAM_BUFFS = {
     'Commander': ('Commander (1 шт.)', 'Commander ×4 (бесконечный баф)', 0, None, 0),
-    'Wind Dragon': ('Wind Dragon (1 шт.)', 'Wind Dragon ×4 (бесконечный баф)', 0, None, 0),
+    'Windsong': ('Windsong (1 шт.)', 'Windsong ×4 (бесконечный баф)', 0, None, 0),
     'Elfy (Sylph)': ('Elfy (Sylph)', None, 0, None, 0),
     'Blossom': ('Blossom', None, 0, None, 0),
     'Griffin (Reincarnation)': ('Griffin (Reincarnation)', None, 0, None, 0),
@@ -1406,8 +1503,8 @@ TEAM_BUFFS = {
     'Gambler (Jackpot)': ('Gambler (Jackpot)', None, 0, None, 0),
     'Priest (Heaven)': ('Priest (Heaven) — в среднем', None, 0, None, 0),
     'Devil Boss': ('Devil Boss — Time Erase', None, 0, None, 0),
-    'Cursed King': ('Дебафф: Cursed King / Switchblade', None, 0, None, 0),
-    'Switchblade (Deception)': ('Дебафф: Cursed King / Switchblade', None, 0, None, 0),
+    'Cursed Lord': ('Дебафф: Cursed Lord / Switchblade', None, 0, None, 0),
+    'Switchblade (Deception)': ('Дебафф: Cursed Lord / Switchblade', None, 0, None, 0),
     'Blackhair': ('Дебафф: Blackhair', None, 0, None, 0),
     'Infinity Mage (Endless)': ('Дебафф: Hexed / Shadow Sorcerer', None, 0, None, 0),
     'Shadow Sorcerer (Hybrid Shadow)': ('Дебафф: Hexed / Shadow Sorcerer', None, 0, None, 0),
@@ -1444,7 +1541,7 @@ def team_kind_total(i):
 def sheet_team(wb, end, demo):
     ws = wb.create_sheet('Команда', 1)
     ws.sheet_properties.tabColor = '375623'
-    title(ws, 'Моя команда', 'Выставь до 8 юнитов и сколько штук. Бафферы в команде (Commander, Wind Dragon, Griffin, Blossom, Idol, '
+    title(ws, 'Моя команда', 'Выставь до 8 юнитов и сколько штук. Бафферы в команде (Commander, Windsong, Griffin, Blossom, Idol, '
           'Trickster, Zombie (Risen), Bloodcry…) сами дают бафы остальным. Трейт, реликвия, пассивка, проклятия — с листа «Юниты»')
     fills = {i: HEAD_INPUT for i, (k, _, _) in enumerate(TEAM_VIS, 1) if k in ('name', 'upg', 'cnt_in')}
     fills.update({i: HEAD_DPS for i, (k, _, _) in enumerate(TEAM_VIS, 1) if k in ('dps', 'dpsall', 'dpsk')})
@@ -1568,7 +1665,7 @@ def sheet_team(wb, end, demo):
         ws.cell(16 + j, 9, labels[kw]).border = BOX
         c = ws.cell(16 + j, 11, f'={tot(j)}{shown.get(kw, "")}'); c.number_format = '0"%"'; c.border = BOX; c.font = BOLD
     ws['A22'] = ('Бафы команды: бафферы, которых ты ставишь в команду, дают бафы всем юнитам команды (силу бафа можно поправить '
-                 'в таблице бафов «Настроек»). Commander / Wind Dragon ×4 = бесконечный баф 100%. Zombie (Risen) и Chuuni — за каждую копию. '
+                 'в таблице бафов «Настроек»). Commander / Windsong ×4 = бесконечный баф 100%. Zombie (Risen) и Chuuni — за каждую копию. '
                  'Blossom не складывается с Idol, Trickster (SPA) — с Priest. Бафы, включённые в «Настройках», здесь НЕ добавляются.')
     ws['A22'].font = HINT
     ws['A22'].alignment = Alignment(wrap_text=True, vertical='top')
@@ -1715,7 +1812,7 @@ def sheet_help(wb, n_units, n_rows):
          'это учитывается приблизительно (по времени, без округления тиков)', False),
         ('Цена всего = цена постановки + сумма апгрейдов; скидка (Idol (Star)) уменьшает только апгрейды', False),
         ('DPS на 1000 = DPS итог / цена всего × 1000 — главный показатель выгодности', False),
-        ('Бафы саппортов складываются между собой (Commander 100% + Blossom 10% = ×2,1) и умножают урон отдельно от статов: Wind Dragon ×4 = ×2. '
+        ('Бафы саппортов складываются между собой (Commander 100% + Blossom 10% = ×2,1) и умножают урон отдельно от статов: Windsong ×4 = ×2. '
          'Физ-бафы действуют только на физ. юнитов, маг — на маг.', False),
         ('Призывы: урон одного удара (столбец «Призыв: урон одного удара») = HP/урон призыва × множитель урона юнита × бафы «Призыв». '
          'Медузы Elyssia — раз в SPA, ≤3, откат 1,5×SPA и «время пути до врага» из «Настроек»; угри — за 5 убийств, ≤3, живут 60 с.', False),
@@ -1743,12 +1840,12 @@ def sheet_help(wb, n_units, n_rows):
          'Проклятия (Curses, ±2,5–13%) — в столбцы «Проклятие 1–4».', False),
         ('• Шайни — только внешний вид, статов не дают (FAQ вики).', False),
         ('• Дебаффы врагов в таблице бафов складываются с бафами, в игре они множатся — это приближение', False),
-        ('• Призывы Lulu, Lyla, Ghosty, Violentine, Shadow Sorcerer (Ritual) — на вики нет их урона, только описание; фермы', False),
+        ('• Призывы Phantom King, Lyla, Ghosty, Violentine, Shadow Sorcerer (Ritual) — на вики нет их урона, только описание; фермы', False),
         ('• Сортировать можно «Юниты» (вернуть порядок — по «№»). «Апгрейды» не сортируй — только фильтр.', False),
         ('', False),
         ('Источник', True),
         (f'Вики animeadventures.fandom.com — модуль Module:UnitData/Data (база всех юнитов), {n_units} юнитов, {n_rows} строк апгрейдов.', False),
-        ('Бафы — страницы Commander, Wind Dragon, Elfy (Sylph), Blossom, Griffin (Reincarnation), Skeleton (Soul King), Idol, Trickster (Release), Gambler (Jackpot), Effects.', False),
+        ('Бафы — страницы Commander, Windsong, Elfy (Sylph), Blossom, Griffin (Reincarnation), Skeleton (Soul King), Idol, Trickster (Release), Gambler (Jackpot), Effects.', False),
         ('Множитель 100 уровня (×9,204) и крит ×1,5 — из шаблонов вики Stats Box и страницы Effects.', False),
         ('Обновить данные: закрыть книгу → python -I tools\\update_wiki.py → python -I tools\\build_units.py (папка AnimeAdventures)', False),
     ]
@@ -1802,16 +1899,16 @@ def read_inputs(path):
         return None
     from openpyxl import load_workbook
     old = load_workbook(path)
-    values = {k: c.value for k, c in yellow_cells(old).items() if not str(c.value).startswith('=')}
+    values = {rename_value(k): rename_value(c.value) for k, c in yellow_cells(old).items() if not str(c.value).startswith('=')}
     # формат «%» важен: «20%» хранится как 0,2 и читается формулой как 20 только в ячейке с форматом процентов
-    formats = {k: c.number_format for k, c in yellow_cells(old).items()
+    formats = {rename_value(k): c.number_format for k, c in yellow_cells(old).items()
                if isinstance(c.value, (int, float)) and '%' in (c.number_format or '')}
     defaults = None
     if DEFAULTS_SHEET in old.sheetnames:
         defaults = {}
         for k, v in old[DEFAULTS_SHEET].iter_rows(min_row=1, values_only=True):
             if k:
-                defaults[tuple(json.loads(k))] = v
+                defaults[rename_value(tuple(json.loads(k)))] = rename_value(v)
     return {'values': values, 'defaults': defaults, 'formats': formats}
 
 
@@ -1957,7 +2054,7 @@ def main():
         demo += [{'name': pick[0], 'lvl': '100', 'trait': 'Superior III', 'relic': 'Nail',
                   'buffs': ('Griffin (Reincarnation)', 'Commander ×4 (бесконечный баф)', 'Blossom')},
                  {'name': pick[1], 'lvl': '100', 'trait': 'Godspeed', 'relic': 'Clover Of The Wind',
-                  'buffs': ('Griffin (Reincarnation)', 'Wind Dragon ×4 (бесконечный баф)', 'Blossom')}]
+                  'buffs': ('Griffin (Reincarnation)', 'Windsong ×4 (бесконечный баф)', 'Blossom')}]
     # примеры с DoT: кровотечение под Bleed Amplification, чёрное пламя с Infernal Gaze
     demo += [d for d in ({'name': 'Saka (Ribbon)', 'buffs': ('Bloodcry (Fallen) — Bleed Amp ×5',)},
                          {'name': 'Izo (Black Fire)', 'relic': 'Infernal Gaze'}) if d['name'] in names]

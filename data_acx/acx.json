@@ -1,0 +1,2538 @@
+{
+ "source": [
+  "https://bloxodes.com/wiki/anime-crusaders-x",
+  "https://bloxodes.com/wiki/anime-crusaders-x/units",
+  "https://bloxodes.com/wiki/anime-crusaders-x/units/page/2",
+  "https://bloxodes.com/wiki/anime-crusaders-x/traits",
+  "https://bloxodes.com/wiki/anime-crusaders-x/relics",
+  "https://bloxodes.com/wiki/anime-crusaders-x/evolutions",
+  "https://www.u7buy.com/blog/anime-crusaders-x-tier-list/",
+  "https://www.anime-crusaders-game.wiki/en/updates/anime-crusaders-new-units",
+  "https://www.ofzenandcomputing.com/anime-crusaders-x-anniversary-part-2-update-10-5-new-units/",
+  "https://roonby.com/2026/11/23/anime-crusaders-x-anniversary-part-2-update-10-5-guide-how-to-get-all-new-units/",
+  "https://www.ugphone.com/news/gameguides/anime-crusaders-x-tier-list-update-10-5-en",
+  "https://animecrusadersx.fyi/",
+  "https://animecrusadersx.fyi/anniversary-update",
+  "https://animecrusadersxwiki.online/units/tier-list/",
+  "https://anime-crusaders-x.com/update",
+  "https://www.youtube.com/watch?v=0R5f3mu_j1s",
+  "WebSearch snippets: progameguides.com/roblox/anime-crusaders-tier-list/ и mrguider.org (прямое чтение — 403)",
+  "https://animecrusadersx.fyi/tier-list",
+  "https://cavecasualties.org/anime-crusaders-x/tier-list/"
+ ],
+ "notes_ru": [
+  "flying=true только где сайт явно говорит об особой работе по летающим; иначе null (общее правило по типу размещения - mechanics_ru.other)",
+  "rarity 'Other' - юниты со страницы 2, редкость на сайте не указана",
+  "Hesia (Sacred Flame) взят из u7buy, в списке bloxodes его нет"
+ ],
+ "units": [
+  {
+   "name": "Akuzo VS Renkuro",
+   "rarity": "Crusader",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blaze",
+    "Tide"
+   ],
+   "deploy_cost": 2500,
+   "evolves_from": "Akuzo",
+   "abilities_ru": [
+    "Враги получают больше Physical-урона от юнитов",
+    "Бонус по горящим врагам",
+    "Лимит 3 на поле"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Beyond Heaven",
+   "rarity": "Crusader",
+   "placement": "Hybrid",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Остановка времени - отдельная вторая способность"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Einz",
+   "rarity": "Crusader",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Dark"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Тратит Global XP на выбираемые боевые бонусы",
+    "Лимит 1 на поле"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Einz (Sorcerer King)",
+   "rarity": "Crusader",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": "Einz",
+   "abilities_ru": [
+    "Эволюция через соло-квест; статы на сайте не указаны"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Goju VS Sukuno",
+   "rarity": "Crusader",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Magic"
+   ],
+   "deploy_cost": 3000,
+   "evolves_from": "Goju (Limitless)",
+   "abilities_ru": [
+    "Лимит 1",
+    "Infinite Pressure: 2-10% урона юнита в секунду по врагам в радиусе (в т.ч. летающим)",
+    "Урон 1 ур. 1500->3500, дальность 15.5->20 по сравнению с Limitless",
+    "Выбор пассивных веток, урон по площади зависит от дистанции"
+   ],
+   "flying": true
+  },
+  {
+   "name": "Puci (Made in Heaven)",
+   "rarity": "Crusader",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Tempest"
+   ],
+   "deploy_cost": null,
+   "evolves_from": "Puci (MOON)",
+   "abilities_ru": [
+    "Атаки оглушают",
+    "Time Acceleration сокращает перезарядки",
+    "Периодически замораживает движение",
+    "Лимит 3"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Sun God VS Dragon",
+   "rarity": "Crusader",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blossom"
+   ],
+   "deploy_cost": 5000,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Toon World: +50% урона всей команде, его урон становится True"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Ayzen (Perfect)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "True"
+   ],
+   "deploy_cost": 1500,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Способность Singularity (цифр нет)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Call (ULTRA PERFECT)",
+   "rarity": "Secret",
+   "placement": "Hill",
+   "damage_types": [
+    "Physical",
+    "Dark"
+   ],
+   "deploy_cost": 2000,
+   "evolves_from": null,
+   "abilities_ru": [
+    "+50% урона по летающим",
+    "Поглощает стоимость юнитов для апгрейдов, до 50 000 Yen"
+   ],
+   "flying": true
+  },
+  {
+   "name": "Coyote (Number One)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Thunder"
+   ],
+   "deploy_cost": 2000,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Laser of Purge: 10 ударов конусом 60 градусов",
+    "Апгрейды открывают Beam Barrage и Destroyer Beam"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Dragon",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Ивентовый юнит Samurai Hunt; статов нет"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Esdead (Ice Empress)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Frost"
+   ],
+   "deploy_cost": 1700,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Flame",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Атаки Flame Barrage и Fire Fist"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Flame (Burning Fist)",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [
+    "Blaze"
+   ],
+   "deploy_cost": null,
+   "evolves_from": "Flame",
+   "abilities_ru": [
+    "Поджог 5 с на 50% урона юнита",
+    "+25% скейлинга от сильнейшего Blaze-юнита в радиусе",
+    "Метки Firefly продлевают поджог"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Goju (Limitless)",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [
+    "Magic",
+    "Tide"
+   ],
+   "deploy_cost": null,
+   "evolves_from": "Goju",
+   "abilities_ru": [
+    "Лимит 3",
+    "Дебафф -30% к Magic-защите на 15 с",
+    "Убийства навсегда повышают урон и дальность; урон зависит от дистанции"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Igrith (Blood Commander)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blossom"
+   ],
+   "deploy_cost": 1500,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Бафф урона ближайшим союзникам (% не указан)",
+    "Лимит 3"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Jootaru",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Lao (Heart)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Tide"
+   ],
+   "deploy_cost": 1600,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Лимит 3"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Maki (Authority)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "True",
+    "Dark"
+   ],
+   "deploy_cost": 2000,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Mely",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [
+    "Physical",
+    "Dark"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Лимит 3",
+    "Lostvein: клоны копируют текущую атаку",
+    "Гарантированный крит каждые 5 атак, каждый клон снижает порог"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Mely (Assault)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Dark"
+   ],
+   "deploy_cost": 2000,
+   "evolves_from": "Mely",
+   "abilities_ru": [
+    "Гарантированный крит: порог 6 атак",
+    "4 пассивки, 2 режима боя (переключение раз в 5 с)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Puci",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Ивентовый юнит Update 4.5; статов нет"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Puci (MOON)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Tempest"
+   ],
+   "deploy_cost": 1150,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Эволюционирует в Puci (Made in Heaven)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Shadow",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "True",
+    "Dark"
+   ],
+   "deploy_cost": 2200,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Лимитный; жертва эволюц. юнита даёт Sword of the Shadows (для эволюции)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Sin (Seven Seas)",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1600,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Christmas Banner 2"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Starrk",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Рейдовый юнит (Update 3.0)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "X",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Hero's Capsule в Infinity Castle 2"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Yamamoto",
+   "rarity": "Secret",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Юнит из порталов (Update 3.0)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Zero (True Emperor)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Light"
+   ],
+   "deploy_cost": 2250,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Шахматные бонусы соседям: Queen - дальность и КД, Knight - урон, Pawn - понемногу всего (цифр нет)",
+    "Nuke раз за матч на игрока"
+   ],
+   "flying": null
+  },
+  {
+   "name": "AI",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic"
+   ],
+   "deploy_cost": 800,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Баффер; эволюционирует в AI (Idol)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "AI (Idol)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic"
+   ],
+   "deploy_cost": 800,
+   "evolves_from": "AI",
+   "abilities_ru": [
+    "Баффер, +1 апгрейд; дальность 7 на 1 ур.; лимит 1"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Ake",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Global-пул / Selection"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Akuzo",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [
+    "Magic",
+    "Tide"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Лимит 3; эволюционирует в Akuzo VS Renkuro"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Ant King (Shadow Fang)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Из испытания The One"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Ayzen",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Dark"
+   ],
+   "deploy_cost": 1500,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Berserk",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blaze"
+   ],
+   "deploy_cost": 1800,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Каждая 3-я атака (Cannon Blast) поджигает на 8 с: суммарно 100% урона юнита"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Berserk (Slayer)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blaze"
+   ],
+   "deploy_cost": null,
+   "evolves_from": "Berserk",
+   "abilities_ru": [
+    "+50% урона, +1 атака, 3 пассивки, 3 апгрейда",
+    "Эволюция: Dragon Slayer + 5000 убийств"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Boo",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Blossom"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Bun",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Tide"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Атаки Fox Combo, Nunchuck Rush, Fox Hunt"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Bun (Immortal)",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": "Bun",
+   "abilities_ru": [
+    "Форма из Anniversary Update; статов нет"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Byaku",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Blossom"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Chosu",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Daume",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Denshi",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Enmo",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Enol",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Excalibur",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Falcon",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Dark"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Цепочка эволюций начинается с Egg of the Falcon"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Falcon (Sacrifice)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Dark"
+   ],
+   "deploy_cost": 1000,
+   "evolves_from": "Falcon",
+   "abilities_ru": [
+    "В матче за 75 000 Yen превращается в Falcon (Wings of Light)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Fat Hitman",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Fighter",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Bizarre Banner 3"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Freeran",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Заклинатель; Christmas Banner 2"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Giu",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Goju",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Tide"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Эволюционирует в Goju (Limitless)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Goko (Ultimate)",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Атака Spirit Bomb"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Heisou",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Higuru",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Ichi Masked",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Ishtall",
+   "rarity": "Mythic",
+   "placement": "Hill",
+   "damage_types": [
+    "Magic",
+    "Tide"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Jolin",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Jolin (Stone Fate)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Из испытания, лимит 1; апгрейд String Combo 17 500 Yen"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Kanpechi",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Kanpechi (Born for Battle)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "True",
+    "Light"
+   ],
+   "deploy_cost": 1300,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Kashymu",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "King",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Из испытания The One"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Kisoka",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Tempest"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Атакует раз в 5 с"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Kisoka (Strategist)",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [
+    "Magic",
+    "Tempest"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Лимит 1; 1 Candy за атаку; 50 Candy -> +30% дальности"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Milia",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Monkey God",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Phoenix",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Blaze"
+   ],
+   "deploy_cost": 2500,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Призыватель: призывы атакуют врагов"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Phoenix (Rebirth)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Blaze"
+   ],
+   "deploy_cost": 2500,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Призывы могут бить летающих"
+   ],
+   "flying": true
+  },
+  {
+   "name": "Powaa",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Rain",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Ranje",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Shaoten",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blossom"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Shunks",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Soi Fun",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Spear",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Sun God",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Toju",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blaze"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Vegetable Ape",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Vejita (Majin)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Tide"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Yoota",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Атаки Wrath Slashes, Cursed Spiral, Pure Love; сражается вместе с Rika"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Yoota (True Love)",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": "Yoota",
+   "abilities_ru": [
+    "Сражается вместе с Rika"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Yorinchi",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Zen",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Lloryo (Doctor)",
+   "rarity": "Legendary",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blaze"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Баффер (цифр нет)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Loid",
+   "rarity": "Legendary",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": 800,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Фарм-юнит: приносит Yen"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Mastermind",
+   "rarity": "Legendary",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Tempest"
+   ],
+   "deploy_cost": 1000,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Puppeteer: +25% дальности себе и соседям"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Mr. Champion",
+   "rarity": "Legendary",
+   "placement": "Hybrid",
+   "damage_types": [
+    "Physical",
+    "Blaze"
+   ],
+   "deploy_cost": 2500,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Аура: +10% урона Physical-юнитам за апгрейд, до +100%; не стакается с копией",
+    "Лимит 2"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Ukia",
+   "rarity": "Legendary",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Удары замораживают врагов"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Useless Goddess",
+   "rarity": "Legendary",
+   "placement": "Hybrid",
+   "damage_types": [
+    "Magic",
+    "Tide"
+   ],
+   "deploy_cost": 2500,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Divine Blessing: от +10 до +100% урона Magic-юнитам; не стакается с копией"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Gone",
+   "rarity": "Epic",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Способность доступна на макс. апгрейде"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Speedcart",
+   "rarity": "Epic",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical"
+   ],
+   "deploy_cost": 550,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Фарм: Yen каждую волну; лимит 3"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Asuno (Flashblade)",
+   "rarity": "Exclusive",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": "Asuno",
+   "abilities_ru": [
+    "Sword Pass, тир 25"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Hie",
+   "rarity": "Exclusive",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Dark"
+   ],
+   "deploy_cost": 1200,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Battle Pass"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Kyruto (Dual Wielder)",
+   "rarity": "Exclusive",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": "Kyruto",
+   "abilities_ru": [
+    "Beater: +100% урона по боссам",
+    "Dual Blades открывается за 100 XP конца волны"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Rio",
+   "rarity": "Exclusive",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Tempest"
+   ],
+   "deploy_cost": 1300,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Twenty One",
+   "rarity": "Exclusive",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Blossom"
+   ],
+   "deploy_cost": 1300,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Лимит 1; гарантирует трейт Crusader, добавляет Physical-урон",
+    "Можно поставить в очередь - купится при наличии Yen"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Virgile",
+   "rarity": "Exclusive",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Dark"
+   ],
+   "deploy_cost": 1500,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Alfonz",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1500,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Asuna",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Berserk (BEAST OF RAGE)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Последний апгрейд даёт +10% урона"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Brulo (Rage)",
+   "rarity": "",
+   "placement": "Hybrid",
+   "damage_types": [],
+   "deploy_cost": 2000,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Chrollo (Phantom)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 2500,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Dio",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "При установке останавливает время врагам в радиусе; бафф урона и SPA (цифр нет)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Dracula (Vampire King)",
+   "rarity": "",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Кровотечение 3 с на 30% урона юнита",
+    "Враги в радиусе получают +10% урона от атак",
+    "Ивент: 500 токенов до 20.12, 1 на игрока"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Esdeath",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "+50% урона по замороженным"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Falcon (Wings of Darkness)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [
+    "Magic",
+    "Dark"
+   ],
+   "deploy_cost": null,
+   "evolves_from": "Falcon (Wings of Light)",
+   "abilities_ru": [
+    "Финальная форма, превращение в матче за 50 000 Yen"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Falcon (Wings of Light)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [
+    "Magic",
+    "Dark"
+   ],
+   "deploy_cost": null,
+   "evolves_from": "Falcon (Sacrifice)",
+   "abilities_ru": [
+    "Превращение в матче за 75 000 Yen; далее Wings of Darkness"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Frieren",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "+50% урона по боссам"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Gilgamesh (The Golden King)",
+   "rarity": "",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Light"
+   ],
+   "deploy_cost": 2000,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Недоступен с Update 5.5"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Heavenly Author",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1600,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Jootaru (The World)",
+   "rarity": "",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": 2200,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Остановка времени (Star Platinum: THE WORLD); лимит 1; из The One"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Kaido x Luffy",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Пассивка: всем юнитам +50% урона",
+    "Финальная атака гибридная"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Kurim",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Бесконечно растущий бафф урона (цифр нет)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Kurimi",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1500,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Kurimi (Time Queen)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1500,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Maki",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 2000,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Ranje (Reckless Fighter)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Heavy Segments с добивающей атакой"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Rookie",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Shadow (Atomic)",
+   "rarity": "",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": 2200,
+   "evolves_from": "Shadow",
+   "abilities_ru": [
+    "Эволюция через Sword of the Shadows"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Slime",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1300,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Sun Woo (System)",
+   "rarity": "",
+   "placement": "Ground",
+   "damage_types": [],
+   "deploy_cost": 1750,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Призывает теней, атакующих врагов на треке"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Sweet Witch",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1400,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Trunks (Future Blade)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1200,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Undead Knight (King)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "При установке +50% крит. урона (множитель крита до x2)"
+   ],
+   "flying": null
+  },
+  {
+   "name": "Ureo",
+   "rarity": "",
+   "placement": "Hill",
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Vejita (Ultimate Majin)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": 1600,
+   "evolves_from": null,
+   "abilities_ru": [],
+   "flying": null
+  },
+  {
+   "name": "Hesia (Sacred Flame)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Бафф союзникам до +30% урона и до -15% перезарядки"
+   ],
+   "flying": null,
+   "source_note": "u7buy.com; нет в списке bloxodes"
+  },
+  {
+   "name": "Gol D. (Pirate King)",
+   "rarity": "Crusader",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blossom"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Атаки накладывают долгое Кровотечение: 200% урона за 20 с",
+    "Метит сильнейшего врага в радиусе, усиливая урон по боссам; доп. касты по одиночному боссу",
+    "Will of Kings: оглушение на 3 с",
+    "Баф: Бафф союзникам по меченой цели +10%…+30% в радиусе 25",
+    "Баф: DoT Bleed 200% за 20 с",
+    "Баф: Stun 3 с",
+    "Как получить: Баннер Anniversary Event (шанс 1/100000, пити на 100K); также через прогресс ивента / Anniversary Shop (Anniversary Stars). Есть бандл God Roger за 6400 Robux",
+    "Имя на сайтах также: Gol D., Gol D. (Pirate King), God Roger (статьи), Gold Roger (ugphone) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "10.5"
+  },
+  {
+   "name": "Itashi (Mangekyo)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Blaze"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Чёрное пламя: DoT 100%, оставляет горящие лужи и перекидывается на соседних врагов",
+    "Призывает до 2 теневых клонов со 150% урона",
+    "Rewind — отматывает врагов назад; взрыв накопленного урона через 5 с",
+    "Баф: DoT Black Flames 100% (длительность не указана)",
+    "Баф: Взрыв накопленного урона через 5 с",
+    "Как получить: Рейд Clan Hideout (в части статей Clan Haido, 20 волн): 1 Mangekyo Token за Normal, 2 за Hard; 30 жетонов = юнит",
+    "Имя на сайтах также: Itashi, Itashi (Mangekyo), Itachi (статьи) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "10.5"
+  },
+  {
+   "name": "Beeros (God of Destruction)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Magic",
+    "Dark",
+    "True"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Копит Ярость (макс. 25) за добивания; на максимуме бурст 60 с: +50% дальности, 500% урона по целям с Hakai",
+    "Сферы Cataclysm Orbs — 100% чистого (True) урона",
+    "Вешает печать Hakai и взрывает помеченных",
+    "Баф: Самобафф при 25 Fury: +50% Range, 500% DMG по Hakai, 60 с",
+    "Баф: Дебафф Hakai Sigil (метка)",
+    "Как получить: Баннер Anniversary Event (фичер-юнит, есть пити)",
+    "Имя на сайтах также: Beeros, Beeros (God of Destruction), Beerus (статьи) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "10.5"
+  },
+  {
+   "name": "Vejita (Ego)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Dark",
+    "True"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Бонусный урон от макс. HP врага — хорош против жирных целей",
+    "Копит печать Hakai; каждая 10-я атака — 200% чистого урона",
+    "Казнит не-боссов ниже 50% HP; синергия с Beeros",
+    "Баф: Дебафф Hakai Seal (стаки)",
+    "Баф: Execute не-боссов < 50% HP",
+    "Как получить: Баннер Anniversary Event (пити); также входит в бандл God Roger за 6400 Robux",
+    "Имя на сайтах также: Vejita (Ego) (3 источника), Vejita (Ultra Ego) (animecrusadersx.fyi), Ultra Ego Vegeta (статьи) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "10.5"
+  },
+  {
+   "name": "Navi",
+   "rarity": "Mythic",
+   "placement": null,
+   "damage_types": [
+    "Magic",
+    "Thunder"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "3 грозовых облака образуют треугольник молний — оглушение 3 с",
+    "Перенимает пассивки союзников стихий Storm/Tide/Flame",
+    "Loot: удваивает Yen с врагов, доп. Yen со статусов и боссов; лимит 2 постановки",
+    "Баф: Stun 3 с (треугольник облаков)",
+    "Баф: x2 Yen с врагов",
+    "Как получить: Баннер Anniversary Event (пити)",
+    "Имя на сайтах также: Navi (Cat Burglar), Navi (Navigator) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "10.5"
+  },
+  {
+   "name": "Goko (God)",
+   "rarity": "",
+   "placement": null,
+   "damage_types": [
+    "Magic",
+    "Light"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Hero-юнит (7-й слот героя)",
+    "Обнуляет магическое сопротивление врагов на 30 с (снимает и Light-сопротивление)",
+    "Союзникам Light и DBZ: +50% урона и +50% крит. урона",
+    "SPA ускоряется, когда враги подходят к базе",
+    "Баф: Light/DBZ союзники +50% DMG, +50% Crit DMG",
+    "Баф: Враги: Magic Resistance = 0 на 30 с",
+    "Как получить: Квестлайн God Goko: поговорить с God Goko в лобби, 24 соло-этапа в 3 актах",
+    "Имя на сайтах также: Goko (God), God Goko, God Goku (статьи), Goku (God) (ugphone) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "10.5"
+  },
+  {
+   "name": "Albaddy",
+   "rarity": "Exclusive",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blossom",
+    "Thunder"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Саппорт: бафает урон союзников рядом, эффект зависит от её стихии",
+    "Есть Slow и поддержка призывов (по описанию тир-листа)",
+    "Баф: Blossom: +50% урона Magic- и Blossom-союзникам в радиусе на 30 с",
+    "Баф: Thunder: Electrified даёт +100% урона на 20 с",
+    "Как получить: Thanksgiving Pass, уровень 50 (Open Events → Thanksgiving Pass). Опыт пасса — режимы The Overseer's Feast (бесконечные волны) и Albaddy's Orders (4 дневных испытания); награда Harvest Tokens → Harvest Shop",
+    "Имя на сайтах также: Albaddy, Albedo (YouTube: 'Crusader Albedo') — проверь в игре"
+   ],
+   "flying": null,
+   "update": "Thanksgiving"
+  },
+  {
+   "name": "Albaddy (Overseer)",
+   "rarity": "Exclusive",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Blossom",
+    "Thunder"
+   ],
+   "deploy_cost": null,
+   "evolves_from": "Albaddy",
+   "abilities_ru": [
+    "Саппорт: бафы Physical-союзникам (цифры не найдены), замедление, призывы",
+    "Как получить: Эволюция Albaddy предметом Overseer's Bardiche из Harvest Shop (цена в Harvest Tokens не найдена)",
+    "Имя на сайтах также: Albaddy (Overseer), Overseer — проверь в игре"
+   ],
+   "flying": null,
+   "update": "Thanksgiving"
+  },
+  {
+   "name": "Arriva (White Reaper)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Thunder",
+    "Magic",
+    "Blossom"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Две квинке: IXA (Physical+Thunder) — двойной урон по близким целям; OWL (Magic+Blossom) — накладывает Кровотечение (цифры не найдены)",
+    "Копит Kakuhou за убийства (+3 за врага с Bleed) — бонус урона; смена квинке (Quinque Swap)",
+    "При 200 Kakuhou игнорирует 100 сопротивления у всех врагов",
+    "Может замедлять атаки босса, пробивать броню и бить по HP напрямую",
+    "Баф: IXA вблизи — +100% урона (сам)",
+    "Как получить: Мировой босс Arriva (12 игроков, без фарм-юнитов): 5% за победу, 10% с вехами, гарант за 10 побед",
+    "Имя на сайтах также: Arriva, White Reaper — проверь в игре"
+   ],
+   "flying": null,
+   "update": "11"
+  },
+  {
+   "name": "Kameki (Insanity)",
+   "rarity": "Secret",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Tide"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Копит RC: +2 за удар (больше по боссам); Complete Awakening тратит RC на сильный бафф урона (цифры не найдены), удары по боссу продлевают его",
+    "Кровотечение: 33% его урона за 3 с; +10% к Bleed за каждого разного союзника-гуля в радиусе",
+    "Эволюция даёт новую атаку, активку, 2 пассивки и 3 апгрейда; 3 размещения",
+    "Баф: DoT Bleed 33% за 3 с (сам)",
+    "Как получить: Квест The Descent: Ghoul Mask (Cochlea Legend Stage 3) → 5000 Ghoul Cells → соло Cave-In → мировой босс Arriva → соло Pale Reaper (5%); затем эволюция в Insanity",
+    "Имя на сайтах также: Kameki, Kaneki (статьи) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "11"
+  },
+  {
+   "name": "Etou (One-Eyed)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "True"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "RC Overdose: Concentrated Bleed — 75% урона за 15 с, в конце взрывается",
+    "После 100 наложений — True Owl: враги получают +25% урона от Bleed (всех источников), сама +100% урона, +100% радиуса, +50% AoE, отбрасывание",
+    "Piercing Kagune: +1 Concentrated Bleed по врагам со щитом/бронёй",
+    "Баф: DoT Concentrated Bleed 75% за 15 с (сам)",
+    "Баф: True Owl — враги +25% урона от Bleed (команде)",
+    "Как получить: Баннер Ghoul, затем эволюция за Ghoul Cells и предметы",
+    "Имя на сайтах также: Etou, Eto (статьи) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "11"
+  },
+  {
+   "name": "Juzo (Bloodlust)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Tempest"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Каждая атака — Кровотечение на 13 с: 500% его урона суммарно (складывается)",
+    "+13% урона за каждый свой Bleed на врагах в радиусе",
+    "Twisted Smile: −3% SPA за стак (до −52%); каждая 3-я атака +33% урона за каждый Bleed",
+    "Баф: DoT Bleed 500% за 13 с (сам)",
+    "Как получить: Баннер Ghoul, затем эволюция за Ghoul Cells",
+    "Имя на сайтах также: Juzo, Juzou, Juuzou (статьи) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "11"
+  },
+  {
+   "name": "Takizora (Fallen Owl)",
+   "rarity": "Mythic",
+   "placement": "Ground",
+   "damage_types": [
+    "Physical",
+    "Tide"
+   ],
+   "deploy_cost": null,
+   "evolves_from": null,
+   "abilities_ru": [
+    "Ukaku Shard на врагов со щитом/бронёй/полным HP: +5% получаемого урона за осколок; больше 4 — взрыв, +25% урона за осколок",
+    "RC Cells без лимита: +0.025% урона за каждую; при 1250 RC взрыв 100%, при 3000 — +10% за Bleed",
+    "Half-Kakuja: −15% SPA; U3 продаёт соседних Mythic/Secret за RC",
+    "Баф: Ukaku Shard — враги +5% получаемого урона за осколок (команде)",
+    "Как получить: Баннер Ghoul, затем эволюция за Ghoul Cells",
+    "Имя на сайтах также: Takizora, Takizawa (статьи) — проверь в игре"
+   ],
+   "flying": null,
+   "update": "11"
+  }
+ ],
+ "traits": [
+  {
+   "name": "Fierce I",
+   "effects_ru": "Урон (цифра не указана); Rare, шанс 14.9%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "семейство Fierce"
+  },
+  {
+   "name": "Fierce II",
+   "effects_ru": "Урон (цифра не указана); Rare, 10.4%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Fierce III",
+   "effects_ru": "Урон (цифра не указана); Epic, 4.5%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Agile I",
+   "effects_ru": "-10% SPA; Rare, 12.4%",
+   "dmg_pct": null,
+   "spa_pct": 10,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Agile II",
+   "effects_ru": "-12.5% SPA; Rare, 8.7%",
+   "dmg_pct": null,
+   "spa_pct": 12.5,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Agile III",
+   "effects_ru": "-15% SPA; Epic, 3.7%",
+   "dmg_pct": null,
+   "spa_pct": 15,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Focus I",
+   "effects_ru": "+15% дальности; Rare, 12.4%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": 15,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Focus II",
+   "effects_ru": "+17.5% дальности; Rare, 8.7%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": 17.5,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Focus III",
+   "effects_ru": "+20% дальности; Epic, 3.7%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": 20,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Tactician",
+   "effects_ru": "+50% опыта юнита; Legendary, 9.99%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "не стакается с др. XP-эффектами"
+  },
+  {
+   "name": "Gilded",
+   "effects_ru": "Доп. Yen (цифра не указана); Legendary, 5%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "фарм-юнитам эффект слабее"
+  },
+  {
+   "name": "Hawkeye",
+   "effects_ru": "+35% дальности; Legendary, 2.5%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": 35,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Overdrive",
+   "effects_ru": "Эффект не описан; Legendary, 1.5%",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Eclipse",
+   "effects_ru": "Урон + доп. урон по боссам (цифр нет); Mythic, 0.8%, pity 200",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Aurora",
+   "effects_ru": "True-урон и дальность (цифр нет); Mythic, 0.36%, pity 400",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Radiant",
+   "effects_ru": "Быстрее атаки и дальность (цифр нет); Mythic, 0.2%, pity 750",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Omniscient",
+   "effects_ru": "Длиннее DoT, урон и дальность (цифр нет); Mythic, 0.15%, pity 1000",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": ""
+  },
+  {
+   "name": "Crusader",
+   "effects_ru": "+300% урона, немного скорости атаки, дальности и Takedown Gain; Mythic, 0.1%, pity 1500",
+   "dmg_pct": 300,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "лимит 1 на поле"
+  },
+  {
+   "name": "Seven Sins",
+   "effects_ru": "Hero-трейт Eskanoor (50%): Sin-союзникам +50% крит-шанса и крит-урона",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": 50,
+   "crit_dmg_pct": 50,
+   "other_ru": "только Sin-юниты; цифры из u7buy"
+  },
+  {
+   "name": "Sunspot",
+   "effects_ru": "Hero-трейт (35%): +2 с к поджогу союзников, Fire-юнитам +50% урона поджога",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры из u7buy"
+  },
+  {
+   "name": "Shining",
+   "effects_ru": "Hero-трейт (10%, pity 8): +20% дальности всем, +1% урона за уровень героя",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": 20,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "урон зависит от уровня героя; цифры из u7buy"
+  },
+  {
+   "name": "The One",
+   "effects_ru": "Hero-трейт (5%, pity 30): старт с Upgrade 3, +25% Hero XP, +35% урона Eskanoor",
+   "dmg_pct": 35,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры из u7buy"
+  }
+ ],
+ "relics": [
+  {
+   "name": "Check",
+   "effects_ru": "Стартовые Yen за бой; суммируется у фарм-юнитов",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "кузница Yhwabah: 25 000 Gold + 30 Air Stone; цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": "Farm"
+  },
+  {
+   "name": "Crossbow",
+   "effects_ru": "Быстрее атаки, немного дальности",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "кузница, та же цена; цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": null
+  },
+  {
+   "name": "Dagger",
+   "effects_ru": "Урон и быстрее атаки",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": null
+  },
+  {
+   "name": "Greatsword",
+   "effects_ru": "Physical-урон и урон",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": "Physical"
+  },
+  {
+   "name": "Pistol",
+   "effects_ru": "Быстрее атаки",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": null
+  },
+  {
+   "name": "Rapier",
+   "effects_ru": "Physical-урон и быстрее атаки",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": "Physical"
+  },
+  {
+   "name": "Sacred Seal",
+   "effects_ru": "Magic-урон и быстрее атаки",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": "Magic"
+  },
+  {
+   "name": "Slingshot",
+   "effects_ru": "Дальность",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": null
+  },
+  {
+   "name": "Spear",
+   "effects_ru": "Урон, немного дальности",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": null
+  },
+  {
+   "name": "Staff",
+   "effects_ru": "Magic-урон и урон",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": "Magic"
+  },
+  {
+   "name": "Sword",
+   "effects_ru": "Большой бонус урона",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": null
+  },
+  {
+   "name": "Arcane Staff",
+   "effects_ru": "Ultimate: Magic-урон и скорость; иногда повторяет последнюю атаку",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "75 000 Gold + 50 Air Stone; цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": "Magic"
+  },
+  {
+   "name": "Great Axe Rhitta",
+   "effects_ru": "Ultimate: Blaze-урон и дальность; волна огня после серии Blaze-ударов/поджогов",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "дроп Trial The One Hard 25% (pity 4) или 10 Demon Crystal (Red); цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": "Blaze"
+  },
+  {
+   "name": "Inverted Spear",
+   "effects_ru": "Ultimate: крит-урон и крит-шанс; усиливает одну атаку из каждых 4-6",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "75 000 Gold + 50 Air Stone; цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": "Physical"
+  },
+  {
+   "name": "Sacred Chalice of Fate",
+   "effects_ru": "Ultimate: True-урон и дальность; усиление атак после нечётных апгрейдов",
+   "dmg_pct": null,
+   "spa_pct": null,
+   "range_pct": null,
+   "crit_pct": null,
+   "crit_dmg_pct": null,
+   "other_ru": "способ получения не указан; цифры рандомные при ковке (грейды Rare-Mythic), на сайте не указаны",
+   "for_type": "True"
+  }
+ ],
+ "mechanics_ru": {
+  "damage_types": "Типы: Physical, Magic, True + стихии Blaze, Tide, Dark, Tempest, Blossom, Frost, Light, Thunder. True игнорирует сопротивления. Таблицы слабостей стихий нет ни в одном источнике. Дебаффы: Goju (Limitless) -30% Magic-защиты на 15 с, Akuzo VS Renkuro - уязвимость к Physical, Dracula +10% получаемого урона. Отображаемый урон и HP врагов поделены на 25.",
+  "crit": "Базовые шанс/множитель не указаны. Undead Knight +50% крит-урона -> множитель до x2 (значит база, вероятно, x1.5 - не подтверждено). Mely: гарантированный крит каждые 5 атак (Assault - 6). Крит-статы дают Wishes, Inverted Spear, Seven Sins.",
+  "dot": "Поджог/кровотечение считаются от урона юнита: Berserk - 100% за 8 с; Flame (Burning Fist) - 50% за 5 с; Dracula bleed - 30% за 3 с; Goju VS Sukuno - 2-10%/с. Частота тиков не указана. Sunspot: +2 с и +50% урона поджога Fire-юнитам; Omniscient удлиняет DoT.",
+  "levels": "Статы DMG / SPA (сек на атаку, меньше - быстрее) / RNG; в матче апгрейды за Yen до MAX. Stat Potential Training: +25 ур./час до 100. Limit Break для ур. 100 (с Thanksgiving — все редкости, включая Hero), перки A-SSS, каждый LB-юнит +3% урона команде. Формула влияния уровня на урон не найдена.",
+  "wishes": "Global XP копится с апгрейдов и призывов; через Wishes тратится на урон, дальность, скорость атаки или крит. Конкретные % не найдены. У Wish Girl - перенос трейта за 50 000 Gold.",
+  "hero_slot": "7-й слот: 1 герой на игрока (Eskanoor) поверх 6 обычных; у героя свои Hero-трейты (Seven Sins, Sunspot, Shining, The One) и Hero Level/XP.",
+  "evolution": "17 эволюций на стенде Evolve в лобби; материалы крафтятся у Yhwabah (Gold + камни), бывают жертва юнита, соло-квест, Sword Pass или оплата Yen прямо в матче (Falcon). Пример: Berserk (Slayer) +50% урона; Goju VS Sukuno урон 1500->3500.",
+  "buffs": "Ауры не стакаются с копией себя (Mr. Champion до +100% Physical, Useless Goddess до +100% Magic). Прочие: Sun God VS Dragon +50% команде, Kaido x Luffy +50% всем, Hesia до +30% урона / -15% КД, Mastermind +25% дальности, Igrith/AI/Lloryo/Zero - без цифр. Порядок сложения (аддитивно/мультипликативно) не указан. Трейт: активен только один слот. Реликвии: 1 обычная + 1 Ultimate, бонусы складываются.",
+  "other": "Летающие: Ground-юниты наносят 33.3%, Hybrid 66.6% с земли / 100% с холма, Hill 150%. Boss Lair: дальность юнитов x0.5, юниты с полным AoE -30% урона, босс получает сопротивление Physical или Magic по типу урона, сломавшего прошлый сегмент HP. Weekly Challenge: -25% HP врагов.",
+  "update11": "Update 11 «Ghoul Uprising» (29.11.2026): 5 юнитов Tokyo Ghoul (Arriva, Kameki, Etou, Juzo, Takizora), магазин Arriva's Shop, режим The Gauntlet. Синергия Ghoul: Kameki +10% к Bleed за каждого разного Ghoul-союзника. Новых трейтов/реликвий, изменений крита и Boss Lair нет."
+ },
+ "buffs": [
+  {
+   "n": "Mr. Champion (аура)",
+   "kind": "Урон",
+   "v": 100,
+   "who": "Physical",
+   "from": "Mr. Champion",
+   "note": "до +100% Physical-урона в радиусе; не стакается с копией",
+   "nEn": "Mr. Champion (aura)"
+  },
+  {
+   "n": "Useless Goddess (аура)",
+   "kind": "Урон",
+   "v": 100,
+   "who": "Magic",
+   "from": "Useless Goddess",
+   "note": "+10…+100% Magic-урона по уровню апгрейда; не стакается с копией",
+   "nEn": "Useless Goddess (aura)"
+  },
+  {
+   "n": "Sun God VS Dragon",
+   "kind": "Урон",
+   "v": 50,
+   "who": "Все",
+   "from": "Sun God VS Dragon",
+   "note": "+50% урона команде"
+  },
+  {
+   "n": "Kaido x Luffy",
+   "kind": "Урон",
+   "v": 50,
+   "who": "Все",
+   "from": "Kaido x Luffy",
+   "note": "+50% урона всем"
+  },
+  {
+   "n": "Hesia — урон",
+   "kind": "Урон",
+   "v": 30,
+   "who": "Все",
+   "from": "Hesia (Sacred Flame)",
+   "note": "до +30% урона",
+   "nEn": "Hesia — damage"
+  },
+  {
+   "n": "Hesia — скорость",
+   "kind": "SPA",
+   "v": 15,
+   "who": "Все",
+   "from": "Hesia (Sacred Flame)",
+   "note": "до −15% перезарядки атак",
+   "nEn": "Hesia — speed"
+  },
+  {
+   "n": "Mastermind",
+   "kind": "Радиус",
+   "v": 25,
+   "who": "Все",
+   "from": "Mastermind",
+   "note": "+25% дальности"
+  },
+  {
+   "n": "Goju (Limitless) — дебафф",
+   "kind": "Урон",
+   "v": 30,
+   "who": "Magic",
+   "from": "Goju (Limitless)",
+   "note": "−30% Magic-защиты врага на 15 с ≈ +30% Magic-урона (приближение)",
+   "deb": true,
+   "nEn": "Goju (Limitless) — debuff"
+  },
+  {
+   "n": "Dracula (Vampire King) — дебафф",
+   "kind": "Урон",
+   "v": 10,
+   "who": "Все",
+   "from": "Dracula (Vampire King)",
+   "note": "враги получают +10% урона",
+   "deb": true,
+   "nEn": "Dracula (Vampire King) — debuff"
+  },
+  {
+   "n": "Seven Sins (герой)",
+   "kind": "Крит",
+   "v": 50,
+   "who": "Все",
+   "from": "",
+   "note": "Hero-трейт Eskanoor: +50% крит-шанса Sin-союзникам (и +50% крит-урона — отдельный баф)",
+   "nEn": "Seven Sins (hero)"
+  },
+  {
+   "n": "Seven Sins (герой) — крит-урон",
+   "kind": "КритУрон",
+   "v": 50,
+   "who": "Все",
+   "from": "",
+   "note": "Hero-трейт Eskanoor: +50% крит-урона Sin-союзникам",
+   "nEn": "Seven Sins (hero) — crit damage"
+  },
+  {
+   "n": "Gol D. (Pirate King) — аура",
+   "nEn": "Gol D. (Pirate King) — aura",
+   "kind": "Урон",
+   "v": 30,
+   "who": "Все",
+   "from": "Gol D. (Pirate King)",
+   "note": "+10…30% урона союзникам в радиусе 25 (гайды Update 10.5; максимум)",
+   "noteEn": "+10–30% damage to allies within 25 range (Update 10.5 guides; max)"
+  },
+  {
+   "n": "Goko (God) — урон",
+   "nEn": "Goko (God) — damage",
+   "kind": "Урон",
+   "v": 50,
+   "who": "Light",
+   "from": "Goko (God)",
+   "note": "Hero: Light- и DBZ-союзникам +50% урона (гайды Update 10.5)",
+   "noteEn": "Hero: Light and DBZ allies +50% damage (Update 10.5 guides)"
+  },
+  {
+   "n": "Goko (God) — крит-урон",
+   "nEn": "Goko (God) — crit damage",
+   "kind": "КритУрон",
+   "v": 50,
+   "who": "Все",
+   "from": "Goko (God)",
+   "note": "Hero: Light- и DBZ-союзникам +50% крит-урона (отметь только для них)",
+   "noteEn": "Hero: Light and DBZ allies +50% crit damage (only for them)"
+  },
+  {
+   "n": "Albaddy (Blossom) — Magic",
+   "nEn": "Albaddy (Blossom) — Magic",
+   "kind": "Урон",
+   "v": 50,
+   "who": "Magic",
+   "from": "Albaddy",
+   "note": "Thanksgiving: +50% урона Magic-союзникам на 30 с (стихия Blossom)",
+   "noteEn": "Thanksgiving: +50% damage to Magic allies for 30 s (Blossom)",
+   "fromAlt": [
+    "Albaddy (Overseer)"
+   ]
+  },
+  {
+   "n": "Albaddy (Blossom) — Blossom",
+   "nEn": "Albaddy (Blossom) — Blossom",
+   "kind": "Урон",
+   "v": 50,
+   "who": "Blossom",
+   "from": "Albaddy",
+   "note": "Thanksgiving: +50% урона Blossom-союзникам на 30 с",
+   "noteEn": "Thanksgiving: +50% damage to Blossom allies for 30 s",
+   "fromAlt": [
+    "Albaddy (Overseer)"
+   ]
+  },
+  {
+   "n": "Albaddy (Thunder) — Electrified",
+   "nEn": "Albaddy (Thunder) — Electrified",
+   "kind": "Урон",
+   "v": 100,
+   "who": "Все",
+   "from": "",
+   "note": "Thanksgiving: стихия Thunder — Electrified +100% урона на 20 с (выбери вручную, если у неё Thunder)",
+   "noteEn": "Thanksgiving: Thunder — Electrified +100% damage for 20 s (pick manually)"
+  },
+  {
+   "n": "Etou (One-Eyed) — True Owl",
+   "nEn": "Etou (One-Eyed) — True Owl",
+   "kind": "DoT",
+   "v": 25,
+   "who": "Все",
+   "deb": true,
+   "note": "Update 11: после 100 Concentrated Bleed враги получают +25% урона от Bleed (от всех источников)",
+   "noteEn": "Update 11: after 100 Concentrated Bleeds enemies take +25% Bleed damage (all sources)",
+   "from": "Etou (One-Eyed)"
+  },
+  {
+   "n": "Takizora (Fallen Owl) — Ukaku Shard",
+   "nEn": "Takizora (Fallen Owl) — Ukaku Shard",
+   "kind": "Урон",
+   "v": 5,
+   "who": "Все",
+   "deb": true,
+   "note": "Update 11: +5% получаемого урона за 1 осколок (на врагах со щитом/бронёй/полным HP); при нескольких осколках добавь свой баф",
+   "noteEn": "Update 11: +5% damage taken per shard (shielded/armored/full-HP enemies); for more shards add a custom buff",
+   "from": "Takizora (Fallen Owl)"
+  }
+ ]
+}

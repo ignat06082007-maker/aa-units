@@ -1,4 +1,4 @@
-"""Экспорт данных для веб-версии: web/units.js (window.AA_DATA = {...}).
+"""Экспорт данных для веб-версии: web/aa/units.js (window.AA_DATA = {...}).
 Берёт те же данные и константы, что и генератор Excel (build_units.load(), BUFFS, TRAITS, RELICS…),
 поэтому сайт и таблица считают одинаково. Запуск: python -I tools/export_web.py
 .js, а не .json — чтобы страница открывалась и двойным кликом (file://), где fetch() не работает."""
@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_units as B
 import web_en as EN
 
-OUT = os.path.join(B.ROOT, 'web', 'units.js')
+OUT = os.path.join(B.ROOT, 'web', 'aa', 'units.js')
 
 
 
@@ -64,12 +64,13 @@ def main():
         elems=list(B.ELEM_RU.values()),
         ramExclude=list(B.RAM_EXCLUDE),
         special=list(B.SPECIAL),
+        renames={**B.RENAMES, **B.BUFF_RENAMES},   # сайт переносит сохранения игрока на новые имена
         # имена призывов для строк «↳ призыв» на сайте: t — призыв по циклу, k — за убийства
         summonNames={
             'Commander': {'t': 'Survey Corps Member'}, 'Usurper': {'t': 'Titan'},
             'Usurper (Founder)': {'t': '10 Wall Titan + Founding Titan'}, 'Dracula (Unholy King)': {'t': '15 Ghoul + 5 Ghoul Rider'},
             'Supreme Being (Sovereign)': {'k': 'Shade Birth'}, 'Jackal (Alpha)': {'t': 'Spirit Wolf'},
-            'Iron Knight (Arsenal)': {'k': 'Drone'}, 'Elyssia': {'t': 'Abyssal Jelly'},
+            'Iron Sentinel (Arsenal)': {'k': 'Drone'}, 'Elyssia': {'t': 'Abyssal Jelly'},
             'Elyssia (Abyssal)': {'t': 'Abyssal Jelly', 'k': 'Abyssal Eel'},
             'Shadow Sorcerer (Ritual)': {'t': 'Divine General', 'dg': 1},
         },

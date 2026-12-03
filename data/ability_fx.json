@@ -1,5 +1,5 @@
 {
- "Agony (Divine)": [
+ "Raukai (Divine)": [
   {
    "ability": "из данных атак / заметки таблицы",
    "type": "passive",
@@ -114,7 +114,7 @@
    "ru": "Остановка времени на всей карте на 20 с (КД 6 мин) — контроль, урон не повышает."
   }
  ],
- "Lulu (Emperor)": [
+ "Phantom King (Emperor)": [
   {
    "ability": "Mind Control",
    "type": "active",
@@ -554,7 +554,7 @@
    }
   }
  ],
- "Cursed King": [
+ "Cursed Lord": [
   {
    "ability": "из данных атак / заметки таблицы",
    "type": "passive",
@@ -837,7 +837,7 @@
    "ru": "Иллюзия (КД 390 с, длит. 10 с) — контроль/защита, урон не повышает."
   }
  ],
- "Iron Knight (Arsenal)": [
+ "Iron Sentinel (Arsenal)": [
   {
    "ability": "Arsenal Drones",
    "type": "passive",
@@ -921,7 +921,7 @@
    "ru": "Стан/заморозка врагов — контроль, на урон самого юнита не влияет."
   }
  ],
- "Juozu": [
+ "Harlequin": [
   {
    "ability": "Bleed",
    "type": "passive",
@@ -936,7 +936,7 @@
    "ru": "Каждая атака вешает кровотечение; доля и тики не указаны — впиши."
   }
  ],
- "Juozu (Joker)": [
+ "Harlequin (Joker)": [
   {
    "ability": "Bleed",
    "type": "passive",
@@ -1083,7 +1083,7 @@
    "ru": "Замедление врагов — контроль, на урон не влияет."
   }
  ],
- "Operator (ROOM)": [
+ "Operator (ZONE)": [
   {
    "ability": "Scramble",
    "type": "active",
@@ -1345,7 +1345,7 @@
    "ru": "Бафф союзникам в радиусе: +15% урона или +10% радиуса на 10 с — саппорт, не себе."
   }
  ],
- "Snake Princess": [
+ "Heart Princess": [
   {
    "ability": "из данных атак / заметки таблицы",
    "type": "passive",
@@ -1505,7 +1505,7 @@
    "ru": "Дублирует «Undead Blessing» (заметка таблицы) — числа взяты в основной записи, здесь не учитывать, чтобы не посчитать дважды."
   }
  ],
- "Agony": [
+ "Raukai": [
   {
    "ability": "ALMIGHTY PUSH!",
    "type": "passive",
@@ -1633,7 +1633,7 @@
    "ru": "Заморозка врагов (КД 10–12 с) — контроль, на урон не влияет."
   }
  ],
- "Wind Dragon": [
+ "Windsong": [
   {
    "ability": "Sky Enchantment",
    "type": "active",
@@ -1673,7 +1673,7 @@
    "ru": "Станит врага песком на несколько секунд — контроль."
   }
  ],
- "Josuka": [
+ "Jose": [
   {
    "ability": "из данных атак / заметки таблицы",
    "type": "passive",

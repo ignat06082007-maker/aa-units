@@ -260,7 +260,7 @@
 
   /* Divine General (вики): призывается Shadow Sorcerer (Ritual) на макс. апгрейде, она при этом исчезает.
      Крик = 0,51 × урона Shadow Sorcerer; остальные атаки — от крика; скорость — от SPA Shadow Sorcerer.
-     Бафы Elfy / Wind Dragon / Griffin / Blossom / Zombie действуют на него — берём финальный удар Shadow Sorcerer
+     Бафы Elfy / Windsong / Griffin / Blossom / Zombie действуют на него — берём финальный удар Shadow Sorcerer
      (магический, бафы те же) × бафы «Призыв». r — результат calc() для Shadow Sorcerer (Ritual). */
   const DG_MODES = {
     attack: [{ m: 1.25, every: 1, at: 'AoE (Circle)' }, { m: 2, every: 2, at: 'AoE (Circle)' }],   // Car Toss + Jump

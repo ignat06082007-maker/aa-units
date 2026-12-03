@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACX Units</title>
+<meta name="description" content="Anime Crusaders X: калькулятор юнитов — DPS, DPS на 1000 денег, сравнение с бафами, трейтами и реликвиями, команда">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080400; --card: #120a00; --input: #1e1000; --border: #321800; --border2: #4a2600;
+  --accent: #f59e0b; --accent2: #fcd34d; --text: #fffbeb; --muted: #d6b98a; --dim: #8a6a3a;
+  --good: #34d399; --warn: #fbbf24; --bad: #f87171;
+  --header: linear-gradient(135deg, #1c0a00, #451a03, #1c0a00);
+  --title: linear-gradient(90deg, #fcd34d, #f59e0b, #ef4444);
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 'Segoe UI', system-ui, sans-serif; }
+* { scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+a { color: var(--accent2); }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { background: var(--input); border: 1px solid var(--border2); border-radius: 8px; padding: 6px 8px; outline: none; transition: border-color .2s, box-shadow .2s; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245,158,11,.25); }
+input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); padding: 0; }
+.btn { background: var(--input); border: 1px solid var(--border2); border-radius: 10px; padding: 7px 12px; cursor: pointer; transition: transform .2s, border-color .2s; white-space: nowrap; }
+.btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(245,158,11,.35); }
+.btn.primary { background: linear-gradient(135deg, #b45309, #f59e0b); border-color: #f59e0b; color: #1c0a00; font-weight: 700; }
+.btn.small { padding: 3px 8px; font-size: 12px; border-radius: 8px; }
+.btn.ghost { background: transparent; }
+header { background: var(--header); border-bottom: 1px solid var(--border2); }
+.head-in { max-width: 1500px; margin: 0 auto; padding: 18px 16px 0; }
+.head-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 26px; background: var(--title); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); font-size: 13px; }
+.head-top .sp { flex: 1; }
+.lang { display: flex; border: 1px solid var(--border2); border-radius: 10px; overflow: hidden; }
+.lang button { background: transparent; border: 0; padding: 6px 10px; cursor: pointer; color: var(--muted); }
+.lang button.on { background: var(--accent); color: #1c0a00; font-weight: 700; }
+nav { display: flex; gap: 4px; margin-top: 14px; overflow-x: auto; }
+nav button { background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; cursor: pointer; color: var(--muted); font-weight: 600; white-space: nowrap; }
+nav button.on { color: var(--text); border-bottom-color: var(--accent); }
+nav .count { background: var(--accent); color: #1c0a00; border-radius: 999px; padding: 0 7px; font-size: 11px; margin-left: 4px; }
+main { max-width: 1500px; margin: 0 auto; padding: 16px; }
+.tab { display: none; }
+.tab.on { display: block; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); min-width: 0; }
+.card-header { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.card-header h2 { margin: 0; font-size: 16px; }
+.card-body { padding: 14px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.toolbar .grow { flex: 1 1 220px; min-width: 0; }
+.toolbar label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.hint { color: var(--muted); font-size: 12px; }
+.muted { color: var(--muted); }
+.banner { background: rgba(245,158,11,.08); border: 1px solid var(--border2); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; color: var(--muted); font-size: 13px; }
+.tbl-wrap { max-height: 78vh; overflow: auto; border: 1px solid var(--border); border-radius: var(--r); background: var(--card); scrollbar-width: auto; scrollbar-color: var(--accent) #1e1000; }
+.tbl-wrap::-webkit-scrollbar { height: 14px; width: 14px; }
+.tbl-wrap::-webkit-scrollbar-track { background: #1e1000; border-radius: 8px; }
+.tbl-wrap::-webkit-scrollbar-thumb { background: #b45309; border-radius: 8px; border: 3px solid #1e1000; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+th { position: sticky; top: 0; background: #1f1100; color: var(--muted); font-size: 12px; font-weight: 600; z-index: 2; }
+th.sort { cursor: pointer; user-select: none; }
+th.sort:hover { color: var(--text); }
+th.sort.on { color: var(--accent2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: rgba(245,158,11,.06); }
+.stick1, .stick2 { position: sticky; z-index: 1; background: var(--card); }
+.stick2 { box-shadow: 2px 0 0 var(--border2); }
+th.stick1, th.stick2 { z-index: 4; background: #1f1100; }
+tbody tr:hover .stick1, tbody tr:hover .stick2 { background: #241300; }
+#unitTable tbody tr { cursor: pointer; }
+.star { cursor: pointer; font-size: 16px; color: var(--dim); background: none; border: 0; padding: 0 2px; }
+.star.on { color: var(--warn); }
+.uname { font-weight: 600; }
+.rar { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #1c0a00; background: #d6b98a; }
+.r-Crusader { background: #fde047; } .r-Secret { background: #fca5a5; } .r-Mythic { background: #fdba74; } .r-Exclusive { background: #f0abfc; }
+.r-Legendary { background: #fde68a; } .r-Epic { background: #c4b5fd; } .r-Rare { background: #93c5fd; }
+.tier { display: inline-block; width: 22px; text-align: center; border-radius: 6px; font-weight: 800; color: #1c0a00; }
+.t-S { background: #f87171; } .t-A { background: #fb923c; } .t-B { background: #fbbf24; } .t-C { background: #34d399; } .t-D { background: #60a5fa; }
+.dps { font-weight: 700; color: var(--accent2); }
+.tag { display: inline-block; padding: 0 6px; border: 1px solid var(--border2); border-radius: 6px; font-size: 11px; color: var(--muted); }
+.tag.ok { border-color: var(--good); color: var(--good); }
+.gain { color: var(--good); }
+.out-best { box-shadow: inset 3px 0 0 var(--good); }
+.empty { padding: 30px; text-align: center; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; max-width: 260px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: #2a1600; border: 1px solid var(--border2); border-radius: 999px; padding: 1px 4px 1px 8px; font-size: 11px; }
+.chip button { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0 2px; }
+.chips select { font-size: 12px; padding: 2px 4px; max-width: 130px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; margin-top: 16px; }
+.chart canvas { width: 100%; display: block; }
+.legend { display: flex; gap: 12px; font-size: 12px; color: var(--muted); padding: 0 4px 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; }
+.field { display: grid; grid-template-columns: 1fr 120px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+.field:last-child { border-bottom: 0; }
+.field small { display: block; color: var(--muted); font-size: 11px; }
+.field input, .field select { width: 100%; }
+.key-block { border: 1px solid var(--accent); border-radius: 12px; padding: 10px 12px; background: rgba(245,158,11,.05); }
+.modal { position: fixed; inset: 0; background: rgba(8,4,0,.82); display: none; align-items: flex-start; justify-content: center; padding: 30px 12px; overflow-y: auto; z-index: 20; }
+.modal.on { display: flex; }
+.modal > .card { width: 100%; max-width: 1150px; }
+.modal .close { margin-left: auto; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-bottom: 14px; }
+.kv { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--border); }
+.kv span:first-child { color: var(--muted); }
+.note { background: var(--input); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; color: var(--muted); font-size: 13px; margin-bottom: 8px; white-space: normal; }
+#statTable input { width: 82px; padding: 4px 6px; }
+#statTable select { padding: 4px; }
+footer { max-width: 1500px; margin: 0 auto; padding: 10px 16px 30px; color: var(--dim); font-size: 12px; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #3a1d00; border: 1px solid var(--accent); padding: 8px 14px; border-radius: 10px; display: none; z-index: 30; }
+@media (max-width: 700px) {
+  h1 { font-size: 21px; }
+  .field { grid-template-columns: 1fr 100px; }
+  th, td { padding: 6px 7px; }
+  #unitTable th:nth-child(4), #unitTable td:nth-child(4), #unitTable th:nth-child(5), #unitTable td:nth-child(5),
+  #unitTable th:nth-child(6), #unitTable td:nth-child(6) { display: none; }
+  .uname { white-space: normal; min-width: 120px; }
+  #cmpTable input.uin, #teamTable input.uin { width: 140px !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="head-top">
+      <a class="btn small" href="../" data-ru="◀ Игры" data-en="◀ Games" title="Главное меню / main menu">◀ Игры</a>
+      <div><h1>ACX Units</h1><div class="sub" data-ru="Anime Crusaders X — юниты, DPS, выгода и сравнение" data-en="Anime Crusaders X — units, DPS, value and comparison"></div></div>
+      <div class="sp"></div>
+      <span class="tag" id="ver"></span>
+      <button class="btn small" id="btnExport" data-ru="⬇ Экспорт" data-en="⬇ Export"></button>
+      <button class="btn small" id="btnImport" data-ru="⬆ Импорт" data-en="⬆ Import"></button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+    </div>
+    <nav>
+      <button data-tab="home" data-ru="Главная" data-en="Home"></button>
+      <button data-tab="units" data-ru="Юниты" data-en="Units"></button>
+      <button data-tab="compare"><span data-ru="Сравнение" data-en="Compare"></span><span class="count" id="cmpCount">0</span></button>
+      <button data-tab="team"><span data-ru="Команда" data-en="Team"></span><span class="count" id="teamCount">0</span></button>
+      <button data-tab="settings" data-ru="Настройки" data-en="Settings"></button>
+      <button data-tab="about" data-ru="Как считается" data-en="How it works"></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tab" id="tab-home">
+    <div class="banner" id="homeBanner"></div>
+    <div class="grid" id="homeGrid"></div>
+  </section>
+
+  <section class="tab" id="tab-units">
+    <div class="toolbar">
+      <input class="grow" id="q" type="search" data-ph-ru="🔍 Поиск юнита…" data-ph-en="🔍 Search unit…">
+      <select id="fRarity"></select><select id="fPlace"></select><select id="fType"></select>
+      <label><input type="checkbox" id="fMine"> <span data-ru="только мои" data-en="mine only"></span></label>
+      <label><input type="checkbox" id="fStats"> <span data-ru="только с цифрами" data-en="with numbers only"></span></label>
+      <span class="hint" id="shown"></span>
+      <button class="btn" id="cuAdd" data-ru="+ Свой юнит" data-en="+ Custom unit" title="Новый юнит, которого ещё нет в справочнике"></button>
+    </div>
+    <div class="hint" style="margin-bottom:8px" data-ru="Нажми на юнита — откроется карточка: туда вписываются цифры апгрейдов с экрана юнита в игре (урон, SPA, дальность, цена). Пока цифр нет — DPS не считается. ★ — юнит у тебя есть." data-en="Click a unit to open its card: enter upgrade numbers from the unit screen in game (damage, SPA, range, cost). No numbers — no DPS. ★ — you own it."></div>
+    <div class="tbl-wrap"><table id="unitTable"><thead><tr></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="tab" id="tab-compare">
+    <div class="toolbar">
+      <button class="btn primary" id="cmpAdd" data-ru="+ Добавить юнита" data-en="+ Add unit"></button>
+      <label><span data-ru="Время боя, с" data-en="Battle time, s"></span> <select id="cmpTime"><option>15</option><option>30</option><option>60</option><option>120</option><option>300</option></select></label>
+      <label><input type="checkbox" id="cmpGlobal"> <span data-ru="+ бафы из «Настроек»" data-en="+ buffs from Settings"></span></label>
+      <label><input type="checkbox" id="chartSort"> <span data-ru="Графики по убыванию" data-en="Sort charts"></span></label>
+      <span class="grow"></span>
+      <button class="btn ghost" id="cmpClear" data-ru="Очистить всё" data-en="Clear all"></button>
+    </div>
+    <div class="tbl-wrap">
+      <table id="cmpTable"><thead><tr></tr></thead><tbody></tbody></table>
+      <div class="empty" id="cmpEmpty" data-ru="Пока пусто. Нажми «+ Добавить юнита». Считаются юниты, у которых вписаны цифры." data-en="Empty. Press “+ Add unit”. Only units with entered numbers are calculated."></div>
+    </div>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <section class="tab" id="tab-team">
+    <div class="toolbar">
+      <button class="btn primary" id="teamAdd" data-ru="+ Добавить юнита" data-en="+ Add unit"></button>
+      <span class="hint" data-ru="Ауры (Mr. Champion, Useless Goddess, Sun God VS Dragon, Kaido x Luffy, Hesia, Mastermind…) и дебаффы юнитов команды действуют на остальных сами. Аура не стакается с копией самой себя." data-en="Auras (Mr. Champion, Useless Goddess, Sun God VS Dragon, Kaido x Luffy, Hesia, Mastermind…) and debuffs of team units apply to the others automatically. An aura doesn't stack with its own copy."></span>
+      <span class="grow"></span>
+      <button class="btn ghost" id="teamClear" data-ru="Очистить" data-en="Clear"></button>
+    </div>
+    <div class="tbl-wrap">
+      <table id="teamTable"><thead><tr></tr></thead><tbody></tbody></table>
+      <div class="empty" id="teamEmpty" data-ru="Команда пуста. Нажми «+ Добавить юнита»." data-en="Team is empty. Press “+ Add unit”."></div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><div class="card-header"><h2 data-ru="Итого команда" data-en="Team total"></h2></div><div class="card-body" id="teamTotals"></div></div>
+      <div class="card"><div class="card-header"><h2 data-ru="Бафы и дебаффы от команды" data-en="Team buffs and debuffs"></h2></div><div class="card-body" id="teamBuffs"></div></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-settings"><div class="grid" id="settingsGrid"></div></section>
+
+  <section class="tab" id="tab-about"><div class="grid" id="aboutGrid"></div></section>
+</main>
+
+<footer><span data-ru="Справочник юнитов, трейтов и реликвий: " data-en="Units, traits and relics reference: "></span><a href="https://bloxodes.com/wiki/anime-crusaders-x" target="_blank" rel="noopener">bloxodes.com</a>
+  · <span data-ru="цифры апгрейдов — из игры" data-en="upgrade numbers — from the game"></span> · <span id="footVer"></span> · © Петров Игнат</footer>
+
+<div class="modal" id="modal"><div class="card">
+  <div class="card-header"><h2 id="mTitle"></h2><span id="mRar"></span>
+    <button class="btn small primary" id="mToCmp" data-ru="+ В сравнение" data-en="+ To compare"></button>
+    <button class="btn small close" id="mClose" aria-label="Close" title="Esc">✕</button></div>
+  <div class="card-body" id="mBody"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="units.js"></script>
+<script src="model.js"></script>
+<script>
+'use strict';
+const D = window.ACX_DATA, M = window.ACXModel;
+const STORE = 'acxunits.v1';          // свои сохранения — НЕ пересекаются с Anime Adventures (aaunits.v1)
+const APP = 'acx-units';              // метка файла экспорта: файл AA сюда не загрузится
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = M.num;
+let UNITS = [], byName = Object.create(null);   // справочник + правки игрока (unitEdits) + свои юниты (customUnits) — см. buildUnits()
+const ATYPES = ['Single', 'AoE (Circle)', 'AoE (Cone)', 'AoE (Line)', 'AoE (Full)'];
+const TYPES = ['Physical', 'Magic', 'True', 'Blaze', 'Tide', 'Dark', 'Tempest', 'Blossom', 'Frost', 'Light', 'Thunder'];
+const RARITIES = ['Crusader', 'Secret', 'Exclusive', 'Mythic', 'Legendary', 'Epic', 'Rare'];
+
+// ── состояние (localStorage — только удобство) ──
+const KINDS = ['Урон', 'SPA', 'Радиус', 'Крит', 'КритУрон', 'DoT'];
+const PLACES = ['Ground', 'Hill', 'Hybrid'];
+/* Приводит что угодно (localStorage, импортированный файл) к правильной форме состояния: неверные поля отбрасываются,
+   числа — числа, списки — списки. Так испорченное сохранение или чужой файл не ломают страницу. */
+function sanitizeState(x) {
+  const o = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, a = v => Array.isArray(v) ? v : [];
+  const str = (v, max = 200) => typeof v === 'string' ? v.slice(0, max) : typeof v === 'number' ? String(v) : '';
+  const nOr = (v, d) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : d; };
+  const pos = v => { const n = nOr(v, NaN); return isFinite(n) && n >= 0 ? n : undefined; };
+  const TY = ['Все', ...TYPES];
+  x = o(x);
+  const st = {};
+  st.lang = x.lang === 'ru' || x.lang === 'en' ? x.lang : '';
+  st.tab = str(x.tab, 20);
+  const se = o(x.settings); st.settings = {};
+  for (const k of ['critMult', 'lb', 'time']) { const v = pos(se[k]); if (v !== undefined) st.settings[k] = k === 'time' ? Math.min(36000, v) : v; }
+  for (const k of ['dot', 'flying', 'hybridHill', 'boss']) if (se[k] !== undefined) st.settings[k] = !!se[k];
+  if (se.stack === 'add' || se.stack === 'mul') st.settings.stack = se.stack;
+  const tg = {}; for (const [k, v] of Object.entries(o(se.targets))) { const n = pos(v); if (ATYPES.includes(k) && n !== undefined) tg[k] = n; }
+  if (Object.keys(tg).length) st.settings.targets = tg;
+  if (se.buffs !== undefined) st.settings.buffs = a(se.buffs).filter(v => typeof v === 'string');
+  st.profiles = {};
+  for (const [k, v] of Object.entries(o(x.profiles))) {
+    const pr = {}; for (const [kk, vv] of Object.entries(o(v))) if (['string', 'number', 'boolean'].includes(typeof vv)) pr[kk] = typeof vv === 'string' ? vv.slice(0, 500) : vv;
+    if (Object.keys(pr).length) st.profiles[k] = pr;
+  }
+  const cleanRow = r => {
+    r = o(r); const out = {};
+    for (const k of ['cost', 'dmg', 'spa', 'rng', 'targets', 'crit', 'dot_pct', 'dot_dur', 'deb_pct', 'deb_dur']) { const v = pos(r[k]); if (v !== undefined && r[k] !== '') out[k] = v; }
+    if (ATYPES.includes(r.atk)) out.atk = r.atk;
+    if (TY.includes(r.deb_for)) out.deb_for = r.deb_for;
+    if (r.dot_stack !== undefined) out.dot_stack = !(r.dot_stack === false || r.dot_stack === 'false');
+    return out;
+  };
+  st.stats = {}; for (const [k, v] of Object.entries(o(x.stats))) if (Array.isArray(v)) st.stats[k] = v.slice(0, 60).map(cleanRow);
+  st.relics = a(x.relics).filter(r => r && typeof r === 'object' && typeof r.id === 'string' && r.id).map(r => {
+    const out = { id: r.id.slice(0, 40), base: str(r.base, 60), name: str(r.name, 60) || str(r.base, 60) || 'Relic', dmgFor: TY.includes(r.dmgFor) ? r.dmgFor : 'Все' };
+    for (const k of ['dmg', 'spa', 'rng', 'crit', 'critdmg', 'dot']) { const v = nOr(r[k], NaN); if (isFinite(v)) out[k] = v; }
+    return out;
+  });
+  st.traitEdits = {};
+  for (const [k, v] of Object.entries(o(x.traitEdits))) {
+    const e = {}; for (const kk of ['dmg_pct', 'spa_pct', 'range_pct', 'crit_pct', 'crit_dmg_pct']) if (kk in o(v)) { const n = nOr(v[kk], NaN); e[kk] = isFinite(n) ? n : null; }
+    if (Object.keys(e).length) st.traitEdits[k] = e;
+  }
+  st.buffEdits = {}; for (const [k, v] of Object.entries(o(x.buffEdits))) { const n = nOr(o(v).v, NaN); if (isFinite(n)) st.buffEdits[k] = { v: n }; }
+  const refBuff = new Set(D.buffs.map(b => b.n.toLowerCase())), seenB = new Set();
+  st.customBuffs = a(x.customBuffs).filter(b => { if (!b || typeof b.n !== 'string') return false; const k = b.n.trim().toLowerCase();
+    if (!k || /^дебафф:/.test(k) || refBuff.has(k) || seenB.has(k)) return false; seenB.add(k); return true; }).map(b => ({ n: b.n.trim().slice(0, 60), kind: KINDS.includes(b.kind) ? b.kind : 'Урон',
+    v: nOr(b.v, 0), who: TY.includes(b.who) ? b.who : 'Все', from: str(b.from, 80), note: str(b.note, 200) }));
+  st.unitEdits = {};
+  for (const [k, v] of Object.entries(o(x.unitEdits))) {
+    const e = {}, w = o(v);
+    if ('r' in w) e.r = RARITIES.includes(w.r) ? w.r : '';
+    if ('place' in w) e.place = PLACES.includes(w.place) ? w.place : '';
+    if ('types' in w) e.types = a(w.types).filter(t => TYPES.includes(t));
+    if ('cost' in w) { const n = pos(w.cost); e.cost = n === undefined ? null : n; }
+    if (Object.keys(e).length) st.unitEdits[k] = e;
+  }
+  const refUnit = new Set(D.units.map(u => u.n.trim().toLowerCase())), seenU = new Set();
+  st.customUnits = a(x.customUnits).filter(c => { if (!c || typeof c.n !== 'string') return false; const k = c.n.trim().toLowerCase();
+    if (!k || refUnit.has(k) || seenU.has(k)) return false; seenU.add(k); return true; }).map(c => ({ n: c.n.trim().slice(0, 80), r: RARITIES.includes(c.r) ? c.r : '',
+    place: PLACES.includes(c.place) ? c.place : '', types: a(c.types).filter(t => TYPES.includes(t)), cost: pos(c.cost) ?? null, ab: str(c.ab, 500) }));
+  const upgOf = v => v === '' || v == null ? '' : String(Math.max(0, Math.floor(nOr(v, 0))));
+  st.compare = a(x.compare).filter(r => r && typeof r === 'object').slice(0, 200).map(r => ({ name: str(r.name, 80), upg: upgOf(r.upg),
+    buffs: a(r.buffs).filter(b => typeof b === 'string'), trait: str(r.trait, 60), relic: str(r.relic, 40) }));
+  st.team = a(x.team).filter(r => r && typeof r === 'object').slice(0, 50).map(r => ({ name: str(r.name, 80), upg: upgOf(r.upg), cnt: r.cnt === undefined || r.cnt === '' ? 1 : Math.max(0, Math.floor(nOr(r.cnt, 1))) }));
+  const so = o(x.sort); st.sort = typeof so.key === 'string' ? { key: so.key, dir: so.dir === 1 ? 1 : -1 } : { key: 'dps', dir: -1 };
+  st.chartSort = x.chartSort !== false; st.cmpGlobal = !!x.cmpGlobal;
+  return st;
+}
+let state = sanitizeState({});
+let storedRaw = null;
+try { storedRaw = localStorage.getItem(STORE); if (storedRaw) state = sanitizeState(JSON.parse(storedRaw)); }
+catch (e) { state = sanitizeState({}); try { if (storedRaw) localStorage.setItem(STORE + '.broken', storedRaw); } catch (e2) {} }
+// язык общий с главным меню ('unitcalcs.lang')
+try { const gl = localStorage.getItem('unitcalcs.lang'); if (gl === 'ru' || gl === 'en') state.lang = gl; } catch (e) {}
+if (state.lang !== 'ru' && state.lang !== 'en') state.lang = (navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+let saveT = 0;
+function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }, 150); }
+const S = () => Object.assign({}, M.DEFAULT_SETTINGS, state.settings);
+
+// юниты: справочник с правками игрока (редкость, размещение, типы, цена) + свои юниты (новые, которых нет в справочнике)
+function buildUnits() {
+  const base = D.units.map(u => Object.assign({}, u, ownKey(state.unitEdits, u.n) || {}));
+  const known = new Set(D.units.map(u => u.n));
+  const custom = state.customUnits.filter(c => !known.has(c.n)).map(c => Object.assign({ evo: null, flying: null, custom: true },
+    c, state.unitEdits[c.n] || {}, { ab: c.ab ? [c.ab] : [] }));
+  UNITS = base.concat(custom);
+  byName = Object.assign(Object.create(null), Object.fromEntries(UNITS.map(u => [u.n, u])));
+  const dlist = document.getElementById('unitList');
+  if (dlist) dlist.innerHTML = UNITS.map(u => `<option value="${esc(u.n)}">`).join('');
+}
+// данные с правками игрока: бафы (свои значения + свои бафы), трейты (свои цифры)
+let ED;
+function rebuildED() {
+  ED = Object.assign({}, D, {
+    buffs: D.buffs.map(b => Object.assign({}, b, state.buffEdits[b.n] || {})).concat(state.customBuffs.map(b => Object.assign({}, b))),
+    traits: D.traits.map(t => Object.assign({}, t, state.traitEdits[t.name] || {})),
+    _buffBy: null, _dyn: null,
+  });
+}
+rebuildED();
+
+// ── язык ──
+const T = {
+  ru: { allR: 'Все редкости', allP: 'Любое размещение', allT: 'Все типы', shown: (a, b) => `показано ${a} из ${b}`, unit: 'Юнит', rarity: 'Редкость', place: 'Размещение',
+    types: 'Типы урона', upg: 'Апгр.', cost: 'Цена', dmg: 'Урон', spa: 'SPA', rng: 'Дальность', dps: 'DPS', dpsk: 'DPS/1000', tier: 'Тир', nums: 'Цифры',
+    buffs: 'Бафы', trait: 'Трейт', relic: 'Реликвия', hitdps: 'DPS ударов', dotdps: 'DPS DoT', maxhit: 'Макс. удар', tot: 'Урон за бой', gain: 'От бафов',
+    addBuff: '+ баф', none: '—', maxU: 'макс.', del: 'Убрать', dup: 'Копия', pickUnit: 'начни вводить имя…', noNums: 'нет цифр', yes: 'да', no: 'нет',
+    chDpsk: 'DPS на 1000 денег — кто выгоднее', chDps: 'DPS — кто сильнее', chMix: 'Из чего состоит DPS', chTot: 'Урон за бой', chCost: 'Стоимость', chSpa: 'SPA — меньше = быстрее',
+    hits: 'Удары', dot: 'DoT', exported: 'Файл сохранён', imported: 'Данные загружены', importBad: 'Это не файл ACX Units', clearQ: 'Очистить?', toCmp: 'Добавлено в сравнение',
+    mine: 'Есть у меня', profile: 'Мой юнит (для всех вкладок)', topDps: 'Сильнейшие (DPS)', topVal: 'Самые выгодные (DPS на 1000)', topMine: 'Лучшие из моих (★)',
+    noMine: 'Отметь своих юнитов ★ во вкладке «Юниты».', cnt: 'Штук', dpsall: 'DPS всего', costall: 'Цена всего', check: 'Лимит', gives: 'Даёт команде' },
+  en: { allR: 'All rarities', allP: 'Any placement', allT: 'All types', shown: (a, b) => `${a} of ${b} shown`, unit: 'Unit', rarity: 'Rarity', place: 'Placement',
+    types: 'Damage types', upg: 'Upg', cost: 'Cost', dmg: 'Damage', spa: 'SPA', rng: 'Range', dps: 'DPS', dpsk: 'DPS/1000', tier: 'Tier', nums: 'Numbers',
+    buffs: 'Buffs', trait: 'Trait', relic: 'Relic', hitdps: 'Hit DPS', dotdps: 'DoT DPS', maxhit: 'Max hit', tot: 'Battle dmg', gain: 'From buffs',
+    addBuff: '+ buff', none: '—', maxU: 'max', del: 'Remove', dup: 'Copy', pickUnit: 'start typing a name…', noNums: 'no numbers', yes: 'yes', no: 'no',
+    chDpsk: 'DPS per 1000 money — best value', chDps: 'DPS — strongest', chMix: 'DPS breakdown', chTot: 'Battle damage', chCost: 'Cost', chSpa: 'SPA — lower = faster',
+    hits: 'Hits', dot: 'DoT', exported: 'File saved', imported: 'Data loaded', importBad: 'This is not an ACX Units file', clearQ: 'Clear?', toCmp: 'Added to comparison',
+    mine: 'I own it', profile: 'My unit (all tabs)', topDps: 'Strongest (DPS)', topVal: 'Best value (DPS per 1000)', topMine: 'Best of mine (★)',
+    noMine: 'Mark your units with ★ on the Units tab.', cnt: 'Count', dpsall: 'Total DPS', costall: 'Total cost', check: 'Limit', gives: 'Gives the team' },
+};
+const t = k => T[state.lang][k] ?? k;
+const L = () => state.lang === 'ru';
+const KIND_EN = { 'Урон': 'Damage', 'SPA': 'SPA', 'Радиус': 'Range', 'Крит': 'Crit', 'КритУрон': 'Crit dmg', 'DoT': 'DoT', 'Все': 'All' };
+const tr = s => !L() ? (KIND_EN[s] || s) : s;
+const bn = n => { const b = (ED && ED.buffs || []).find(x => x.n === n); return !L() && b && b.nEn ? b.nEn : n; };
+const bnote = b => (!L() && b.noteEn) || b.note || '';
+const rarBadge = r => r ? `<span class="rar r-${esc(r)}">${esc(r)}</span>` : '<span class="hint">?</span>';
+
+// ── форматирование ──
+const loc = () => L() ? 'ru-RU' : 'en-US';
+function fmt(v, d) {
+  if (v === null || v === undefined || v === '' || !isFinite(v)) return '—';
+  if (d === undefined) d = Math.abs(v) >= 100 ? 0 : 1;
+  return Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function short(v) {
+  if (!isFinite(v)) return '—';
+  const a = Math.abs(v);
+  if (a >= 1e9) return fmt(v / 1e9, 2) + 'B';
+  if (a >= 1e6) return fmt(v / 1e6, 2) + 'M';
+  if (a >= 1e4) return fmt(v / 1e3, 1) + 'K';
+  return fmt(v, a >= 100 ? 0 : 2);
+}
+let toastT;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => el.style.display = 'none', 2000); }
+
+// ── цифры юнита: вписанные игроком (state.stats) важнее встроенных (D.stats) ──
+const ownKey = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;
+const rowsOf = n => { const a = ownKey(state.stats, n), b = ownKey(D.stats, n); return Array.isArray(a) && a.length ? a : Array.isArray(b) ? b : []; };
+const hasNums = n => rowsOf(n).some(r => num(r.dmg) > 0 && num(r.spa) > 0);
+const prof = n => { const p = ownKey(state.profiles, n); return p && typeof p === 'object' ? p : {}; };
+function setProf(n, k, v) {
+  const p = state.profiles[n] || (state.profiles[n] = {});
+  if (v === '' || v === undefined || v === null) delete p[k]; else p[k] = v;
+  if (!Object.keys(p).length) delete state.profiles[n];
+  save();
+}
+const traitObj = name => ED.traits.find(x => x.name === name) || null;
+const relicObj = id => state.relics.find(r => r.id === id) || null;
+const ownOf = n => { const p = prof(n); return { dmg: p.odmg, spa: p.ospa, rng: p.orng, crit: p.ocrit, critdmg: p.ocritdmg }; };
+const gBuffs = () => state.settings.buffs || [];
+function calcUnit(u, o) {
+  o = o || {};
+  const p = prof(u.n);
+  return M.calc(ED, u, rowsOf(u.n), { upg: o.upg, buffs: o.buffs || [], trait: traitObj(o.trait || p.trait), relic: relicObj(o.relic || p.relic), own: ownOf(u.n) }, S());
+}
+
+// ── ЮНИТЫ ──
+const UCOLS = [{ k: 'mine', h: '★', raw: 1 }, { k: 'name', h: 'unit' }, { k: 'rarity', h: 'rarity' }, { k: 'place', h: 'place' }, { k: 'types', h: 'types' },
+  { k: 'cost0', h: 'cost', num: 1 }, { k: 'nums', h: 'nums' }, { k: 'dmg', h: 'dmg', num: 1 }, { k: 'spa', h: 'spa', num: 1 }, { k: 'dps', h: 'dps', num: 1 },
+  { k: 'dpsk', h: 'dpsk', num: 1 }, { k: 'tier', h: 'tier' }];
+let unitRows = [];
+function computeUnits() {
+  const gb = gBuffs();
+  unitRows = UNITS.map(u => ({ u, r: calcUnit(u, { buffs: gb }), mine: !!prof(u.n).mine }));
+  const tiers = M.tiers(unitRows.map(x => x.r.nodata ? 0 : x.r.dps));
+  unitRows.forEach((x, i) => { x.tier = tiers[i]; });
+}
+function fillSel(id, first, vals) { const el = $(id), v = el.value; el.innerHTML = `<option value="">${esc(first)}</option>` + vals.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join(''); el.value = v; }
+function fillFilters() {
+  fillSel('#fRarity', t('allR'), RARITIES.filter(r => UNITS.some(u => u.r === r)));
+  fillSel('#fPlace', t('allP'), PLACES.filter(p => UNITS.some(u => u.place === p)));
+  fillSel('#fType', t('allT'), TYPES.filter(x => UNITS.some(u => (u.types || []).includes(x))));
+}
+function renderUnits() {
+  $('#unitTable thead tr').innerHTML = UCOLS.map((c, i) => `<th class="sort ${c.num ? 'num' : ''} ${state.sort.key === c.k ? 'on' : ''} " data-k="${c.k}">${esc(c.raw ? c.h : t(c.h))}${state.sort.key === c.k ? (state.sort.dir < 0 ? ' ▼' : ' ▲') : ''}</th>`).join('');
+  const q = $('#q').value.trim().toLowerCase(), fr = $('#fRarity').value, fp = $('#fPlace').value, ft = $('#fType').value, fm = $('#fMine').checked, fs = $('#fStats').checked;
+  const rows = unitRows.filter(x => (!q || x.u.n.toLowerCase().includes(q)) && (!fr || x.u.r === fr) && (!fp || x.u.place === fp) && (!ft || (x.u.types || []).includes(ft))
+    && (!fm || x.mine) && (!fs || !x.r.nodata));
+  const k = state.sort.key, dir = state.sort.dir;
+  const val = x => k === 'name' ? x.u.n.toLowerCase() : k === 'rarity' ? -RARITIES.indexOf(x.u.r || '') : k === 'place' ? x.u.place || '' : k === 'types' ? (x.u.types || []).join() : k === 'mine' ? (x.mine ? 1 : 0)
+    : k === 'cost0' ? num(x.u.cost) : k === 'nums' ? (x.r.nodata ? 0 : x.r.maxUpg + 1) : k === 'tier' ? 'DCBAS'.indexOf(x.tier) : x.r.nodata ? -1 : x.r[k];
+  rows.sort((a, b) => { const va = val(a), vb = val(b); return (va > vb ? 1 : va < vb ? -1 : 0) * dir || a.u.n.localeCompare(b.u.n); });
+  $('#shown').textContent = t('shown')(rows.length, unitRows.length);
+  $('#unitTable tbody').innerHTML = rows.map(x => {
+    const u = x.u, r = x.r, nd = r.nodata;
+    return `<tr data-n="${esc(u.n)}"><td><button class="star ${x.mine ? 'on' : ''}" data-star="${esc(u.n)}" title="${esc(t('mine'))}" aria-label="${esc(t('mine'))}" aria-pressed="${x.mine}">★</button></td>
+      <td class="uname">${esc(u.n)}${u.custom ? ' <span class="tag">' + (L() ? 'свой' : 'custom') + '</span>' : ''}</td><td>${rarBadge(u.r)}</td><td>${esc(u.place || '—')}</td><td>${esc((u.types || []).join(', ') || '—')}</td>
+      <td class="num">${u.cost ? fmt(u.cost, 0) : '—'}</td><td>${nd ? `<span class="hint">${t('noNums')}</span>` : `<span class="tag ok">${r.maxUpg + 1}</span>`}</td>
+      <td class="num">${nd ? '—' : short(r.dmg)}</td><td class="num">${nd ? '—' : fmt(r.spa, 2)}</td><td class="num dps">${nd ? '—' : short(r.dps)}</td>
+      <td class="num">${nd ? '—' : fmt(r.dpsk, 1)}</td><td>${x.tier === '—' ? '—' : `<span class="tier t-${x.tier}">${x.tier}</span>`}</td></tr>`;
+  }).join('');
+}
+$('#unitTable thead').addEventListener('click', e => {
+  const th = e.target.closest('th'); if (!th) return;
+  const k = th.dataset.k;
+  state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : (['name', 'place', 'types', 'spa'].includes(k) ? 1 : -1) };
+  save(); renderUnits();
+});
+$('#unitTable tbody').addEventListener('click', e => {
+  const st = e.target.closest('[data-star]');
+  if (st) { const n = st.dataset.star; setProf(n, 'mine', prof(n).mine ? '' : 1); refresh(); return; }
+  const r = e.target.closest('tr[data-n]'); if (r) openUnit(r.dataset.n);
+});
+['#q', '#fRarity', '#fPlace', '#fType', '#fMine', '#fStats'].forEach(id => $(id).addEventListener('input', renderUnits));
+$('#cuAdd').onclick = () => {
+  const name = (prompt(L() ? 'Имя нового юнита, как в игре (например, Albaddy):' : 'New unit name as in game (e.g. Albaddy):') || '').trim().slice(0, 80);
+  if (!name) return;
+  const same = UNITS.find(u => u.n.trim().toLowerCase() === name.toLowerCase());
+  if (same) { toast(L() ? 'Такой юнит уже есть — открываю его' : 'Unit already exists — opening it'); openUnit(same.n); return; }
+  state.customUnits.push({ n: name, r: '', place: '', types: [], cost: null, ab: '' });
+  save(); buildUnits(); fillFilters(); refresh(); openUnit(name);
+};
+
+// ── ГЛАВНАЯ ──
+function renderHome() {
+  const withNums = unitRows.filter(x => !x.r.nodata);
+  $('#homeBanner').innerHTML = L()
+    ? `В справочнике <b>${D.units.length}</b> юнитов${state.customUnits.length ? ` + <b>${state.customUnits.length}</b> своих` : ''}, цифры вписаны у <b>${withNums.length}</b>. Цифр апгрейдов (урон, SPA, дальность) нет ни на одном сайте — их вписываешь ты в карточке юнита. Кнопка «⬇ Экспорт» сохраняет всё в файл, чтобы поделиться.`
+    : `The reference has <b>${D.units.length}</b> units${state.customUnits.length ? ` + <b>${state.customUnits.length}</b> custom` : ''}, <b>${withNums.length}</b> have numbers. No site lists upgrade numbers (damage, SPA, range) — you enter them in the unit card. “⬇ Export” saves everything to a file to share.`;
+  const top = (list, key) => list.filter(x => x.r[key] > 0).sort((a, b) => b.r[key] - a.r[key]).slice(0, 15);
+  const table = (title, rows, empty) => `<div class="card"><div class="card-header"><h2>${esc(title)}</h2></div><div class="card-body" style="padding:0;overflow-x:auto">
+    ${rows.length ? `<table><thead><tr><th class="num">#</th><th>${t('unit')}</th><th>${t('rarity')}</th><th class="num">${t('dps')}</th><th class="num">${t('dpsk')}</th><th class="num">${t('cost')}</th></tr></thead><tbody>
+    ${rows.map((x, i) => `<tr data-n="${esc(x.u.n)}" style="cursor:pointer"><td class="num">${i + 1}</td><td class="uname" style="white-space:normal">${x.mine ? '★ ' : ''}${esc(x.u.n)}</td><td>${rarBadge(x.u.r)}</td>
+      <td class="num dps">${short(x.r.dps)}</td><td class="num">${fmt(x.r.dpsk, 1)}</td><td class="num">${fmt(x.r.cost, 0)}</td></tr>`).join('')}</tbody></table>`
+    : `<div class="empty">${esc(empty)}</div>`}</div></div>`;
+  const noData = L() ? 'Пока ни у одного юнита нет цифр. Открой «Юниты» → юнит → впиши апгрейды.' : 'No unit has numbers yet. Open Units → a unit → enter upgrades.';
+  $('#homeGrid').innerHTML = table(t('topDps'), top(withNums, 'dps'), noData) + table(t('topVal'), top(withNums, 'dpsk'), noData)
+    + table(t('topMine'), top(withNums.filter(x => x.mine), 'dps'), t('noMine'));
+}
+$('#homeGrid').addEventListener('click', e => { const r = e.target.closest('tr[data-n]'); if (r) openUnit(r.dataset.n); });
+
+// ── КАРТОЧКА ЮНИТА + ВВОД ЦИФР ──
+const SF = [['cost', 'Цена шага', 'Step cost'], ['dmg', 'Урон', 'Damage'], ['spa', 'SPA, с', 'SPA, s'], ['rng', 'Дальность', 'Range'], ['atk', 'Атака', 'Attack'],
+  ['targets', 'Целей', 'Targets'], ['crit', 'Крит %', 'Crit %'], ['dot_pct', 'DoT % удара', 'DoT % of hit'], ['dot_dur', 'DoT, с', 'DoT, s'],
+  ['dot_stack', 'DoT стакается', 'DoT stacks'], ['deb_pct', 'Дебафф +%', 'Debuff +%'], ['deb_for', 'Дебафф для', 'Debuff for'], ['deb_dur', 'Дебафф, с', 'Debuff, s']];
+let modalUnit = null;
+function traitOpts(sel, first) { return `<option value="">${esc(first)}</option>` + ED.traits.map(x => `<option value="${esc(x.name)}" ${x.name === sel ? 'selected' : ''}>${esc(x.name)}</option>`).join(''); }
+function relicOpts(sel, first) { return `<option value="">${esc(first)}</option>` + state.relics.map(x => `<option value="${esc(x.id)}" ${x.id === sel ? 'selected' : ''}>${esc(x.name)}</option>`).join(''); }
+function openUnit(n) { modalUnit = byName[n]; if (!modalUnit) return; renderModal(); $('#modal').classList.add('on'); }
+function editRows(n) {   // строки для правки: свои или копия встроенных
+  if (!state.stats[n] || !state.stats[n].length) state.stats[n] = JSON.parse(JSON.stringify((D.stats && D.stats[n]) || []));
+  return state.stats[n];
+}
+function renderModal() {
+  const u = modalUnit, p = prof(u.n), l = L();
+  $('#mTitle').textContent = u.n; $('#mRar').innerHTML = rarBadge(u.r);
+  const r = calcUnit(u, { buffs: gBuffs() });
+  const rows = rowsOf(u.n);
+  const numIn = (k, label, ph) => `<div class="field"><span>${esc(label)}</span><input type="number" step="any" data-pk="${k}" value="${esc(p[k] ?? '')}" placeholder="${esc(ph)}"></div>`;
+  let h = `<div class="detail-grid">
+    <div><div class="kv"><span>${t('place')}</span><span>${esc(u.place || '—')}</span></div><div class="kv"><span>${t('types')}</span><span>${esc((u.types || []).join(', ') || '—')}</span></div>
+      <div class="kv"><span>${l ? 'Постановка' : 'Placement cost'}</span><span>${u.cost ? fmt(u.cost, 0) : '—'}</span></div>
+      <div class="kv"><span>${l ? 'Эволюция из' : 'Evolves from'}</span><span>${u.evo ? (byName[u.evo] ? `<a href="#" data-open="${esc(u.evo)}">${esc(u.evo)}</a>` : esc(u.evo)) : '—'}</span></div></div>
+    <div>${r.nodata ? `<div class="note">${l ? 'Цифр пока нет — впиши апгрейды ниже.' : 'No numbers yet — enter upgrades below.'}</div>` :
+      `<div class="kv"><span>${t('dps')}</span><span class="dps">${fmt(r.dps)}</span></div><div class="kv"><span>${t('dpsk')}</span><span>${fmt(r.dpsk, 1)}</span></div>
+      <div class="kv"><span>${t('cost')}</span><span>${fmt(r.cost, 0)}</span></div><div class="kv"><span>${t('maxhit')}</span><span>${fmt(r.maxhit)}</span></div>
+      <div class="kv"><span>${t('dotdps')}</span><span>${fmt(r.dotdps)}</span></div><div class="kv"><span>${t('rng')}</span><span>${fmt(r.rng, 1)}</span></div>`}</div>
+    <div class="key-block"><b>${t('profile')}</b>
+      <div class="field"><span>${t('mine')}</span><input type="checkbox" data-pk="mine" ${p.mine ? 'checked' : ''}></div>
+      <div class="field"><span>${t('trait')}</span><select data-pk="trait">${traitOpts(p.trait, t('none'))}</select></div>
+      <div class="field"><span>${t('relic')}</span><select data-pk="relic">${relicOpts(p.relic, t('none'))}</select></div>
+      ${numIn('odmg', l ? 'Свой +% урона (Wishes, перки)' : 'Own +% damage (Wishes, perks)', 0)}
+      ${numIn('ospa', l ? 'Свой −% SPA' : 'Own −% SPA', 0)}
+      ${numIn('orng', l ? 'Свой +% дальности' : 'Own +% range', 0)}
+      ${numIn('ocrit', l ? 'Свой +% крит-шанса' : 'Own +% crit chance', 0)}
+      ${numIn('ocritdmg', l ? 'Свой +% крит-урона' : 'Own +% crit damage', 0)}
+      <div class="field" style="grid-template-columns:1fr"><span>${l ? 'Заметка' : 'Note'}</span><textarea data-pk="note" rows="2" style="width:100%">${esc(p.note || '')}</textarea></div>
+    </div></div>`;
+  if ((u.ab || []).length) h += `<h3 style="margin:6px 0">${l ? 'Способности (справочник)' : 'Abilities (reference)'}</h3>` + u.ab.map(a => `<div class="note">${esc(a)}</div>`).join('');
+  // данные юнита: справочник неполный (у многих нет типов урона/размещения) и отстаёт от игры — можно поправить
+  const ue = state.unitEdits[u.n] || {};
+  h += `<details style="margin:10px 0" ${u.custom || !(u.types || []).length ? 'open' : ''}><summary style="cursor:pointer"><b>${l ? (u.custom ? 'Данные своего юнита' : 'Поправить данные юнита') : (u.custom ? 'Custom unit data' : 'Fix unit data')}</b>
+      <span class="hint">${l ? '— если в справочнике пусто или неверно (типы урона нужны для бафов «для Physical / Magic»)' : '— if the reference is empty or wrong (damage types are needed for type-specific buffs)'}</span></summary>
+    <div class="key-block" style="margin-top:6px">
+      <div class="field"><span>${t('rarity')}</span><select data-ue="r"><option value="">—</option>${RARITIES.map(x => `<option ${u.r === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div class="field"><span>${t('place')}</span><select data-ue="place"><option value="">—</option>${PLACES.map(x => `<option ${u.place === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div class="field"><span>${l ? 'Цена постановки' : 'Placement cost'}</span><input type="number" min="0" step="any" data-ue="cost" value="${esc(u.cost ?? '')}"></div>
+      <div style="padding:6px 0"><span>${t('types')}:</span> ${TYPES.map(x => `<label style="display:inline-flex;gap:4px;margin:2px 8px 2px 0"><input type="checkbox" data-uet="${x}" ${(u.types || []).includes(x) ? 'checked' : ''}>${x}</label>`).join('')}</div>
+      ${Object.keys(ue).length && !u.custom ? `<button class="btn small" id="ueReset">${l ? '↺ как в справочнике' : '↺ reference data'}</button>` : ''}
+      ${u.custom ? `<button class="btn small" id="cuDel">${l ? '✕ удалить своего юнита' : '✕ delete custom unit'}</button>` : ''}
+    </div></details>`;
+  h += `<h3 style="margin:12px 0 4px">${l ? 'Цифры апгрейдов из игры' : 'Upgrade numbers from the game'}</h3>
+    <div class="hint" style="margin-bottom:6px">${l ? 'Строка 0 — постановка, дальше — каждый апгрейд. Вписывай, как на экране юнита в игре (на твоём уровне). «Цена шага» — сколько стоит этот апгрейд; у постановки пусто = цена из справочника. DoT: «% удара» — сколько процентов удара DoT наносит за всё действие (например, 100% за 8 с). Дебафф: враг получает +X% урона указанного типа на N секунд.' : 'Row 0 — placement, then each upgrade. Enter as shown on the unit screen in game (at your level). “Step cost” — price of this upgrade; empty for placement = reference cost. DoT “% of hit” — share of the hit dealt over the whole DoT (e.g. 100% over 8 s). Debuff: enemy takes +X% damage of that type for N seconds.'}</div>
+    <div class="tbl-wrap" style="max-height:50vh"><table id="statTable"><thead><tr><th>#</th>${SF.map(f => `<th>${esc(l ? f[1] : f[2])}</th>`).join('')}<th></th></tr></thead><tbody>
+    ${rows.map((row, i) => `<tr data-ri="${i}"><td class="num">${i}</td>${SF.map(([k]) => `<td>${statInput(k, row[k])}</td>`).join('')}<td><button class="btn small ghost" data-rdel="${i}" title="${esc(t('del'))}" aria-label="${esc(t('del'))}">✕</button></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="toolbar" style="margin-top:8px"><button class="btn" id="rowAdd">${l ? '+ апгрейд' : '+ upgrade'}</button>
+      <button class="btn" id="rowCopy">${l ? '+ копия последнего' : '+ copy last'}</button>
+      ${state.stats[u.n] && D.stats && D.stats[u.n] ? `<button class="btn" id="rowReset">${l ? '↺ встроенные цифры' : '↺ built-in numbers'}</button>` : ''}</div>
+    <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">${l ? 'Вставить списком (по строке на апгрейд: цена урон SPA дальность)' : 'Paste as list (one line per upgrade: cost damage SPA range)'}</summary>
+      <textarea id="bulkText" rows="5" style="width:100%;margin-top:6px" placeholder="1500 120 5 20&#10;2500 250 4.8 21"></textarea>
+      <button class="btn" id="bulkApply" style="margin-top:6px">${l ? 'Заменить строки' : 'Replace rows'}</button></details>`;
+  $('#mBody').innerHTML = h;
+}
+/* «Вставить списком»: строка = апгрейд «цена урон SPA дальность». Разделители: пробел, Tab, «;», «|»;
+   если в строке только запятые без пробелов — запятая тоже разделитель (1500,120,5,20), иначе запятая — дробная (4,8).
+   Подпись в начале строки («Upg1:») пропускается. Числа ≥ 0, минимум цена и урон. */
+function parseBulk(text) {
+  const l = L(), rows = [];
+  const lines = String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (!lines.length) return { error: l ? 'Пусто: впиши строки «цена урон SPA дальность»' : 'Empty: enter lines “cost damage SPA range”' };
+  for (let i = 0; i < lines.length; i++) {
+    // сначала убрать подпись в начале строки («Upg1:», «Апгрейд 2:», «Lv 3 -»), потом решать, чем разделены числа
+    const s = lines[i].replace(/^[a-zа-яё][^\s:]*\s+\d+\s*[:\-–]\s*|^[a-zа-яё][^\s:]*\s*[:\-–]?\s+|^[a-zа-яё][^\s:]*:\s*/i, '').trim();
+    let toks = /[;\t|]/.test(s) ? s.split(/[;\t|]+/) : (/,/.test(s) && !/\s/.test(s) ? s.split(',') : s.split(/\s+/));
+    toks = toks.map(x => x.trim()).filter(Boolean);
+    if (toks.some(x => /^\d{1,3}(,\d{3})+$/.test(x)) && /\s/.test(s))
+      return { error: l ? `Строка ${i + 1}: «${lines[i]}» — непонятно, 1,500 это 1500 или 1,5? Пиши без разделителя тысяч: 1500` : `Line ${i + 1}: “${lines[i]}” — is 1,500 = 1500 or 1.5? Write 1500` };
+    if (toks.length > 4) return { error: l ? `Строка ${i + 1}: больше 4 чисел («${lines[i]}»). Нужно: цена урон SPA дальность` : `Line ${i + 1}: more than 4 numbers` };
+    if (toks.some(x => !/^[0-9.,eE+]+$/.test(x))) return { error: l ? `Строка ${i + 1} не разобрана: «${lines[i]}». Нужно: цена урон SPA дальность` : `Line ${i + 1} not parsed: “${lines[i]}”. Need: cost damage SPA range` };
+    const nums = toks.map(x => Number(x.replace(/\u00a0/g, '').replace(',', '.')));
+    if (nums.length < 2 || nums.some(v => !isFinite(v) || v < 0))
+      return { error: (l ? `Строка ${i + 1} не разобрана: «${lines[i]}». Нужно: цена урон SPA дальность` : `Line ${i + 1} not parsed: “${lines[i]}”. Need: cost damage SPA range`) };
+    const [cost, dmg, spa, rng] = nums, r = { cost, dmg };
+    if (spa) r.spa = spa; if (rng) r.rng = rng;
+    rows.push(r);
+  }
+  return { rows };
+}
+function statInput(k, v) {
+  if (k === 'atk') return `<select data-sf="atk">${ATYPES.map(a => `<option ${(v || 'Single') === a ? 'selected' : ''}>${a}</option>`).join('')}</select>`;
+  if (k === 'dot_stack') return `<input type="checkbox" data-sf="dot_stack" ${v === false || v === 'false' ? '' : 'checked'}>`;
+  if (k === 'deb_for') return `<select data-sf="deb_for">${['Все', ...TYPES].map(a => `<option value="${a}" ${(v || 'Все') === a ? 'selected' : ''}>${esc(tr(a))}</option>`).join('')}</select>`;
+  return `<input type="number" step="any" min="0" data-sf="${k}" value="${esc(v ?? '')}">`;
+}
+$('#mBody').addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.ue || el.dataset.uet) {          // данные юнита: свой юнит меняется сам, у справочного — правки поверх
+    const n = modalUnit.n, cu = state.customUnits.find(c => c.n === n);
+    const tgt = cu || (state.unitEdits[n] || (state.unitEdits[n] = {}));
+    if (el.dataset.uet) {
+      const cur = new Set((cu ? cu.types : (tgt.types ?? (byName[n].types || []))) || []);
+      el.checked ? cur.add(el.dataset.uet) : cur.delete(el.dataset.uet);
+      tgt.types = TYPES.filter(x => cur.has(x));
+    } else if (el.dataset.ue === 'cost') { if (el.value !== '') tgt.cost = Math.max(0, num(el.value)); else if (cu) tgt.cost = null; else delete tgt.cost; }
+    else tgt[el.dataset.ue] = el.value;
+    save(); buildUnits(); modalUnit = byName[n]; fillFilters(); refresh(false);
+    if (el.tagName === 'SELECT' || el.type === 'checkbox') renderModal();
+    return;
+  }
+  if (el.dataset.sf) {
+    const rows = editRows(modalUnit.n), i = +el.closest('tr').dataset.ri, k = el.dataset.sf;
+    if (el.type === 'checkbox') rows[i][k] = el.checked;
+    else if (el.tagName === 'SELECT') rows[i][k] = el.value;
+    else if (el.value === '') delete rows[i][k];
+    else rows[i][k] = Math.max(0, num(el.value));
+    save(); refresh(false); return;
+  }
+  const k = el.dataset.pk; if (!k) return;
+  const v = el.type === 'checkbox' ? (el.checked ? 1 : '') : el.type === 'number' ? (el.value === '' ? '' : num(el.value)) : el.value;
+  setProf(modalUnit.n, k, v);
+  if (k === 'note') return;
+  refresh(false);
+  if (el.tagName === 'SELECT' || el.type === 'checkbox') renderModal();
+});
+$('#mBody').addEventListener('change', e => { if (e.target.type === 'number') renderModal(); });
+$('#mBody').addEventListener('click', e => {
+  const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); openUnit(a.dataset.open); return; }
+  const n = modalUnit.n;
+  const del = e.target.closest('[data-rdel]');
+  if (del) { editRows(n).splice(+del.dataset.rdel, 1); if (!state.stats[n].length) delete state.stats[n]; }
+  else if (e.target.id === 'rowAdd') editRows(n).push({});
+  else if (e.target.id === 'rowCopy') { const rows = editRows(n); rows.push(Object.assign({}, rows[rows.length - 1] || {}, { cost: undefined })); }
+  else if (e.target.id === 'rowReset') delete state.stats[n];
+  else if (e.target.id === 'ueReset') { delete state.unitEdits[n]; buildUnits(); modalUnit = byName[n]; fillFilters(); }
+  else if (e.target.id === 'cuDel') {
+    if (!confirm(L() ? `Удалить своего юнита «${n}» и его цифры?` : `Delete custom unit “${n}” and its numbers?`)) return;
+    state.customUnits = state.customUnits.filter(c => c.n !== n); delete state.unitEdits[n]; delete state.stats[n]; delete state.profiles[n];
+    for (const b of state.customBuffs) if (b.from === n) b.from = '';
+    rebuildED();
+    state.compare = state.compare.filter(r => r.name !== n); state.team = state.team.filter(r => r.name !== n);
+    buildUnits(); fillFilters(); $('#modal').classList.remove('on'); save(); refresh(); return;
+  }
+  else if (e.target.id === 'bulkApply') {
+    const res = parseBulk($('#bulkText').value);
+    if (res.error) { toast(res.error); return; }
+    state.stats[n] = res.rows;
+  } else return;
+  save(); refresh(false); renderModal();
+});
+$('#mClose').onclick = () => $('#modal').classList.remove('on');
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').classList.remove('on'); });
+$('#mToCmp').onclick = () => { addCmp(modalUnit.n); toast(t('toCmp')); };
+
+// ── СРАВНЕНИЕ ──
+const COUT = ['cost', 'dmg', 'maxhit', 'spa', 'rng', 'hitdps', 'dotdps', 'dps', 'dpsk', 'gain', 'tot'];
+const LOWER = { cost: 1, spa: 1 };
+function newRow(n) { return { name: n || '', upg: '', buffs: [], trait: '', relic: '' }; }
+function addCmp(n) { state.compare.push(newRow(n)); save(); renderCompare(); }
+const buffOptions = () => `<option value="">${esc(t('addBuff'))}</option>` + ED.buffs.map(b => `<option value="${esc(b.n)}" title="${esc(bnote(b))}">${esc(bn(b.n))} (${esc(tr(b.kind))} ${fmt(num(b.v), 0)}%)</option>`).join('');
+function upgOptions(row) {
+  const rws = rowsOf(row.name), n = rws.length - 1, mx = M.lastUpg(rws);
+  let o = `<option value="">${esc(t('maxU'))}${mx >= 0 ? ' (' + mx + ')' : ''}</option>`;
+  for (let i = 0; i <= n; i++) o += `<option value="${i}" ${String(row.upg) === String(i) ? 'selected' : ''}>${i}</option>`;
+  return o;
+}
+function renderCompare() {
+  $('#cmpCount').textContent = state.compare.length;
+  const tm = String(S().time), tsel = $('#cmpTime');
+  if (![...tsel.options].some(o => o.value === tm)) tsel.insertAdjacentHTML('beforeend', `<option value="${esc(tm)}">${esc(tm)}</option>`);
+  tsel.value = tm;
+  $('#cmpGlobal').checked = !!state.cmpGlobal; $('#chartSort').checked = state.chartSort !== false;
+  const heads = ['', 'unit', 'upg', 'buffs', 'trait', 'relic', ...COUT];
+  $('#cmpTable thead tr').innerHTML = heads.map((k, i) => `<th class="${i > 5 ? 'num' : ''}">${k ? esc(t(k)) : ''}</th>`).join('');
+  $('#cmpEmpty').style.display = state.compare.length ? 'none' : 'block';
+  $('#cmpTable tbody').innerHTML = state.compare.map((row, i) => `<tr data-i="${i}">
+    <td><button class="btn small ghost" data-act="del" title="${esc(t('del'))}" aria-label="${esc(t('del'))}">✕</button><br><button class="btn small ghost" data-act="dup" title="${esc(t('dup'))}" aria-label="${esc(t('dup'))}">⧉</button></td>
+    <td><input class="uin" list="unitList" data-f="name" value="${esc(row.name)}" placeholder="${esc(t('pickUnit'))}" style="width:200px">
+      <div class="hint">${byName[row.name] ? (hasNums(row.name) ? esc((byName[row.name].types || []).join(', ')) : `<span style="color:var(--warn)">${t('noNums')}</span>`) : ''}</div></td>
+    <td><select data-f="upg">${upgOptions(row)}</select></td>
+    <td><div class="chips">${row.buffs.map((b, j) => `<span class="chip">${esc(bn(b))}<button data-act="unbuff" data-j="${j}" aria-label="${esc(t('del'))}">✕</button></span>`).join('')}<select data-f="addbuff">${buffOptions()}</select></div></td>
+    <td><select data-f="trait">${traitOpts(row.trait, L() ? 'как у юнита' : 'unit default')}</select></td>
+    <td><select data-f="relic">${relicOpts(row.relic, L() ? 'как у юнита' : 'unit default')}</select></td>
+    ${COUT.map(k => `<td class="num" data-o="${k}"></td>`).join('')}</tr>`).join('');
+  updateCompare();
+}
+function cmpCalc() {
+  const gb = state.cmpGlobal ? gBuffs() : [];
+  return state.compare.map(row => { const u = byName[row.name]; if (!u) return null; const r = calcUnit(u, { upg: row.upg, buffs: [...row.buffs, ...gb], trait: row.trait, relic: row.relic }); return r.nodata ? null : r; });
+}
+function updateCompare() {
+  const res = cmpCalc(), best = {};
+  for (const k of COUT) { const v = res.filter(Boolean).map(r => r[k]).filter(x => x > 0); if (v.length > 1) best[k] = LOWER[k] ? Math.min(...v) : Math.max(...v); }
+  document.querySelectorAll('#cmpTable tbody tr[data-i]').forEach(tr_ => {
+    const r = res[+tr_.dataset.i];
+    tr_.querySelectorAll('[data-o]').forEach(td => {
+      const k = td.dataset.o;
+      if (!r) { td.textContent = ''; td.className = 'num'; return; }
+      const v = r[k];
+      td.textContent = k === 'gain' ? (v ? '+' + fmt(v * 100, 0) + '%' : '—') : k === 'spa' ? fmt(v, 2) : k === 'rng' ? fmt(v, 1) : k === 'dpsk' ? fmt(v, 1) : k === 'dotdps' && !v ? '—' : short(v);
+      td.title = ['gain', 'spa', 'rng'].includes(k) ? '' : fmt(v);
+      td.className = 'num' + (k === 'dps' ? ' dps' : '') + (k === 'gain' && v > 0 ? ' gain' : '') + (best[k] !== undefined && v === best[k] ? ' out-best' : '');
+    });
+  });
+  drawCharts(res);
+}
+// имя набрано полностью и нет более длинного имени с тем же началом — можно сразу пересчитать строку
+const nameDone = v => !!byName[v] && !UNITS.some(u => u.n !== v && u.n.startsWith(v));
+const cmpBody = $('#cmpTable tbody');
+cmpBody.addEventListener('change', e => { const el = e.target; if (el.dataset.f !== 'name' || !byName[el.value]) return; const row = state.compare[+el.closest('tr').dataset.i]; row.name = el.value; row.upg = ''; save(); renderCompare(); });
+cmpBody.addEventListener('input', e => {
+  const el = e.target, f = el.dataset.f; if (!f) return;
+  const i = +el.closest('tr').dataset.i, row = state.compare[i];
+  if (f === 'name') { row.name = el.value; if (row.name === '' || nameDone(row.name)) { row.upg = ''; save(); renderCompare(); } return; }
+  if (f === 'addbuff') { if (el.value && !row.buffs.includes(el.value)) row.buffs.push(el.value); save(); renderCompare(); return; }
+  row[f] = el.value; save(); updateCompare();
+});
+cmpBody.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const i = +b.closest('tr').dataset.i;
+  if (b.dataset.act === 'del') state.compare.splice(i, 1);
+  if (b.dataset.act === 'dup') state.compare.splice(i + 1, 0, JSON.parse(JSON.stringify(state.compare[i])));
+  if (b.dataset.act === 'unbuff') state.compare[i].buffs.splice(+b.dataset.j, 1);
+  save(); renderCompare();
+});
+$('#cmpAdd').onclick = () => { addCmp(''); const ins = cmpBody.querySelectorAll('input.uin'); ins[ins.length - 1]?.focus(); };
+$('#cmpClear').onclick = () => { if (state.compare.length && confirm(t('clearQ'))) { state.compare = []; save(); renderCompare(); } };
+$('#cmpTime').oninput = e => { state.settings.time = num(e.target.value); save(); refresh(false); };
+$('#cmpGlobal').oninput = e => { state.cmpGlobal = e.target.checked; save(); updateCompare(); };
+$('#chartSort').oninput = e => { state.chartSort = e.target.checked; save(); drawCharts(cmpCalc()); };
+
+// ── графики (canvas) ──
+const CHARTS = [{ id: 'dpsk', title: 'chDpsk', keys: ['dpsk'] }, { id: 'dps', title: 'chDps', keys: ['dps'] }, { id: 'mix', title: 'chMix', keys: ['hitdps', 'dotdps'], stack: 1 },
+  { id: 'tot', title: 'chTot', keys: ['tot'] }, { id: 'cost', title: 'chCost', keys: ['cost'] }, { id: 'spa', title: 'chSpa', keys: ['spa'] }];
+const COLORS = ['#f59e0b', '#ef4444'];
+function drawCharts(res) {
+  const box = $('#charts');
+  const items = state.compare.map((row, i) => ({ label: row.name + (state.compare.filter(x => x.name === row.name).length > 1 ? ` #${i + 1}` : ''), r: res[i] })).filter(x => x.r);
+  if (!items.length) { box.innerHTML = ''; return; }
+  box.innerHTML = CHARTS.map(c => `<div class="card chart"><div class="card-header"><h2>${esc(t(c.title))}${c.id === 'tot' ? ` (${esc(S().time)} ${L() ? 'с' : 's'})` : ''}</h2></div><div class="card-body">
+    ${c.stack ? `<div class="legend">${['hits', 'dot'].map((k, j) => `<span><i style="background:${COLORS[j]}"></i>${esc(t(k))}</span>`).join('')}</div>` : ''}<canvas data-c="${c.id}"></canvas></div></div>`).join('');
+  const sortOn = state.chartSort !== false;
+  CHARTS.forEach(c => {
+    const val = x => c.keys.reduce((a, k) => a + (x.r[k] > 0 ? x.r[k] : 0), 0);
+    const list = items.map(x => Object.assign({}, x));
+    if (sortOn) { list.sort((a, b) => c.id === 'spa' ? (val(a) || Infinity) - (val(b) || Infinity) : val(b) - val(a)); list.forEach((x, i) => { x.label = `${i + 1}. ${x.label}`; }); }
+    barChart(box.querySelector(`canvas[data-c="${c.id}"]`), list, c);
+  });
+}
+function barChart(cv, items, c) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 360, rowH = 24, H = 12 + items.length * rowH;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.font = '12px Segoe UI, sans-serif';
+  const labW = Math.min(W * 0.42, Math.max(...items.map(x => g.measureText(x.label).width)) + 10);
+  const tot = items.map(x => c.keys.reduce((s, k) => s + (x.r[k] > 0 ? x.r[k] : 0), 0));
+  const mx = Math.max(...tot, 1e-9), plotW = Math.max(20, W - labW - 70);
+  items.forEach((x, i) => {
+    const y = 6 + i * rowH;
+    g.fillStyle = '#d6b98a'; g.textAlign = 'right'; g.textBaseline = 'middle';
+    let lab = x.label; while (g.measureText(lab).width > labW - 8 && lab.length > 4) lab = lab.slice(0, -2) + '…';
+    g.fillText(lab, labW - 6, y + rowH / 2);
+    let xo = labW;
+    c.keys.forEach((k, j) => {
+      const v = x.r[k] > 0 ? x.r[k] : 0, w = v / mx * plotW;
+      g.fillStyle = c.stack ? COLORS[j] : (tot[i] === mx && c.id !== 'cost' && c.id !== 'spa' ? '#fcd34d' : '#b45309');
+      if (w > 0) { g.beginPath(); g.roundRect ? g.roundRect(xo, y + 4, w, rowH - 8, 4) : g.rect(xo, y + 4, w, rowH - 8); g.fill(); }
+      xo += w;
+    });
+    g.fillStyle = '#fffbeb'; g.textAlign = 'left';
+    g.fillText(c.id === 'spa' ? fmt(tot[i], 2) : c.id === 'dpsk' ? fmt(tot[i], 1) : short(tot[i]), xo + 6, y + rowH / 2);
+  });
+}
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (state.tab === 'compare') drawCharts(cmpCalc()); }, 150); });
+
+// ── КОМАНДА ──
+const TOUT = ['cost', 'dps', 'costall', 'dpsall', 'dotdps', 'gives'];
+function renderTeam() {
+  $('#teamCount').textContent = state.team.length;
+  const heads = ['', t('unit'), t('upg'), t('cnt'), t('cost'), t('dps'), t('costall'), t('dpsall'), t('dotdps'), t('gives')];
+  $('#teamTable thead tr').innerHTML = heads.map((h, i) => `<th class="${i > 3 && i < 9 ? 'num' : ''}">${esc(h)}</th>`).join('');
+  $('#teamEmpty').style.display = state.team.length ? 'none' : 'block';
+  $('#teamTable tbody').innerHTML = state.team.map((row, i) => `<tr data-i="${i}"><td><button class="btn small ghost" data-act="del" title="${esc(t('del'))}" aria-label="${esc(t('del'))}">✕</button></td>
+    <td><input class="uin" list="unitList" data-f="name" value="${esc(row.name)}" placeholder="${esc(t('pickUnit'))}" style="width:200px">
+      <div class="hint">${byName[row.name] && !hasNums(row.name) ? `<span style="color:var(--warn)">${t('noNums')}</span>` : ''}</div></td>
+    <td><select data-f="upg">${upgOptions(row)}</select></td>
+    <td><input type="number" min="0" step="1" data-f="cnt" value="${esc(row.cnt ?? 1)}" style="width:64px"></td>
+    ${TOUT.map(k => `<td data-o="${k}" class="${k === 'gives' ? '' : 'num'}"></td>`).join('')}</tr>`).join('');
+  updateTeam();
+}
+function teamCalc() {
+  const members = state.team.filter(r => byName[r.name]).map(r => { const rows = rowsOf(r.name); const i = r.upg === '' || r.upg == null ? M.lastUpg(rows) : Math.min(+r.upg, rows.length - 1); return { name: r.name, cnt: num(r.cnt ?? 1), row: rows[i] }; });
+  const auras = M.teamBuffs(ED, members), debs = M.teamDebuffs(ED, members), given = [...auras, ...debs];
+  const res = state.team.map(row => {
+    const u = byName[row.name]; if (!u) return null;
+    const r = calcUnit(u, { upg: row.upg, buffs: given }); if (r.nodata) return null;
+    const cnt = Math.max(0, Math.floor(num(row.cnt ?? 1)));
+    return Object.assign(r, { cnt, costall: r.cost * cnt, dpsall: r.dps * cnt, dotall: r.dotdps * cnt, gives: given.filter(g => g.from === u.n) });
+  });
+  return { res, given };
+}
+function updateTeam() {
+  const { res, given } = teamCalc(), by = Object.assign({}, Object.fromEntries(ED.buffs.map(b => [b.n, b])), ED._dyn || {});
+  document.querySelectorAll('#teamTable tbody tr[data-i]').forEach(tr_ => {
+    const r = res[+tr_.dataset.i];
+    tr_.querySelectorAll('[data-o]').forEach(td => {
+      const k = td.dataset.o;
+      if (!r) { td.textContent = ''; return; }
+      if (k === 'gives') { td.style.whiteSpace = 'normal'; td.textContent = r.gives.length ? r.gives.map(g => `${bn(g.n)}: +${fmt(num(by[g.n]?.v), 0)}% ${tr(by[g.n]?.kind || '')}`).join('; ') : '—'; return; }
+      td.textContent = k.startsWith('cost') ? fmt(r[k], 0) : k === 'dotdps' ? (r.dotdps ? short(r.dotdps * r.cnt) : '—') : short(r[k]);
+      td.className = 'num' + (k.startsWith('dps') ? ' dps' : '');
+    });
+  });
+  const ok = res.filter(Boolean), sum = k => ok.reduce((a, r) => a + (r[k] || 0), 0);
+  const kv = (a, b, cls = '') => `<div class="kv"><span>${esc(a)}</span><span class="${cls}">${b}</span></div>`;
+  const l = L();
+  $('#teamTotals').innerHTML = kv(l ? 'Юнитов на поле' : 'Units on field', fmt(sum('cnt'), 0)) + kv(l ? 'Цена всего' : 'Total cost', fmt(sum('costall'), 0))
+    + kv(l ? 'DPS всего' : 'Total DPS', fmt(sum('dpsall')), 'dps') + kv(l ? 'из них DoT всех юнитов' : 'of it DoT of all units', fmt(sum('dotall')))
+    + kv(l ? 'DPS на 1000 денег' : 'DPS per 1000 money', sum('costall') ? fmt(sum('dpsall') / sum('costall') * 1000, 1) : '—');
+  $('#teamBuffs').innerHTML = given.length ? given.map(g => { const b = by[g.n] || {}; return `<div class="note">${esc(bn(g.n))} — <b>+${fmt(num(b.v), 1)}%</b> ${esc(tr(b.kind || ''))} → ${esc(tr(b.who || ''))}</div>`; }).join('')
+    : `<div class="hint">${l ? 'В команде нет аур и дебаффов. Ауры дают Mr. Champion, Useless Goddess, Sun God VS Dragon, Kaido x Luffy, Hesia (Sacred Flame), Mastermind; дебафф — юнит, у которого в цифрах вписан «Дебафф +%».' : 'No auras or debuffs in the team.'}</div>`;
+}
+const teamBody = $('#teamTable tbody');
+teamBody.addEventListener('change', e => { const el = e.target; if (el.dataset.f !== 'name' || !byName[el.value]) return; const row = state.team[+el.closest('tr').dataset.i]; row.name = el.value; row.upg = ''; save(); renderTeam(); });
+teamBody.addEventListener('input', e => {
+  const el = e.target, f = el.dataset.f; if (!f) return;
+  const row = state.team[+el.closest('tr').dataset.i];
+  if (f === 'name') { row.name = el.value; if (row.name === '' || nameDone(row.name)) { row.upg = ''; save(); renderTeam(); } return; }
+  row[f] = el.value; save(); updateTeam();
+});
+teamBody.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; state.team.splice(+b.closest('tr').dataset.i, 1); save(); renderTeam(); });
+$('#teamAdd').onclick = () => { state.team.push({ name: '', upg: '', cnt: 1 }); save(); renderTeam(); const ins = teamBody.querySelectorAll('input.uin'); ins[ins.length - 1]?.focus(); };
+$('#teamClear').onclick = () => { if (state.team.length && confirm(t('clearQ'))) { state.team = []; save(); renderTeam(); } };
+
+// ── НАСТРОЙКИ ──
+let relSel = '';
+function renderSettings() {
+  const s = S(), l = L(), gb = gBuffs();
+  const f = (k, label, hint, type, opts) => `<div class="field"><span>${esc(label)}<small>${esc(hint || '')}</small></span>${
+    type === 'select' ? `<select data-s="${k}">${opts.map(([v, x]) => `<option value="${esc(v)}" ${String(s[k]) === String(v) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`
+    : type === 'check' ? `<input type="checkbox" data-s="${k}" ${s[k] ? 'checked' : ''}>` : `<input type="number" step="any" min="0" data-s="${k}" value="${esc(s[k])}">`}</div>`;
+  const r = relicObj(relSel) || state.relics[0];
+  if (r) relSel = r.id;
+  $('#settingsGrid').innerHTML = `
+  <div class="card"><div class="card-header"><h2>${l ? 'Механики' : 'Mechanics'}</h2></div><div class="card-body"><div class="key-block">
+    ${f('critMult', l ? 'Множитель крита' : 'Crit multiplier', l ? 'в справочниках нет; ×1,5 — догадка' : 'not listed; ×1.5 is a guess')}
+    ${f('stack', l ? 'Бафы урона складываются' : 'Damage buffs combine', l ? 'в игре не подтверждено' : 'not confirmed in game', 'select', [['add', l ? 'сложением (+50% +50% = ×2)' : 'additively'], ['mul', l ? 'умножением (×1,5 × ×1,5)' : 'multiplicatively']])}
+    ${f('lb', l ? 'Юнитов с Limit Break в команде' : 'Limit Break units in team', l ? '+3% урона за каждого' : '+3% damage each')}
+    ${f('dot', l ? 'Учитывать DoT' : 'Count DoT', l ? 'поджог, кровотечение' : 'burn, bleed', 'check')}
+    ${f('flying', l ? 'Цель летающая' : 'Flying target', l ? 'Ground 33,3%, Hybrid 66,6%, Hill 150%' : 'Ground 33.3%, Hybrid 66.6%, Hill 150%', 'check')}
+    ${f('hybridHill', l ? 'Hybrid стоит на холме' : 'Hybrid placed on hill', l ? 'по летающим 100%' : '100% vs flying', 'check')}
+    ${f('boss', l ? 'Boss Lair' : 'Boss Lair', l ? 'дальность ×0,5, полный AoE −30%' : 'range ×0.5, full AoE −30%', 'check')}
+    ${f('time', l ? 'Время боя, с' : 'Battle time, s', '')}
+    <div class="hint" style="margin-top:8px">${l ? 'Целей под ударом (если у апгрейда не вписано):' : 'Targets per attack (if not set on the upgrade):'}</div>
+    ${ATYPES.map(a => `<div class="field"><span>${esc(a)}</span><input type="number" step="any" min="0" data-tg="${esc(a)}" value="${esc((s.targets || {})[a] ?? 1)}"></div>`).join('')}
+    <button class="btn" id="resetSettings" style="margin-top:10px">${l ? 'Сбросить механики' : 'Reset mechanics'}</button>
+  </div></div></div>
+  <div class="card"><div class="card-header"><h2>${l ? 'Трейты' : 'Traits'}</h2></div><div class="card-body">
+    <div class="hint">${l ? 'Известные цифры заполнены (Agile, Focus, Hawkeye, Crusader, трейты героя). У Fierce и мифических трейтов цифр нигде нет — впиши свои.' : 'Known numbers are filled in. Fierce and mythic traits have no public numbers — enter yours.'}</div>
+    <div style="overflow-x:auto"><table><thead><tr><th>${l ? 'Трейт' : 'Trait'}</th><th class="num">${l ? 'Урон %' : 'Dmg %'}</th><th class="num">−SPA %</th><th class="num">${l ? 'Дальн. %' : 'Range %'}</th><th class="num">${l ? 'Крит %' : 'Crit %'}</th><th class="num">${l ? 'Крит-ур. %' : 'Crit dmg %'}</th></tr></thead><tbody>
+    ${ED.traits.map(x => `<tr title="${esc(x.effects_ru || '')}"><td>${esc(x.name)}${state.traitEdits[x.name] ? ' <span class="tag">✎</span>' : ''}<div class="hint" style="white-space:normal;max-width:260px">${esc(x.effects_ru || '')}</div></td>${['dmg_pct', 'spa_pct', 'range_pct', 'crit_pct', 'crit_dmg_pct'].map(k => `<td class="num"><input type="number" step="any" data-te="${esc(x.name)}" data-k="${k}" value="${esc(x[k] ?? '')}" style="width:70px"></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div><button class="btn" id="traitReset" style="margin-top:10px">${l ? '↺ Трейты как в справочнике' : '↺ Reference traits'}</button></div></div>
+  <div class="card"><div class="card-header"><h2>${l ? 'Мои реликвии' : 'My relics'}</h2></div><div class="card-body">
+    <div class="hint">${l ? 'Цифры реликвий случайные при ковке — впиши свой ролл. Можно завести несколько: «Sword (Mythic)», «Sword (Rare)» и т.д.' : 'Relic stats are random when forged — enter your roll. Create several if needed.'}</div>
+    <div class="toolbar" style="margin-top:8px"><select id="relBase">${D.relics.map(x => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}</select><button class="btn" id="relNew">${l ? '+ Добавить' : '+ Add'}</button></div>
+    ${state.relics.length ? `<div class="field"><span>${l ? 'Реликвия' : 'Relic'}</span><select id="relSel">${state.relics.map(x => `<option value="${esc(x.id)}" ${x.id === relSel ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
+      <div class="note">${esc((D.relics.find(x => x.name === r.base) || {}).effects_ru || '')}</div>
+      <div class="key-block">
+        <div class="field"><span>${l ? 'Название' : 'Name'}</span><input data-rel="name" value="${esc(r.name)}"></div>
+        <div class="field" style="grid-template-columns:1fr 80px 120px"><span>${l ? 'Урон, %' : 'Damage, %'}</span><input type="number" step="any" data-rel="dmg" value="${esc(r.dmg ?? '')}"><select data-rel="dmgFor">${['Все', ...TYPES].map(a => `<option value="${a}" ${(r.dmgFor || 'Все') === a ? 'selected' : ''}>${esc(tr(a))}</option>`).join('')}</select></div>
+        ${[['spa', l ? '−SPA, %' : '−SPA, %'], ['rng', l ? 'Дальность, %' : 'Range, %'], ['crit', l ? 'Крит-шанс, %' : 'Crit chance, %'], ['critdmg', l ? 'Крит-урон, %' : 'Crit damage, %'], ['dot', l ? 'Усиление DoT, %' : 'DoT boost, %']].map(([k, lab]) => `<div class="field"><span>${esc(lab)}</span><input type="number" step="any" data-rel="${k}" value="${esc(r[k] ?? '')}"></div>`).join('')}
+        <button class="btn" id="relDel" style="margin-top:8px">${l ? '✕ Удалить реликвию' : '✕ Delete relic'}</button></div>` : `<div class="hint">${l ? 'Реликвий пока нет.' : 'No relics yet.'}</div>`}
+  </div></div>
+  <div class="card"><div class="card-header"><h2>${l ? 'Бафы' : 'Buffs'}</h2></div><div class="card-body">
+    <div class="hint">${l ? 'Галочка — «постоянный» баф: действует на вкладке «Юниты», в карточках и в «Сравнении» (если там включено «+ бафы из «Настроек»»). Проценты можно поправить. В «Команде» ауры берутся из состава команды.' : 'Checked = always-on buff: applies on Units, cards and Compare (with “+ buffs from Settings”). Values are editable. Team uses its own auras.'}</div>
+    ${ED.buffs.map(b => `<div class="field" style="grid-template-columns:24px 1fr 76px ${state.customBuffs.some(x => x.n === b.n) ? '30px' : ''}"><input type="checkbox" data-gb="${esc(b.n)}" ${gb.includes(b.n) ? 'checked' : ''}>
+      <span>${esc(bn(b.n))} <span class="tag">${esc(tr(b.kind))} · ${esc(tr(b.who))}</span><small>${esc(bnote(b))}</small></span>
+      <input type="number" step="any" data-bv="${esc(b.n)}" value="${esc(b.v)}">${state.customBuffs.some(x => x.n === b.n) ? `<button class="btn small ghost" data-delbuff="${esc(b.n)}">✕</button>` : ''}</div>`).join('')}
+    <div class="key-block" style="margin-top:12px"><b>${l ? '+ Свой баф' : '+ Custom buff'}</b>
+      <div class="field"><span>${l ? 'Название' : 'Name'}</span><input id="nbName"></div>
+      <div class="field"><span>${l ? 'Что даёт' : 'Gives'}</span><select id="nbKind">${['Урон', 'SPA', 'Радиус', 'Крит', 'КритУрон', 'DoT'].map(k => `<option value="${k}">${esc(tr(k))}</option>`).join('')}</select></div>
+      <div class="field"><span>${l ? 'Значение, %' : 'Value, %'}</span><input id="nbVal" type="number" step="any" value="10"></div>
+      <div class="field"><span>${l ? 'На кого (тип урона)' : 'Applies to'}</span><select id="nbWho">${['Все', ...TYPES].map(k => `<option value="${k}">${esc(tr(k))}</option>`).join('')}</select></div>
+      <div class="field"><span>${l ? 'Юнит-источник (для «Команды»)' : 'Source unit (for Team)'}</span><input id="nbFrom" list="unitList"></div>
+      <button class="btn" id="nbAdd">${l ? 'Добавить баф' : 'Add buff'}</button></div>
+  </div></div>`;
+}
+$('#settingsGrid').addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.s) { const k = el.dataset.s; state.settings[k] = el.type === 'checkbox' ? el.checked : el.tagName === 'SELECT' ? el.value : (el.value === '' ? M.DEFAULT_SETTINGS[k] : num(el.value)); }
+  else if (el.dataset.tg) state.settings.targets = Object.assign({}, state.settings.targets, { [el.dataset.tg]: el.value === '' ? 1 : num(el.value) });
+  else if (el.dataset.te) {
+    const n = el.dataset.te, k = el.dataset.k, base = D.traits.find(x => x.name === n), e2 = state.traitEdits[n] || (state.traitEdits[n] = {});
+    const v = el.value === '' ? null : num(el.value);
+    if ((base[k] ?? null) === v) delete e2[k]; else e2[k] = v;
+    if (!Object.keys(e2).length) delete state.traitEdits[n];
+    rebuildED();
+  } else if (el.dataset.bv) {
+    const n = el.dataset.bv, v = num(el.value), cb = state.customBuffs.find(x => x.n === n);
+    if (cb) cb.v = v; else { const base = D.buffs.find(x => x.n === n); if (base.v === v) delete state.buffEdits[n]; else state.buffEdits[n] = { v }; }
+    rebuildED();
+  } else if (el.dataset.gb) { const set = new Set(gBuffs()); el.checked ? set.add(el.dataset.gb) : set.delete(el.dataset.gb); state.settings.buffs = [...set]; }
+  else if (el.id === 'relSel') { relSel = el.value; renderSettings(); return; }
+  else if (el.dataset.rel) { const r = relicObj(relSel); if (!r) return; const k = el.dataset.rel; r[k] = k === 'name' || k === 'dmgFor' ? el.value : (el.value === '' ? '' : num(el.value)); if (k === 'name') { save(); refresh(false); return; } }
+  else return;
+  save(); refresh(false);
+});
+$('#settingsGrid').addEventListener('click', e => {
+  const id = e.target.id, l = L();
+  if (id === 'resetSettings') { const keep = state.settings.buffs; state.settings = keep ? { buffs: keep } : {}; }
+  else if (id === 'traitReset') { state.traitEdits = {}; rebuildED(); }
+  else if (id === 'relNew') { const base = $('#relBase').value; const rid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); state.relics.push({ id: rid, base, name: base + ' #' + (state.relics.filter(x => x.base === base).length + 1), dmgFor: 'Все' }); relSel = rid; }
+  else if (id === 'relDel') { const rid = relSel; state.relics = state.relics.filter(x => x.id !== rid); for (const p of Object.values(state.profiles)) if (p.relic === rid) delete p.relic; for (const r of state.compare) if (r.relic === rid) r.relic = ''; relSel = ''; }
+  else if (id === 'nbAdd') {
+    const name = $('#nbName').value.trim();
+    if (!name || ED.buffs.some(x => x.n === name) || /^Дебафф:/i.test(name)) { toast(l ? 'Нужно новое название (не «Дебафф: …»)' : 'Need a new name (not “Дебафф: …”)'); return; }
+    state.customBuffs.push({ n: name, kind: $('#nbKind').value, v: num($('#nbVal').value), who: $('#nbWho').value, from: byName[$('#nbFrom').value.trim()] ? $('#nbFrom').value.trim() : '', note: l ? 'свой баф' : 'custom buff' });
+    rebuildED();
+  } else if (e.target.dataset.delbuff) {
+    const n = e.target.dataset.delbuff;
+    state.customBuffs = state.customBuffs.filter(x => x.n !== n); state.settings.buffs = gBuffs().filter(x => x !== n);
+    for (const r of state.compare) r.buffs = r.buffs.filter(x => x !== n);
+    rebuildED();
+  } else return;
+  save(); refresh(); renderSettings();
+});
+
+// ── КАК СЧИТАЕТСЯ ──
+function renderAbout() {
+  const l = L(), m = D.mech || {};
+  const card = (title, body) => `<div class="card"><div class="card-header"><h2>${esc(title)}</h2></div><div class="card-body">${body}</div></div>`;
+  $('#aboutGrid').innerHTML = card(l ? 'Формула' : 'Formula', l
+    ? '<p>Удар = урон из игры × (1 + свои %) × (1 + трейт) × (1 + реликвия) × (1 + 3% × Limit Break) × летающие × Boss Lair × <b>(1 + бафы и дебаффы)</b>.</p><p>DPS = удар / SPA × (1 + шанс крита × (множитель − 1)) × целей + DoT.</p><p><b>DoT</b> — % финального удара за всё действие. Складывается: каждая атака вешает новый — DPS = DoT за атаку / SPA. Не складывается: один на цель — DPS = DoT / max(SPA, длительность). В «Уроне за бой» недотикавший DoT считается частично.</p><p><b>Дебафф</b> (враг получает +X%) действует долю времени = длительность / SPA (не больше 100%), на самого юнита и в «Команде» на всех подходящих.</p>'
+    : '<p>Hit = game damage × (1 + own %) × (1 + trait) × (1 + relic) × (1 + 3% × Limit Break) × flying × Boss Lair × <b>(1 + buffs and debuffs)</b>.</p><p>DPS = hit / SPA × (1 + crit chance × (mult − 1)) × targets + DoT.</p><p><b>DoT</b> — % of the final hit over the whole effect. Stacking: each attack adds a new one — DPS = DoT per attack / SPA. Not stacking: one per target — DPS = DoT / max(SPA, duration). Battle damage counts unfinished DoT partially.</p><p><b>Debuff</b> (enemy takes +X%) is active duration / SPA of the time (max 100%), on the unit itself and for everyone in Team.</p>')
+    + card(l ? 'Что известно об игре' : 'Known game mechanics', Object.entries(m).map(([k, v]) => `<div class="note"><b>${esc(k)}</b>: ${esc(v)}</div>`).join('') + `<div class="hint">${l ? 'Собрано со справочных сайтов; описания по-русски.' : 'Collected from reference sites; descriptions in Russian.'}</div>`)
+    + card(l ? 'Твои данные' : 'Your data', l
+      ? '<p>Всё, что ты вводишь (цифры юнитов, ★, трейты, реликвии, сравнение, команда), хранится <b>только в этом браузере</b> и отдельно от Anime Adventures.</p><p><b>⬇ Экспорт</b> — файл со всеми данными: перенести на другой компьютер (<b>⬆ Импорт</b>) или отправить, чтобы твои цифры попали на сайт для всех.</p>'
+      : '<p>Everything you enter is stored <b>only in this browser</b>, separately from Anime Adventures.</p><p><b>⬇ Export</b> — a file with all your data: move it to another device (<b>⬆ Import</b>) or send it so your numbers get on the site for everyone.</p>');
+}
+
+// ── экспорт / импорт (только файлы ACX Units) ──
+$('#btnExport').onclick = () => {
+  const data = { app: APP, v: 1, date: new Date().toISOString(), settings: state.settings, profiles: state.profiles, stats: state.stats, relics: state.relics,
+    traitEdits: state.traitEdits, buffEdits: state.buffEdits, customBuffs: state.customBuffs, unitEdits: state.unitEdits, customUnits: state.customUnits, chartSort: state.chartSort, cmpGlobal: state.cmpGlobal,
+    compare: state.compare, team: state.team };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  a.download = `acx-units-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(t('exported'));
+};
+$('#btnImport').onclick = () => $('#importFile').click();
+$('#importFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(txt => {
+    const d = JSON.parse(txt);
+    if (!d || d.app !== APP) throw new Error('wrong app');
+    const prev = state;
+    try {
+      state = Object.assign(sanitizeState(d), { lang: prev.lang, tab: prev.tab, sort: prev.sort });
+      rebuildED(); buildUnits(); fillFilters(); refresh(); renderSettings();
+    } catch (err) { state = prev; rebuildED(); buildUnits(); fillFilters(); refresh(); throw err; }
+    save(); toast(t('imported'));
+  }).catch(() => toast(t('importBad'))).finally(() => { e.target.value = ''; });
+};
+
+// ── вкладки, язык, общее обновление ──
+function applyLang() {
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll('[data-ru]').forEach(el => { el.textContent = el.dataset[state.lang]; });
+  document.querySelectorAll('[data-ph-ru]').forEach(el => { el.placeholder = el.dataset['ph' + (L() ? 'Ru' : 'En')]; });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === state.lang));
+  $('#footVer').textContent = (L() ? 'справочник от ' : 'reference ') + D.version + ' · ' + UNITS.length + ' units';
+  fillFilters(); refresh(); renderSettings(); renderAbout();
+  if ($('#modal').classList.contains('on') && modalUnit) renderModal();
+}
+function refresh(full = true) {
+  computeUnits(); renderUnits(); renderHome();
+  if (full) { renderCompare(); renderTeam(); } else { updateCompare(); updateTeam(); }
+  stickAll();
+}
+// первые два столбца (кнопки/★ + юнит) остаются на месте при прокрутке таблицы вбок
+function stickCols(table) {
+  const first = table.querySelector('tbody tr') || table.querySelector('thead tr'); if (!first || !first.children[0]) return;
+  const w1 = first.children[0].getBoundingClientRect().width;
+  table.querySelectorAll('tr').forEach(tr_ => { const c = tr_.children; if (c[0]) { c[0].classList.add('stick1'); c[0].style.left = '0px'; } if (c[1]) { c[1].classList.add('stick2'); c[1].style.left = w1 + 'px'; } });
+}
+let stT = 0;
+function stickAll() { clearTimeout(stT); stT = setTimeout(() => ['#unitTable', '#cmpTable', '#teamTable'].forEach(id => { const tb = $(id); if (tb && tb.offsetParent) stickCols(tb); }), 0); }
+window.addEventListener('resize', stickAll);
+function setTab(id) {
+  state.tab = id; save();
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
+  document.querySelectorAll('.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + id));
+  if (id === 'compare') drawCharts(cmpCalc());
+  if (id === 'settings') renderSettings();
+  stickAll();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { state.lang = b.dataset.lang; try { localStorage.setItem('unitcalcs.lang', state.lang); } catch (e) {} save(); applyLang(); });
+const dl = document.createElement('datalist'); dl.id = 'unitList'; document.body.appendChild(dl);
+$('#ver').textContent = 'data ' + D.version;
+// старт; если сохранение всё-таки ломает отрисовку — копия уходит в 'acxunits.v1.broken', страница стартует с чистого листа
+function start() { rebuildED(); buildUnits(); applyLang(); setTab(['home', 'units', 'compare', 'team', 'settings', 'about'].includes(state.tab) ? state.tab : 'home'); }
+try { start(); } catch (err) {
+  console.error(err);
+  try { if (storedRaw) localStorage.setItem(STORE + '.broken', storedRaw); } catch (e) {}
+  const lang = state.lang; state = sanitizeState({ lang }); start(); save();
+  toast(L() ? 'Сохранение было повреждено — начато заново (копия сохранена)' : 'Saved data was corrupted — started fresh (a copy was kept)');
+}
+</script>
+</body>
+</html>

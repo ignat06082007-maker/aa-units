@@ -1,29 +1,29 @@
 {
- "Android AAA": [],
+ "Artificial AAA": [],
  "Blue Devil": [],
+ "Bone Priest": [],
  "Boxer": [],
+ "Bozo": [],
  "Deer-tan": [],
  "Demonshade": [],
  "Dispenser": [],
  "Dog Demon": [],
  "Fan Ninja": [],
- "Future Guhon": [],
+ "Future Savior": [],
  "Joker": [],
- "Jozo": [],
  "Julias": [],
  "Katana": [],
- "Kimoaro": [],
- "Komo": [],
+ "Lunar Guardian": [],
  "Messi": [],
- "Mist Ninja": [],
+ "Panda": [],
  "Saickik": [],
+ "Shade Hunter": [],
  "Stitches": [],
  "Tattermo": [],
+ "Viking": [],
  "Windspire": [],
  "Wukong": [],
  "???": [],
- "Agony (Divine)": [],
- "Agony (Path)": [],
  "Alien King": [],
  "Blade Beast (Past)": [],
  "Bubblegum": [],
@@ -45,6 +45,8 @@
  ],
  "Enlightened": [],
  "Enlightened (Nirvana)": [],
+ "Explosion Mage": [],
+ "Explosion Mage (Archdemon)": [],
  "Fiery Commander": [],
  "Fiery Commander (Hellfire)": [
   {
@@ -100,17 +102,19 @@
   }
  ],
  "Lord Alien King": [],
- "Lulu": [],
- "Lulu (Emperor)": [
-  {
-   "type": "active",
-   "name": "Mind Control",
-   "text": "On his max upgrade, Lulu (Emperor) can make enemies within his range walk back for a couple of seconds. This includes bosses, which makes him a good support unit. Stun/Freeze/Walkback/knockback and similar effects can't stack, and there is a 1s delay before an enemy can be affected again * Duration: 5s * Cooldown: 40s * delay before another walkback can be used on the same enemy is 50 seconds * this effect scales of enemy speed so make sure not to use it when enemy is stunned or slowed"
-  }
- ],
  "Lyla (Celestial)": [],
  "Mangaka": [],
  "Mangaka (Artist)": [],
+ "Phantom King": [],
+ "Phantom King (Emperor)": [],
+ "Phoenix": [],
+ "Phoenix (Mythic Flames)": [
+  {
+   "type": "passive",
+   "name": "Passive Ability",
+   "text": "TBA"
+  }
+ ],
  "Pirate King": [],
  "Pirate King (Final)": [],
  "Ratio (Overtime)": [
@@ -120,6 +124,8 @@
    "text": "When deployed, Ratio (Overtime) will gain a compound 1% Damage buff each time a wave passes."
   }
  ],
+ "Raukai (Divine)": [],
+ "Raukai (Path)": [],
  "Renzi": [],
  "Saka": [],
  "Saka (Ribbon)": [],
@@ -131,6 +137,8 @@
  "Shizo (Flicker)": [],
  "Skeleton Knight": [],
  "Skeleton Knight (King)": [],
+ "Sky God": [],
+ "Sky God (Rumble)": [],
  "Snow Reaper (Final)": [
   {
    "type": "active",
@@ -181,16 +189,20 @@
    "text": "The first hit against an enemy will have + 100% Critical Chance and penetrate 60% of enemy Physical and Magic Resistances (If they have ones)"
   }
  ],
- "Akemy": [],
- "Akemy (Fallen Angel)": [],
+ "Akane": [],
+ "Akane (Angel)": [],
  "Ant": [],
  "Aquatic Mage": [],
  "Aquatic Mage (Valkyrie Armor)": [],
- "Ariva": [],
- "Ariva (Reaper)": [],
  "Arlem": [],
+ "Armored Crusader": [],
+ "Armored Crusader (Noble)": [],
+ "Ash Lord": [],
+ "Ash Lord (Ignite)": [],
  "Ashborn": [],
  "Ashborn (Decay)": [],
+ "Azure Seraph": [],
+ "Azure Seraph (Fallen Angel)": [],
  "Berserker": [],
  "Berserker (Rage)": [],
  "Black Assassin": [],
@@ -209,6 +221,7 @@
  "Blade Beast (Hybrid)": [],
  "Blaze Frost": [],
  "Blaze Frost (Released)": [],
+ "Bleed Queen": [],
  "Blood": [],
  "Blood (Unleashed)": [
   {
@@ -227,7 +240,7 @@
  ],
  "Bodybuilder": [],
  "Bodybuilder (Muscles)": [],
- "Bombietta": [],
+ "Bomb Angel": [],
  "Brawler": [],
  "Brawler (Soul)": [],
  "Bro": [],
@@ -243,6 +256,7 @@
  ],
  "Captain (God)": [],
  "Captain (Timeskip)": [],
+ "Captain Magma": [],
  "Carrot (Super III)": [],
  "Carrot (Ultra)": [],
  "Cat Guard": [],
@@ -252,7 +266,7 @@
  "Chairman Prayer Master": [],
  "Chance": [],
  "Cherub": [],
- "Cherub (Overseer)": [],
+ "Cherub (Queen)": [],
  "Chuuni": [],
  "Chuuni (Delusion)": [
   {
@@ -286,7 +300,7 @@
  "Crystal Rose (Impact)": [],
  "Curse": [],
  "Curse (Contract)": [],
- "Cursed King": [],
+ "Cursed Lord": [],
  "Cyborg (Incinerate)": [],
  "Cyborg (Overdrive)": [],
  "Death Ninja": [],
@@ -356,7 +370,7 @@
  "Elize": [],
  "Elize (Lightning)": [],
  "Elize (Random Equip)": [],
- "Elize (True Heart)": [],
+ "Elize (True Soul)": [],
  "Elize (Valkyrie)": [],
  "Elyssia": [],
  "Elyssia (Abyssal)": [
@@ -367,8 +381,6 @@
   }
  ],
  "Emperor Whitehair": [],
- "Eta": [],
- "Eta (One-Eye)": [],
  "Experiment X (Perfect)": [],
  "Experiment X (SUPER PERFECT)": [],
  "Explosion Hero (Bang)": [],
@@ -381,17 +393,15 @@
  "Falcon (Feather Strike)": [],
  "Fiend Girl": [],
  "Fiend Girl (Buttterfly)": [],
+ "Fishi": [],
+ "Fishi (Obsession)": [],
  "Flame Hero": [],
  "Flame Hero (Hellfire)": [],
  "Flamefeather": [],
  "Flamefeather (Arcane Blaze)": [],
  "Flash Ninja": [],
- "Fleet Admiral Magma": [],
  "Flower Ninja": [],
  "Flower Ninja (Austere Flame)": [],
- "Fox Ninja (Beast Cloak)": [],
- "Fox Ninja (Sage)": [],
- "Fox Ninja (Six Tails)": [],
  "Fridge": [],
  "Frost Navy": [],
  "Frost Navy (Blue Pigeon)": [],
@@ -422,10 +432,10 @@
  "Golden Navy (Buddha)": [],
  "Golden Tyrant": [],
  "Golden Tyrant (Emperor)": [],
+ "Gravity": [],
+ "Gravity (Sage)": [],
  "Gravity Mage": [],
  "Gravity Mage (Void)": [],
- "Gravity Navy": [],
- "Gravity Navy (Admiral)": [],
  "Griffin": [],
  "Griffin (Ascension)": [],
  "Griffin (Darkness)": [],
@@ -436,8 +446,9 @@
  "Hammer Giantess (Creation)": [],
  "Hammerhead": [],
  "Hammerhead (Shark Empress)": [],
- "Haze": [],
- "Haze (Rage)": [],
+ "Harlequin": [],
+ "Harlequin (Joker)": [],
+ "Heart Princess": [],
  "Heavy Weather": [],
  "Hermy": [],
  "Hermy (Duplicate)": [],
@@ -460,6 +471,7 @@
    "text": "Hubris (The One) has slightly similar passive to Kent (Overtime) that boosts his Damage and Range overtime for 15 waves, capping at around 125.1% Damage increase and 67.5% Range increase. *It is recommended to place him at wave 4 during wave 20 Portals/Raids to get his full buff. {| class=\"article-table\" style=\"border: 1px solid #302D40; border-radius:2em; overflow:hidden; box-shadow: 5px 5px 15px #e69c2e;\" ! style=\"text-align: center; font-family: rubik,helvetica,arial,sans-serif;\" | Wave ! style=\"text-align: center; font-family: rubik,helvetica,arial,sans-serif;\" | Buff ! style=\"text-align: center; font-family: rubik,helvetica,arial,sans-serif;\" |Total Buff ! style=\"text-align: center; font-family: rubik,helvetica,arial,sans-serif;\" |Wave ! style=\"text-align: center; font-family: rubik,helvetica,arial,sans-serif;\" |Buff ! style=\"text-align: center; font-family: rubik,helvetica,arial,sans-serif;\" |Total Buff |- ! style=\"text-align: center; font-family: rubik,helvetica,arial,sans-serif;\" |Spawn |; |; ! style=\"text-align: center; font-family: rubik,helvetica,arial,sans-serif;\" |8 |; |; |- ! style=\"text-align: center; font-family: rubik,helvetica,arial,sans-serif;\" |1 |; |; ! style=\""
   }
  ],
+ "Ian": [],
  "Ice Lily": [],
  "Iceclaw (Azure Fang)": [],
  "Iceclaw (Rebirth)": [],
@@ -484,15 +496,8 @@
   }
  ],
  "Illusionist (Fusion)": [],
- "Iron Knight": [],
- "Iron Knight (Arsenal)": [
-  {
-   "type": "passive",
-   "name": "Arsenal Drones",
-   "text": "Iron Knight (Arsenal) can spawn Arsenal Drones every time he takes down 20 enemies (despite showing it is 50). Note that its drones' attacks are not AoE and has 3 hits. * His drones will inherit 25% of his DMG, same range, and will have 5.5 SPA. Each individual drone last 30 seconds upon deployment. * After Upgrade 6, His drones will inherit 50% of his DMG, 120% of his Range, will last longer and have 4.0 SPA as well. Each individual drone last 1 minute upon deployment."
-  }
- ],
- "Itukoda": [],
+ "Iron Sentinel": [],
+ "Iron Sentinel (Arsenal)": [],
  "Izo (Black Fire)": [],
  "Izo (Samurai)": [
   {
@@ -511,22 +516,8 @@
  ],
  "Jose (Shining Gem)": [],
  "Jose (Unbreakable)": [],
- "Joykid (Bounce)": [],
- "Joykid (Mode IV)": [],
- "Juozu": [
-  {
-   "type": "passive",
-   "name": "Bleed",
-   "text": "Every time Juozu attacks, he causes Bleed to all enemies in the AoE, which do a tick DMG and reduces greatly HP regen for the duration of the bleed."
-  }
- ],
- "Juozu (Joker)": [
-  {
-   "type": "passive",
-   "name": "Bleed",
-   "text": "Juozu's attacks apply bleed damage to all enemies hit, dealing damage over time and greatly reducing HP regen for the duration of the bleed."
-  }
- ],
+ "Joyo (Bounce)": [],
+ "Joyo (Mode IV)": [],
  "Kansai": [],
  "Kansai (Daydream)": [
   {
@@ -535,6 +526,8 @@
    "text": "After 10 seconds of Kansai (Daydream) inactivity, enter a Daydream. During the daydream, Kansai (Daydream) gain a 10% damage buff every second up to 200%. This bonus resets upon finishing an attack."
   }
  ],
+ "Kaori": [],
+ "Kaori (Crimson Spear)": [],
  "Karma": [],
  "Karma (Thunder Fiend)": [],
  "Killer (Godspeed)": [
@@ -548,8 +541,8 @@
  "Killstreak": [],
  "Killstreak (Speedrun)": [],
  "King Ant": [],
- "Kyko": [],
- "Kyko (Crimson Spear)": [],
+ "Kyra": [],
+ "Kyra (Bloodeye)": [],
  "Legendary Assassin": [],
  "Legendary Assassin (Prime)": [
   {
@@ -593,8 +586,6 @@
  ],
  "Millie": [],
  "Millie (Holy)": [],
- "Mimic Sorcerer": [],
- "Mimic Sorcerer (Cursed Child)": [],
  "Mirror Ninja": [],
  "Mirror Ninja (Reflection)": [],
  "Mochi": [],
@@ -607,16 +598,8 @@
  ],
  "Morbid": [],
  "Morbid (Shadow Lord)": [],
- "Operator (Heart)": [],
- "Operator (ROOM)": [
-  {
-   "type": "active",
-   "name": "Scramble",
-   "text": "Operator (ROOM) has an ability called \"Scramble\" that teleports enemies back 50% of Lao's Range. This scales with his range, so the more range Operator (ROOM) has, the further back the enemies are teleported. For example, if he has 10 Range, Scramble will teleport enemies 5 'range' backwards on the Path. Scramble works on all enemies in his range, including Bosses. * Global Cooldown: 75s * This ability wont work on enemies that have already been affected by Scramble 3 times."
-  }
- ],
- "Origami": [],
- "Origami (Paper Angel)": [],
+ "Operator (Place)": [],
+ "Operator (ZONE)": [],
  "Packy": [],
  "Packy (Maniac)": [],
  "Paradox": [],
@@ -675,10 +658,15 @@
  "Riony": [],
  "Riony (Devil Princess)": [],
  "Robot Sorcerer": [],
+ "Rudo": [],
+ "Rudo (Prodigy)": [],
  "Saki": [],
  "Saki (Cyanblade)": [],
  "Scarlet Slayer": [],
  "Scarlet Slayer (Cursed Frost)": [],
+ "Senkuro (Beast Cloak)": [],
+ "Senkuro (Sage)": [],
+ "Senkuro (Six Tails)": [],
  "Sepsis": [],
  "Sepsis (Moon)": [],
  "Shadow Sorcerer": [],
@@ -710,9 +698,10 @@
  "Skeleton (Soul King)": [],
  "Smoka": [],
  "Smoka (Hunter)": [],
- "Snake Princess": [],
  "Somber": [],
  "Somber (Buzzsaw)": [],
+ "Sora": [],
+ "Sora (Phantom Air)": [],
  "Spearer": [],
  "Spearer (Child of Light)": [],
  "Spider": [],
@@ -754,8 +743,6 @@
  "Tango": [],
  "Tango (Flash God)": [],
  "Tango (Score)": [],
- "Tarata": [],
- "Tarata (Ignite)": [],
  "Thunder Maid": [],
  "Thunder Maid (Servant)": [],
  "Tiger": [],
@@ -771,9 +758,12 @@
  "Toad Sensei": [],
  "Toad Sensei (Toad Sage)": [],
  "Toby": [],
+ "Toxic": [],
+ "Toxic (Rage)": [],
  "Trickster": [],
+ "Troy Flame": [],
+ "Troy Flame (Rage)": [],
  "Turtle Master": [],
- "Unohona": [],
  "Usurper (Founder)": [
   {
    "type": "active",
@@ -801,6 +791,14 @@
  "Void Spear (Revival)": [],
  "Wasp": [],
  "Wasp (Hornet)": [],
+ "Water Goddess": [],
+ "Water Goddess (Holy)": [
+  {
+   "type": "passive",
+   "name": "Goddess Presence",
+   "text": "Units in range of Water Goddess (Holy) have +50% Water damage."
+  }
+ ],
  "Waterfist": [
   {
    "type": "passive",
@@ -818,9 +816,19 @@
    "text": "Upon placement, Weather Girl (Thief) will mark an enemy (one per placement, so up to 3 per round) with a Beli symbol. Upon killing the enemy in question mark, the player will receive additional gold. Bonus gold amount increases with levels. *Deployment: 300 *Upgrade 1: 450 *Upgrade 2: 600 *Upgrade 3: 800 *Upgrade 4: 1,000 *Upgrade 5: 1,500 *Upgrade 6: 2,000 *Upgrade 7: 2,500 *Upgrade 8: 3,000"
   }
  ],
+ "White Ghost": [],
+ "White Ghost (Reaper)": [],
  "White Snake": [],
  "White Snake (Sacred Spear)": [],
  "Whitehair": [],
+ "Word Mage": [],
+ "Word Mage (Script)": [
+  {
+   "type": "passive",
+   "name": "Word Enchantment",
+   "text": "Hits permanently Curse enemies. The curse lowers Elemental Resistances by 10 right away and 10 more every 3 seconds, up to 80."
+  }
+ ],
  "Wratho": [],
  "Wratho (Assault)": [],
  "Zombie": [],
@@ -831,14 +839,8 @@
    "text": "Zombie (Risen) provides a buff to all summons spawned on the map. This buff increases the damage dealt by summons and the range of summons by +25% dmg and +10% range for each Zombie (Risen) placed on the map. The damage bonus is capped at 8 placements (+200% dmg (3x), +80% rng (1.8x). The buff stacks multiplicatively with other buffers such as Commander, Wind Dragon, and Griffin (Reincarnation)."
   }
  ],
- "Agony": [
-  {
-   "type": "passive",
-   "name": "ALMIGHTY PUSH!",
-   "text": "Every time Agony attacks, he uses the Almighty Push's overwhelming force to push back enemies by a few studs. Agony is a good support legendary though it is not recommended to get him as your first legendary as there are more useful ones."
-  }
- ],
  "Blackhair": [],
+ "Blacksteel": [],
  "Bulby": [],
  "Carrot (Super)": [],
  "Carrot Black": [],
@@ -850,10 +852,9 @@
    "text": "When activated, Commander increases the Physical damage stats of units in his range by 25%. If he buffs other Commanders in his range, their ability is going to buff by 56% to 95 to 100%. The buff lasts for 30 seconds and the ability has a cooldown of 60 seconds."
   }
  ],
+ "Crystalwing": [],
  "Experiment X (Semi-Perfect)": [],
  "Flame Wizard": [],
- "Fox Ninja (Demon Cloak)": [],
- "Gajoze": [],
  "Gene": [],
  "Ghoul (Centipede)": [
   {
@@ -867,6 +868,7 @@
  "Ice Shaper": [],
  "Iceclaw": [],
  "Izo": [],
+ "Jane": [],
  "JIO": [
   {
    "type": "passive",
@@ -874,14 +876,13 @@
    "text": "JIO stops time and freezes every enemy he attacks. Although, the enemies then gain immunity to stuns from JIO or any other Freeze units, but can still be stunned by Killer (Godspeed) or Red Scar's active ability."
   }
  ],
- "Juvy": [],
- "Light Admiral": [],
  "Magician": [],
  "Martial Demon": [],
  "Mecha Tyrant": [],
  "Monkey": [],
- "Nightmare Joykid": [],
+ "Nightmare Joyo": [],
  "Norro": [],
+ "Raukai": [],
  "Scorch": [
   {
    "type": "passive",
@@ -889,6 +890,7 @@
    "text": "Dabo applies burn damage to all enemies he attacks, dealing damage over time. __NOTOC____NOEDITSECTION__ Category:Legendary Units Category:Burn Units"
   }
  ],
+ "Senkuro (Hellshroud)": [],
  "Silent": [],
  "Snow Reaper": [
   {
@@ -898,17 +900,16 @@
   }
  ],
  "Swingo": [],
- "Touci": [],
  "Usurper": [],
- "Wind Dragon": [
+ "Windsong": [
   {
    "type": "active",
    "name": "Sky Enchantment",
-   "text": "Sky Enchantment is available upon placement. When activated, Wenda increases the magical damage stats of units in her range by 30%. The buff lasts for 30 seconds and the ability has a cooldown of 60 seconds. When correctly placed down and timed correctly, she can buff units by 100%."
+   "text": "Sky Enchantment is available upon placement. When activated, Windsong increases the magical damage stats of units in her range by 30%. The buff lasts for 30 seconds and the ability has a cooldown of 60 seconds. When correctly placed down and timed correctly, she can buff units by 100%."
   }
  ],
- "Zorrawk": [],
- "Bakayua": [],
+ "Zap": [],
+ "Zenith": [],
  "Beast": [],
  "Blaze Frost (Epic)": [],
  "C.E.O.": [],
@@ -922,11 +923,13 @@
  ],
  "Experiment X (Imperfect)": [],
  "Geno": [],
- "Joykid  (Navy Bay)": [],
+ "Green Alien": [],
+ "Joyo (Navy Bay)": [],
  "Karyn": [],
  "Killer": [],
+ "Lotus Samurai": [],
  "Operator": [],
- "Piccoru": [],
+ "Restructure": [],
  "Sand Ninja": [
   {
    "type": "passive",
@@ -937,25 +940,30 @@
  "Sandy": [],
  "Spirit Reaper (Masked)": [],
  "Tyrant (Final)": [],
- "Underhaul": [],
  "Zapstu": [],
- "Aman": [],
+ "Amo": [],
  "Blossom": [],
+ "Captain": [],
  "Carrot": [],
- "Demon Girl": [],
- "Demonkiller": [],
  "Explosion Hero": [],
- "Fox Ninja": [],
  "Ghoul": [],
+ "Gravity Hero": [],
  "Joan": [],
  "Johna": [],
- "Josuka": [],
+ "Jose": [
+  {
+   "type": "passive",
+   "name": "Disassembling Punch",
+   "text": "Josuka now attacks the enemy and then disassembles them with a object stunning them for 2 seconds."
+  }
+ ],
  "Joykid": [],
+ "Kato": [],
  "Kolo": [],
+ "Petal": [],
+ "Senkuro": [],
  "Sosuke": [],
  "Spirit Reaper": [],
- "Urakara": [],
- "Usoap": [],
  "Vego": [],
  "Verdant Hero": [],
  "Zen": []
