@@ -1,7 +1,7 @@
 """Anime Crusaders X — сборка web/acx/units.js (window.ACX_DATA) из data_acx/.
 Отдельная среда: НИЧЕГО не берёт из данных Anime Adventures и не пишет в них.
   data_acx/acx.json   — справочник: юниты, трейты, реликвии, бафы, механики (собрано со справочных сайтов, факты)
-  data_acx/stats.json — цифры апгрейдов, вписанные из игры: {"Юнит": [строка, ...]} (строка 0 — постановка).
+  data_acx/stats.json — цифры апгрейдов из вики игры (Lv 1; tools/import_acx_wiki.py) или вписанные из игры: {"Юнит": [строка, ...]} (строка 0 — постановка).
       Поля строки: cost, dmg, spa, rng, targets, crit, dot_pct, dot_dur, deb_pct, deb_dur — числа ≥ 0;
       atk — тип атаки; dot_stack — да/нет; deb_for — тип урона для дебаффа; note — текст.
 Запуск: python -I tools/export_acx.py"""
@@ -98,9 +98,11 @@ def main():
         game='Anime Crusaders X', version=datetime.date.today().isoformat(), source=ref.get('source', []),
         units=[dict(n=u['name'], r=u.get('rarity') or '', place=u.get('placement') or '', types=u.get('damage_types') or [],
                     cost=u.get('deploy_cost'), evo=u.get('evolves_from'), ab=u.get('abilities_ru') or [],
-                    flying=u.get('flying'), upd=u.get('update') or '') for u in ref['units']],
+                    flying=u.get('flying'), upd=u.get('update') or '', maxp=u.get('max_placed'), wiki=bool(u.get('wiki')),
+                    pas=[dict(t=str(p.get('title', ''))[:80], u=p.get('upg') or 0, x=str(p.get('text', ''))[:3000]) for p in (u.get('passives_en') or [])])
+               for u in ref['units']],
         traits=ref.get('traits', []), relics=ref.get('relics', []), mech=ref.get('mechanics_ru', {}),
-        buffs=ref.get('buffs', []), stats=stats)
+        buffs=[{k: v for k, v in b.items() if k != 'auto'} for b in ref.get('buffs', [])], stats=stats)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     s = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     with open(OUT, 'w', encoding='utf-8') as f:

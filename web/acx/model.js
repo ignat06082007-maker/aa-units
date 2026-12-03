@@ -8,6 +8,7 @@
     critMult: 1.5,     // множитель крита (в справочниках не указан; ×1,5 — догадка по Undead Knight: +50% → ×2)
     stack: 'add',      // бафы саппортов: 'add' — проценты складываются, 'mul' — перемножаются (в игре не подтверждено)
     lb: 0,             // юнитов с Limit Break в команде: +3% урона за каждого
+    lvl: 1,            // уровень юнитов для встроенных цифр (вики игры даёт урон на Lv 1)
     dot: true,         // учитывать DoT
     flying: false,     // цель летающая: Ground 33,3%, Hybrid 66,6% (с холма 100%), Hill 150%
     hybridHill: false, // Hybrid стоит на холме
@@ -16,6 +17,9 @@
     targets: {},       // тип атаки → целей под ударом (по умолчанию 1)
   };
   const FLY = { Ground: 1 / 3, Hill: 1.5 };   // Hybrid — отдельно (с холма или с земли)
+  // Рост урона с уровнем (вики игры, Yuji: 130 → 223 / 390 / 683 / 1.2K на Lv 25/50/75/100): урон × 1,02266^(ур.−1)
+  const LVL_GROWTH = 1.02266;
+  const lvlMul = lvl => Math.pow(LVL_GROWTH, Math.max(1, Math.min(200, num(lvl) || 1)) - 1);
 
   const num = v => { const n = typeof v === 'number' ? v : parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; };
 
@@ -117,7 +121,9 @@
     const cm0 = Math.max(1, num(S.critMult) + (num(own.critdmg) + num(tr.crit_dmg_pct) + rl.critdmg) / 100);
     const cm = Math.max(1, cm0 + bcd / 100);
 
-    const E = num(row.dmg);
+    // opt.wiki — цифры из вики игры (урон на Lv 1) → пересчёт на уровень; свои цифры игрока — «как в игре», без пересчёта
+    const lm = opt.wiki ? lvlMul(opt.lvl != null && opt.lvl !== '' ? opt.lvl : S.lvl) : 1;
+    const E = num(row.dmg) * lm;
     const dmg = E * mulx, d0 = E * mul0;
     // DoT (поджог/кровотечение) — % от финального удара за всё действие; своя длительность у каждого юнита.
     // Складывается: каждая атака вешает новый экземпляр → DPS = за атаку / SPA. Не складывается (обновляет таймер):
@@ -150,7 +156,7 @@
     return {
       upg, maxUpg: rows.length - 1, row, cost, dmg, maxhit: dmg * (crit > 0 ? cm : 1), spa, rng, tg, crit, cm,
       dotatk, dotdps, hitdps, dps, dpsk: cost > 0 ? dps / cost * 1000 : 0, dps0, gain: dps0 ? dps / dps0 - 1 : 0,
-      tot: totHit + totDot, totHit, totDot, nat, fly, lbm, bossAoe, bd, ownDeb, debUp, dotStack: stack, dotDur: dur,
+      tot: totHit + totDot, totHit, totDot, nat, fly, lbm, lm, bossAoe, bd, ownDeb, debUp, dotStack: stack, dotDur: dur,
     };
   }
 
@@ -193,7 +199,7 @@
     return out;
   }
 
-  const api = { calc, lastUpg, tiers, teamBuffs, teamDebuffs, buffList, combine, relicFx, num, DEFAULT_SETTINGS };
+  const api = { calc, lvlMul, LVL_GROWTH, lastUpg, tiers, teamBuffs, teamDebuffs, buffList, combine, relicFx, num, DEFAULT_SETTINGS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ACXModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

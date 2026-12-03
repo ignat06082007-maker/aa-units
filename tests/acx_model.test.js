@@ -113,5 +113,13 @@ n++; if (!(M.calc(Dn, phys, rows, { buffs: ['минус'] }, {}).dps >= 0)) { fa
 n++; if (!(M.calc(Dn, phys, rows, { buffs: ['минус крит'], own: { crit: 50 } }, {}).dps >= 200 - 1e-9)) { fail++; console.log('✗ отрицательный крит-урон уменьшил DPS ниже без-критного'); }
 const Da = { buffs: [{ n: 'A — Magic', kind: 'Урон', v: 50, who: 'Magic', from: 'A', fromAlt: ['A (Evo)'] }] };
 n++; if (M.teamBuffs(Da, [{ name: 'A (Evo)', cnt: 1 }]).length !== 1) { fail++; console.log('✗ эволюция не даёт ауру базовой формы'); }
+
+// уровень: вики игры даёт урон на Lv 1, рост ×1,02266 за уровень (Yuji 130 → 223/390/683/1.2K)
+const yu = [130, 223, 390, 683, 1200], yl = [1, 25, 50, 75, 100];
+yl.forEach((L, i) => { n++; const v = 130 * M.lvlMul(L); if (Math.abs(v - yu[i]) > (L === 100 ? 50 : 0.6)) { fail++; console.log('✗ уровень', L, v, yu[i]); } });
+n++; { const a = M.calc(D, phys, rows, {}, {}).dps, b = M.calc(D, phys, rows, { wiki: true }, { lvl: 100 }).dps; if (Math.abs(b / a - M.lvlMul(100)) > 1e-9) { fail++; console.log('✗ уровень 100 из настроек не применился', a, b); } }
+n++; { const a = M.calc(D, phys, rows, {}, { lvl: 100 }).dps, b = M.calc(D, phys, rows, {}, {}).dps; if (a !== b) { fail++; console.log('✗ свои цифры игрока не должны пересчитываться на уровень'); } }
+n++; { const a = M.calc(D, phys, rows, { wiki: true, lvl: 50 }, { lvl: 100 }).dps, b = M.calc(D, phys, rows, { wiki: true }, { lvl: 50 }).dps; if (Math.abs(a - b) > 1e-9) { fail++; console.log('✗ уровень юнита не важнее общего'); } }
+n++; { const a = M.calc(D, phys, rows, { wiki: true, lvl: 'abc' }, { lvl: -5 }).dps, b = M.calc(D, phys, rows, {}, {}).dps; if (Math.abs(a - b) > 1e-9) { fail++; console.log('✗ мусорный уровень должен давать Lv 1'); } }
 console.log(`ACX модель: ${n - fail}/${n} тестов прошло`);
 process.exit(fail ? 1 : 0);

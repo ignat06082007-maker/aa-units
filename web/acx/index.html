@@ -162,7 +162,7 @@ footer { max-width: 1500px; margin: 0 auto; padding: 10px 16px 30px; color: var(
       <span class="hint" id="shown"></span>
       <button class="btn" id="cuAdd" data-ru="+ Свой юнит" data-en="+ Custom unit" title="Новый юнит, которого ещё нет в справочнике"></button>
     </div>
-    <div class="hint" style="margin-bottom:8px" data-ru="Нажми на юнита — откроется карточка: туда вписываются цифры апгрейдов с экрана юнита в игре (урон, SPA, дальность, цена). Пока цифр нет — DPS не считается. ★ — юнит у тебя есть." data-en="Click a unit to open its card: enter upgrade numbers from the unit screen in game (damage, SPA, range, cost). No numbers — no DPS. ★ — you own it."></div>
+    <div class="hint" style="margin-bottom:8px" data-ru="Нажми на юнита — карточка с апгрейдами, пассивками и бафами из вики игры. Там же можно поставить уровень юнита или вписать свои цифры. ★ — юнит у тебя есть." data-en="Click a unit for its card: upgrades, passives and buffs from the in-game wiki. Set the unit level or enter your own numbers there. ★ — you own it."></div>
     <div class="tbl-wrap"><table id="unitTable"><thead><tr></tr></thead><tbody></tbody></table></div>
   </section>
 
@@ -205,7 +205,7 @@ footer { max-width: 1500px; margin: 0 auto; padding: 10px 16px 30px; color: var(
 </main>
 
 <footer><span data-ru="Справочник юнитов, трейтов и реликвий: " data-en="Units, traits and relics reference: "></span><a href="https://bloxodes.com/wiki/anime-crusaders-x" target="_blank" rel="noopener">bloxodes.com</a>
-  · <span data-ru="цифры апгрейдов — из игры" data-en="upgrade numbers — from the game"></span> · <span id="footVer"></span> · © Петров Игнат</footer>
+  · <span data-ru="цифры апгрейдов и пассивки — из вики внутри игры" data-en="upgrade numbers and passives — from the in-game wiki"></span> · <span id="footVer"></span> · © Петров Игнат</footer>
 
 <div class="modal" id="modal"><div class="card">
   <div class="card-header"><h2 id="mTitle"></h2><span id="mRar"></span>
@@ -246,7 +246,7 @@ function sanitizeState(x) {
   st.lang = x.lang === 'ru' || x.lang === 'en' ? x.lang : '';
   st.tab = str(x.tab, 20);
   const se = o(x.settings); st.settings = {};
-  for (const k of ['critMult', 'lb', 'time']) { const v = pos(se[k]); if (v !== undefined) st.settings[k] = k === 'time' ? Math.min(36000, v) : v; }
+  for (const k of ['critMult', 'lb', 'time', 'lvl']) { const v = pos(se[k]); if (v !== undefined) st.settings[k] = k === 'time' ? Math.min(36000, v) : k === 'lvl' ? Math.max(1, Math.min(200, v)) : v; }
   for (const k of ['dot', 'flying', 'hybridHill', 'boss']) if (se[k] !== undefined) st.settings[k] = !!se[k];
   if (se.stack === 'add' || se.stack === 'mul') st.settings.stack = se.stack;
   const tg = {}; for (const [k, v] of Object.entries(o(se.targets))) { const n = pos(v); if (ATYPES.includes(k) && n !== undefined) tg[k] = n; }
@@ -383,6 +383,7 @@ function toast(msg) { const el = $('#toast'); el.textContent = msg; el.style.dis
 // ── цифры юнита: вписанные игроком (state.stats) важнее встроенных (D.stats) ──
 const ownKey = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;
 const rowsOf = n => { const a = ownKey(state.stats, n), b = ownKey(D.stats, n); return Array.isArray(a) && a.length ? a : Array.isArray(b) ? b : []; };
+const isWiki = n => { const a = ownKey(state.stats, n); return !(Array.isArray(a) && a.length) && Array.isArray(ownKey(D.stats, n)); };
 const hasNums = n => rowsOf(n).some(r => num(r.dmg) > 0 && num(r.spa) > 0);
 const prof = n => { const p = ownKey(state.profiles, n); return p && typeof p === 'object' ? p : {}; };
 function setProf(n, k, v) {
@@ -398,7 +399,8 @@ const gBuffs = () => state.settings.buffs || [];
 function calcUnit(u, o) {
   o = o || {};
   const p = prof(u.n);
-  return M.calc(ED, u, rowsOf(u.n), { upg: o.upg, buffs: o.buffs || [], trait: traitObj(o.trait || p.trait), relic: relicObj(o.relic || p.relic), own: ownOf(u.n) }, S());
+  return M.calc(ED, u, rowsOf(u.n), { upg: o.upg, buffs: o.buffs || [], trait: traitObj(o.trait || p.trait), relic: relicObj(o.relic || p.relic), own: ownOf(u.n),
+    wiki: isWiki(u.n), lvl: p.lvl }, S());
 }
 
 // ── ЮНИТЫ ──
@@ -462,8 +464,8 @@ $('#cuAdd').onclick = () => {
 function renderHome() {
   const withNums = unitRows.filter(x => !x.r.nodata);
   $('#homeBanner').innerHTML = L()
-    ? `В справочнике <b>${D.units.length}</b> юнитов${state.customUnits.length ? ` + <b>${state.customUnits.length}</b> своих` : ''}, цифры вписаны у <b>${withNums.length}</b>. Цифр апгрейдов (урон, SPA, дальность) нет ни на одном сайте — их вписываешь ты в карточке юнита. Кнопка «⬇ Экспорт» сохраняет всё в файл, чтобы поделиться.`
-    : `The reference has <b>${D.units.length}</b> units${state.customUnits.length ? ` + <b>${state.customUnits.length}</b> custom` : ''}, <b>${withNums.length}</b> have numbers. No site lists upgrade numbers (damage, SPA, range) — you enter them in the unit card. “⬇ Export” saves everything to a file to share.`;
+    ? `В справочнике <b>${D.units.length}</b> юнитов${state.customUnits.length ? ` + <b>${state.customUnits.length}</b> своих` : ''}, цифры есть у <b>${withNums.length}</b>. Цифры апгрейдов, пассивки и бафы саппортов взяты из <b>вики внутри игры</b> (урон там на Lv 1 — уровень выбирается в «Настройках» или в карточке юнита). Свои цифры можно вписать в карточке, «⬇ Экспорт» сохраняет всё в файл.`
+    : `The reference has <b>${D.units.length}</b> units${state.customUnits.length ? ` + <b>${state.customUnits.length}</b> custom` : ''}, <b>${withNums.length}</b> have numbers. Upgrade numbers, passives and support buffs come from the <b>in-game wiki</b> (damage is Lv 1 there — pick the level in Settings or in the unit card). You can still enter your own numbers; “⬇ Export” saves everything to a file.`;
   const top = (list, key) => list.filter(x => x.r[key] > 0).sort((a, b) => b.r[key] - a.r[key]).slice(0, 15);
   const table = (title, rows, empty) => `<div class="card"><div class="card-header"><h2>${esc(title)}</h2></div><div class="card-body" style="padding:0;overflow-x:auto">
     ${rows.length ? `<table><thead><tr><th class="num">#</th><th>${t('unit')}</th><th>${t('rarity')}</th><th class="num">${t('dps')}</th><th class="num">${t('dpsk')}</th><th class="num">${t('cost')}</th></tr></thead><tbody>
@@ -497,6 +499,7 @@ function renderModal() {
   let h = `<div class="detail-grid">
     <div><div class="kv"><span>${t('place')}</span><span>${esc(u.place || '—')}</span></div><div class="kv"><span>${t('types')}</span><span>${esc((u.types || []).join(', ') || '—')}</span></div>
       <div class="kv"><span>${l ? 'Постановка' : 'Placement cost'}</span><span>${u.cost ? fmt(u.cost, 0) : '—'}</span></div>
+      ${u.maxp ? `<div class="kv"><span>${l ? 'Ставится до' : 'Max placed'}</span><span>${esc(u.maxp)}</span></div>` : ''}
       <div class="kv"><span>${l ? 'Эволюция из' : 'Evolves from'}</span><span>${u.evo ? (byName[u.evo] ? `<a href="#" data-open="${esc(u.evo)}">${esc(u.evo)}</a>` : esc(u.evo)) : '—'}</span></div></div>
     <div>${r.nodata ? `<div class="note">${l ? 'Цифр пока нет — впиши апгрейды ниже.' : 'No numbers yet — enter upgrades below.'}</div>` :
       `<div class="kv"><span>${t('dps')}</span><span class="dps">${fmt(r.dps)}</span></div><div class="kv"><span>${t('dpsk')}</span><span>${fmt(r.dpsk, 1)}</span></div>
@@ -506,6 +509,7 @@ function renderModal() {
       <div class="field"><span>${t('mine')}</span><input type="checkbox" data-pk="mine" ${p.mine ? 'checked' : ''}></div>
       <div class="field"><span>${t('trait')}</span><select data-pk="trait">${traitOpts(p.trait, t('none'))}</select></div>
       <div class="field"><span>${t('relic')}</span><select data-pk="relic">${relicOpts(p.relic, t('none'))}</select></div>
+      ${isWiki(u.n) ? numIn('lvl', l ? `Уровень (пусто — ${S().lvl} из настроек)` : `Level (empty — ${S().lvl} from settings)`, 1) : ''}
       ${numIn('odmg', l ? 'Свой +% урона (Wishes, перки)' : 'Own +% damage (Wishes, perks)', 0)}
       ${numIn('ospa', l ? 'Свой −% SPA' : 'Own −% SPA', 0)}
       ${numIn('orng', l ? 'Свой +% дальности' : 'Own +% range', 0)}
@@ -514,6 +518,8 @@ function renderModal() {
       <div class="field" style="grid-template-columns:1fr"><span>${l ? 'Заметка' : 'Note'}</span><textarea data-pk="note" rows="2" style="width:100%">${esc(p.note || '')}</textarea></div>
     </div></div>`;
   if ((u.ab || []).length) h += `<h3 style="margin:6px 0">${l ? 'Способности (справочник)' : 'Abilities (reference)'}</h3>` + u.ab.map(a => `<div class="note">${esc(a)}</div>`).join('');
+  if ((u.pas || []).length) h += `<h3 style="margin:10px 0 6px">${l ? 'Пассивки (вики игры, англ.)' : 'Passives (in-game wiki)'}</h3>` +
+    u.pas.map(pa => `<details class="note pas" ${u.pas.length <= 2 ? 'open' : ''}><summary><b>${esc(pa.t || (/GIVES/i.test(pa.x) ? (l ? 'Баф союзникам' : 'Support buff') : '—'))}</b>${pa.u ? ` <span class="hint">[UPG ${esc(pa.u)}]</span>` : ''}</summary><div style="white-space:pre-wrap;margin-top:4px">${esc(pa.x)}</div></details>`).join('');
   // данные юнита: справочник неполный (у многих нет типов урона/размещения) и отстаёт от игры — можно поправить
   const ue = state.unitEdits[u.n] || {};
   h += `<details style="margin:10px 0" ${u.custom || !(u.types || []).length ? 'open' : ''}><summary style="cursor:pointer"><b>${l ? (u.custom ? 'Данные своего юнита' : 'Поправить данные юнита') : (u.custom ? 'Custom unit data' : 'Fix unit data')}</b>
@@ -527,7 +533,7 @@ function renderModal() {
       ${u.custom ? `<button class="btn small" id="cuDel">${l ? '✕ удалить своего юнита' : '✕ delete custom unit'}</button>` : ''}
     </div></details>`;
   h += `<h3 style="margin:12px 0 4px">${l ? 'Цифры апгрейдов из игры' : 'Upgrade numbers from the game'}</h3>
-    <div class="hint" style="margin-bottom:6px">${l ? 'Строка 0 — постановка, дальше — каждый апгрейд. Вписывай, как на экране юнита в игре (на твоём уровне). «Цена шага» — сколько стоит этот апгрейд; у постановки пусто = цена из справочника. DoT: «% удара» — сколько процентов удара DoT наносит за всё действие (например, 100% за 8 с). Дебафф: враг получает +X% урона указанного типа на N секунд.' : 'Row 0 — placement, then each upgrade. Enter as shown on the unit screen in game (at your level). “Step cost” — price of this upgrade; empty for placement = reference cost. DoT “% of hit” — share of the hit dealt over the whole DoT (e.g. 100% over 8 s). Debuff: enemy takes +X% damage of that type for N seconds.'}</div>
+    <div class="hint" style="margin-bottom:6px">${l ? 'Строка 0 — постановка, дальше — каждый апгрейд. Встроенные цифры — из вики игры (урон на Lv 1, сайт пересчитывает на выбранный уровень). Если правишь — вписывай, как на экране юнита в игре (на твоём уровне): свои цифры не пересчитываются. «Цена шага» — сколько стоит этот апгрейд; у постановки пусто = цена из справочника. DoT: «% удара» — сколько процентов удара DoT наносит за всё действие (например, 100% за 8 с). Дебафф: враг получает +X% урона указанного типа на N секунд.' : 'Row 0 — placement, then each upgrade. Built-in numbers come from the in-game wiki (Lv 1 damage, scaled to the chosen level). If you edit, enter them as shown on your unit screen (at your level): your own numbers are not scaled. “Step cost” — price of this upgrade; empty for placement = reference cost. DoT “% of hit” — share of the hit dealt over the whole DoT (e.g. 100% over 8 s). Debuff: enemy takes +X% damage of that type for N seconds.'}</div>
     <div class="tbl-wrap" style="max-height:50vh"><table id="statTable"><thead><tr><th>#</th>${SF.map(f => `<th>${esc(l ? f[1] : f[2])}</th>`).join('')}<th></th></tr></thead><tbody>
     ${rows.map((row, i) => `<tr data-ri="${i}"><td class="num">${i}</td>${SF.map(([k]) => `<td>${statInput(k, row[k])}</td>`).join('')}<td><button class="btn small ghost" data-rdel="${i}" title="${esc(t('del'))}" aria-label="${esc(t('del'))}">✕</button></td></tr>`).join('')}
     </tbody></table></div>
@@ -822,6 +828,7 @@ function renderSettings() {
   <div class="card"><div class="card-header"><h2>${l ? 'Механики' : 'Mechanics'}</h2></div><div class="card-body"><div class="key-block">
     ${f('critMult', l ? 'Множитель крита' : 'Crit multiplier', l ? 'в справочниках нет; ×1,5 — догадка' : 'not listed; ×1.5 is a guess')}
     ${f('stack', l ? 'Бафы урона складываются' : 'Damage buffs combine', l ? 'в игре не подтверждено' : 'not confirmed in game', 'select', [['add', l ? 'сложением (+50% +50% = ×2)' : 'additively'], ['mul', l ? 'умножением (×1,5 × ×1,5)' : 'multiplicatively']])}
+    ${f('lvl', l ? 'Уровень юнитов' : 'Unit level', l ? 'для цифр из вики игры (там Lv 1); урон ×1,02266 за уровень' : 'for in-game wiki numbers (Lv 1); damage ×1.02266 per level')}
     ${f('lb', l ? 'Юнитов с Limit Break в команде' : 'Limit Break units in team', l ? '+3% урона за каждого' : '+3% damage each')}
     ${f('dot', l ? 'Учитывать DoT' : 'Count DoT', l ? 'поджог, кровотечение' : 'burn, bleed', 'check')}
     ${f('flying', l ? 'Цель летающая' : 'Flying target', l ? 'Ground 33,3%, Hybrid 66,6%, Hill 150%' : 'Ground 33.3%, Hybrid 66.6%, Hill 150%', 'check')}
@@ -907,8 +914,8 @@ function renderAbout() {
   const l = L(), m = D.mech || {};
   const card = (title, body) => `<div class="card"><div class="card-header"><h2>${esc(title)}</h2></div><div class="card-body">${body}</div></div>`;
   $('#aboutGrid').innerHTML = card(l ? 'Формула' : 'Formula', l
-    ? '<p>Удар = урон из игры × (1 + свои %) × (1 + трейт) × (1 + реликвия) × (1 + 3% × Limit Break) × летающие × Boss Lair × <b>(1 + бафы и дебаффы)</b>.</p><p>DPS = удар / SPA × (1 + шанс крита × (множитель − 1)) × целей + DoT.</p><p><b>DoT</b> — % финального удара за всё действие. Складывается: каждая атака вешает новый — DPS = DoT за атаку / SPA. Не складывается: один на цель — DPS = DoT / max(SPA, длительность). В «Уроне за бой» недотикавший DoT считается частично.</p><p><b>Дебафф</b> (враг получает +X%) действует долю времени = длительность / SPA (не больше 100%), на самого юнита и в «Команде» на всех подходящих.</p>'
-    : '<p>Hit = game damage × (1 + own %) × (1 + trait) × (1 + relic) × (1 + 3% × Limit Break) × flying × Boss Lair × <b>(1 + buffs and debuffs)</b>.</p><p>DPS = hit / SPA × (1 + crit chance × (mult − 1)) × targets + DoT.</p><p><b>DoT</b> — % of the final hit over the whole effect. Stacking: each attack adds a new one — DPS = DoT per attack / SPA. Not stacking: one per target — DPS = DoT / max(SPA, duration). Battle damage counts unfinished DoT partially.</p><p><b>Debuff</b> (enemy takes +X%) is active duration / SPA of the time (max 100%), on the unit itself and for everyone in Team.</p>')
+    ? '<p>Удар = урон из игры (вики: Lv 1 × 1,02266<sup>уровень−1</sup>; свои цифры — как есть) × (1 + свои %) × (1 + трейт) × (1 + реликвия) × (1 + 3% × Limit Break) × летающие × Boss Lair × <b>(1 + бафы и дебаффы)</b>.</p><p>DPS = удар / SPA × (1 + шанс крита × (множитель − 1)) × целей + DoT.</p><p><b>DoT</b> — % финального удара за всё действие. Складывается: каждая атака вешает новый — DPS = DoT за атаку / SPA. Не складывается: один на цель — DPS = DoT / max(SPA, длительность). В «Уроне за бой» недотикавший DoT считается частично.</p><p><b>Дебафф</b> (враг получает +X%) действует долю времени = длительность / SPA (не больше 100%), на самого юнита и в «Команде» на всех подходящих.</p>'
+    : '<p>Hit = game damage (wiki: Lv 1 × 1.02266<sup>level−1</sup>; your own numbers — as is) × (1 + own %) × (1 + trait) × (1 + relic) × (1 + 3% × Limit Break) × flying × Boss Lair × <b>(1 + buffs and debuffs)</b>.</p><p>DPS = hit / SPA × (1 + crit chance × (mult − 1)) × targets + DoT.</p><p><b>DoT</b> — % of the final hit over the whole effect. Stacking: each attack adds a new one — DPS = DoT per attack / SPA. Not stacking: one per target — DPS = DoT / max(SPA, duration). Battle damage counts unfinished DoT partially.</p><p><b>Debuff</b> (enemy takes +X%) is active duration / SPA of the time (max 100%), on the unit itself and for everyone in Team.</p>')
     + card(l ? 'Что известно об игре' : 'Known game mechanics', Object.entries(m).map(([k, v]) => `<div class="note"><b>${esc(k)}</b>: ${esc(v)}</div>`).join('') + `<div class="hint">${l ? 'Собрано со справочных сайтов; описания по-русски.' : 'Collected from reference sites; descriptions in Russian.'}</div>`)
     + card(l ? 'Твои данные' : 'Your data', l
       ? '<p>Всё, что ты вводишь (цифры юнитов, ★, трейты, реликвии, сравнение, команда), хранится <b>только в этом браузере</b> и отдельно от Anime Adventures.</p><p><b>⬇ Экспорт</b> — файл со всеми данными: перенести на другой компьютер (<b>⬆ Импорт</b>) или отправить, чтобы твои цифры попали на сайт для всех.</p>'
