@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACX Units</title>
+<title>ACX Units · Anime TD Hub</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="description" content="Anime Crusaders X: калькулятор юнитов — DPS, DPS на 1000 денег, сравнение с бафами, трейтами и реликвиями, команда">
 <style>
 :root {
@@ -142,18 +143,22 @@ footer { max-width: 1500px; margin: 0 auto; padding: 10px 16px 30px; color: var(
 .tins label { display: flex; flex-direction: column; font-size: 11px; color: var(--muted); }
 .tins input { width: 100%; min-width: 0; }
 #buffList { max-height: 560px; overflow: auto; }
+.uimg { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; vertical-align: middle; margin-right: 6px; background: rgba(255,255,255,.04); }
+.mimg { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; vertical-align: middle; margin-right: 10px; background: rgba(255,255,255,.04); }
+#mTitle { display: flex; align-items: center; }
 </style>
 </head>
 <body>
 <header>
   <div class="head-in">
     <div class="head-top">
-      <a class="btn small" href="../" data-ru="◀ Игры" data-en="◀ Games" title="Главное меню / main menu">◀ Игры</a>
+      <a class="btn small" href="../" data-ru="◀ Игры" data-en="◀ Games" title="Anime TD Hub — главное меню / main menu">◀ Игры</a>
       <div><h1>ACX Units</h1><div class="sub" data-ru="Anime Crusaders X — юниты, DPS, выгода и сравнение" data-en="Anime Crusaders X — units, DPS, value and comparison"></div></div>
       <div class="sp"></div>
       <span class="tag" id="ver"></span>
       <button class="btn small" id="btnExport" data-ru="⬇ Экспорт" data-en="⬇ Export"></button>
       <button class="btn small" id="btnImport" data-ru="⬆ Импорт" data-en="⬆ Import"></button>
+      <button class="btn small ghost" id="btnReset" data-ru="↺ Сбросить всё" data-en="↺ Reset all" title=""></button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
     </div>
@@ -245,6 +250,9 @@ const STORE = 'acxunits.v1';          // свои сохранения — НЕ 
 const APP = 'acx-units';              // метка файла экспорта: файл AA сюда не загрузится
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// картинка юнита (путь только из встроенных данных: img/<slug>.webp)
+const uimg = (u, cls) => u && typeof u.img === 'string' && /^img\/[a-z0-9-]+\.webp$/.test(u.img) ? `<img class="${cls}" src="${u.img}" alt="" loading="lazy" onerror="this.remove()">` : '';
 const num = M.num;
 let UNITS = [], byName = Object.create(null);   // справочник + правки игрока (unitEdits) + свои юниты (customUnits) — см. buildUnits()
 const ATYPES = ['Single', 'AoE (Circle)', 'AoE (Cone)', 'AoE (Line)', 'AoE (Full)'];
@@ -504,7 +512,7 @@ function renderUnits() {
   $('#unitTable tbody').innerHTML = rows.map(x => {
     const u = x.u, r = x.r, nd = r.nodata;
     return `<tr data-n="${esc(u.n)}"><td><button class="star ${x.mine ? 'on' : ''}" data-star="${esc(u.n)}" title="${esc(t('mine'))}" aria-label="${esc(t('mine'))}" aria-pressed="${x.mine}">★</button></td>
-      <td class="uname">${esc(u.n)}${u.custom ? ' <span class="tag">' + (L() ? 'свой' : 'custom') + '</span>' : ''}</td><td>${rarBadge(u.r)}</td><td>${esc(u.place || '—')}</td><td>${esc((u.types || []).join(', ') || '—')}</td>
+      <td class="uname">${uimg(u, 'uimg')}${esc(u.n)}${u.custom ? ' <span class="tag">' + (L() ? 'свой' : 'custom') + '</span>' : ''}</td><td>${rarBadge(u.r)}</td><td>${esc(u.place || '—')}</td><td>${esc((u.types || []).join(', ') || '—')}</td>
       <td class="num">${u.cost ? fmt(u.cost, 0) : '—'}</td><td>${nd ? `<span class="hint">${t('noNums')}</span>` : `<span class="tag ok">${r.maxUpg + 1}</span>`}</td>
       <td class="num">${nd ? '—' : short(r.dmg)}</td><td class="num">${nd ? '—' : fmt(r.spa, 2)}</td><td class="num dps">${nd ? '—' : short(r.dps)}</td>
       <td class="num">${nd ? '—' : fmt(r.dpsk, 1)}</td><td>${x.tier === '—' ? '—' : `<span class="tier t-${x.tier}">${x.tier}</span>`}</td></tr>`;
@@ -540,7 +548,7 @@ function renderHome() {
   const top = (list, key) => list.filter(x => x.r[key] > 0).sort((a, b) => b.r[key] - a.r[key]).slice(0, 15);
   const table = (title, rows, empty) => `<div class="card"><div class="card-header"><h2>${esc(title)}</h2></div><div class="card-body" style="padding:0;overflow-x:auto">
     ${rows.length ? `<table><thead><tr><th class="num">#</th><th>${t('unit')}</th><th>${t('rarity')}</th><th class="num">${t('dps')}</th><th class="num">${t('dpsk')}</th><th class="num">${t('cost')}</th></tr></thead><tbody>
-    ${rows.map((x, i) => `<tr data-n="${esc(x.u.n)}" style="cursor:pointer"><td class="num">${i + 1}</td><td class="uname" style="white-space:normal">${x.mine ? '★ ' : ''}${esc(x.u.n)}</td><td>${rarBadge(x.u.r)}</td>
+    ${rows.map((x, i) => `<tr data-n="${esc(x.u.n)}" style="cursor:pointer"><td class="num">${i + 1}</td><td class="uname" style="white-space:normal">${uimg(x.u, 'uimg')}${x.mine ? '★ ' : ''}${esc(x.u.n)}</td><td>${rarBadge(x.u.r)}</td>
       <td class="num dps">${short(x.r.dps)}</td><td class="num">${fmt(x.r.dpsk, 1)}</td><td class="num">${fmt(x.r.cost, 0)}</td></tr>`).join('')}</tbody></table>`
     : `<div class="empty">${esc(empty)}</div>`}</div></div>`;
   const noData = L() ? 'Пока ни у одного юнита нет цифр. Открой «Юниты» → юнит → впиши апгрейды.' : 'No unit has numbers yet. Open Units → a unit → enter upgrades.';
@@ -601,7 +609,7 @@ function abilSection(u, l) {
 
 function renderModal() {
   const u = modalUnit, p = prof(u.n), l = L();
-  $('#mTitle').textContent = u.n; $('#mRar').innerHTML = rarBadge(u.r);
+  $('#mTitle').innerHTML = uimg(u, 'mimg') + esc(u.n); $('#mRar').innerHTML = rarBadge(u.r);
   const r = calcUnit(u, { buffs: gBuffs() });
   const rows = rowsOf(u.n);
   const numIn = (k, label, ph) => `<div class="field"><span>${esc(label)}</span><input type="number" step="any" data-pk="${k}" value="${esc(p[k] ?? '')}" placeholder="${esc(ph)}"></div>`;
@@ -1152,6 +1160,26 @@ try { start(); } catch (err) {
   const lang = state.lang; state = sanitizeState({ lang }); start(); save();
   toast(L() ? 'Сохранение было повреждено — начато заново (копия сохранена)' : 'Saved data was corrupted — started fresh (a copy was kept)');
 }
+
+// ── «Сбросить всё»: копия в браузере (.beforeReset), потом чистые настройки и перезагрузка ──
+(function () {
+  const b = document.getElementById('btnReset'); if (!b) return;
+  b.onclick = () => {
+    const ru = (document.documentElement.lang || 'ru') === 'ru';
+    const msg = ru
+      ? 'Сбросить всё к начальному виду?\n\nУдалятся твои настройки, уровни, трейты и реликвии, свои цифры и бафы, «Сравнение» и «Команда» — только в этой игре.\nСовет: сначала нажми «⬇ Экспорт», чтобы сохранить файл.\n\n(Копия на всякий случай останется в браузере.)'
+      : 'Reset everything to defaults?\n\nYour settings, levels, traits and relics, own numbers and buffs, Compare and Team will be removed — for this game only.\nTip: press “⬇ Export” first to keep a file.\n\n(A backup copy stays in this browser.)';
+    if (!confirm(msg)) return;
+    try { clearTimeout(saveT); } catch (e) {}
+    save = function () {};   // отложенное сохранение не должно вернуть старые данные
+    try {
+      const cur = localStorage.getItem(STORE);
+      if (cur) localStorage.setItem(STORE + '.beforeReset', cur);
+      localStorage.removeItem(STORE);
+    } catch (e) {}
+    location.reload();
+  };
+})();
 </script>
 </body>
 </html>

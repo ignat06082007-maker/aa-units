@@ -94,11 +94,12 @@ def main():
     ref = load('acx.json', {'units': [], 'traits': [], 'relics': [], 'mechanics_ru': {}, 'source': []})
     names = {u['name'] for u in ref['units']}
     stats, problems = clean_stats(load('stats.json', {}), names)
+    portraits = load('portraits.json', {})   # tools/acx_portraits.py
     data = dict(
         game='Anime Crusaders X', version=datetime.date.today().isoformat(), source=ref.get('source', []),
         units=[dict(n=u['name'], r=u.get('rarity') or '', place=u.get('placement') or '', types=u.get('damage_types') or [],
                     cost=u.get('deploy_cost'), evo=u.get('evolves_from'), ab=u.get('abilities_ru') or [],
-                    flying=u.get('flying'), upd=u.get('update') or '', maxp=u.get('max_placed'), wiki=bool(u.get('wiki')),
+                    flying=u.get('flying'), upd=u.get('update') or '', maxp=u.get('max_placed'), wiki=bool(u.get('wiki')), img=portraits.get(u['name']),
                     pas=[dict(t=str(p.get('title', ''))[:80], u=p.get('upg') or 0, x=str(p.get('text', ''))[:3000],
                              a=bool(p.get('act')), cd=p.get('cd'), d=p.get('dur'),
                              f=[{k: v for k, v in dict(k=f['k'], v=f['v'], t=f['t'], w=f.get('who') or 'Все', p=1 if f.get('per') else 0,

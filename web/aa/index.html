@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AA Units</title>
+<title>AA Units · Anime TD Hub</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="description" content="Anime Adventures: все юниты, DPS, DPS на 1000 денег, сравнение с бафами, трейтами и реликвиями">
 <style>
 :root {
@@ -176,13 +177,16 @@ footer { max-width: 1500px; margin: 0 auto; padding: 10px 16px 30px; color: var(
 .set-sum { margin-top: 8px; }
 .set-f small { display: block; line-height: 1.35; }
 #buffList { max-height: 560px; overflow: auto; }
+.uimg { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; vertical-align: middle; margin-right: 6px; background: rgba(255,255,255,.04); }
+.mimg { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; vertical-align: middle; margin-right: 10px; background: rgba(255,255,255,.04); }
+#mTitle { display: flex; align-items: center; }
 </style>
 </head>
 <body>
 <header>
   <div class="head-in">
     <div class="head-top">
-      <a class="btn small" href="../" data-ru="◀ Игры" data-en="◀ Games" title="Главное меню / main menu"></a>
+      <a class="btn small" href="../" data-ru="◀ Игры" data-en="◀ Games" title="Anime TD Hub — главное меню / main menu"></a>
       <div>
         <h1>AA Units</h1>
         <div class="sub" data-ru="Anime Adventures — все юниты, DPS, выгода и сравнение" data-en="Anime Adventures — all units, DPS, value and comparison"></div>
@@ -191,6 +195,7 @@ footer { max-width: 1500px; margin: 0 auto; padding: 10px 16px 30px; color: var(
       <span class="tag" id="ver"></span>
       <button class="btn small" id="btnExport" data-ru="⬇ Экспорт" data-en="⬇ Export" title=""></button>
       <button class="btn small" id="btnImport" data-ru="⬆ Импорт" data-en="⬆ Import"></button>
+      <button class="btn small ghost" id="btnReset" data-ru="↺ Сбросить всё" data-en="↺ Reset all" title=""></button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
     </div>
@@ -333,6 +338,9 @@ const D = window.AA_DATA, M = window.AAModel;
 const STORE = 'aaunits.v1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// картинка юнита (путь только из встроенных данных: img/<slug>.webp)
+const uimg = (u, cls) => u && typeof u.img === 'string' && /^img\/[a-z0-9-]+\.webp$/.test(u.img) ? `<img class="${cls}" src="${u.img}" alt="" loading="lazy" onerror="this.remove()">` : '';
 const byName = Object.assign(Object.create(null), Object.fromEntries(D.units.map(u => [u.n, u])));
 
 // ── состояние (localStorage — только удобство; без него страница тоже работает) ──
@@ -574,7 +582,7 @@ function renderUnits() {
   $('#unitTable tbody').innerHTML = rows.map(x => {
     const u = x.u, r = x.r;
     return `<tr data-n="${esc(u.n)}"><td><button class="star ${x.mine ? 'on' : ''}" data-star="${esc(u.n)}" title="${esc(t('mine'))}">★</button></td>
-      <td class="uname">${esc(u.n)}${(u.ab || []).length ? ` <span class="tag" title="${esc(u.ab.map(a => a.n).join(', '))}">${u.ab.some(a => a.t === 'active') ? '⚡' : '✦'} ${u.ab.length}</span>` : ''}</td><td>${rarBadge(u.r)}</td>
+      <td class="uname">${uimg(u, 'uimg')}${esc(u.n)}${(u.ab || []).length ? ` <span class="tag" title="${esc(u.ab.map(a => a.n).join(', '))}">${u.ab.some(a => a.t === 'active') ? '⚡' : '✦'} ${u.ab.length}</span>` : ''}</td><td>${rarBadge(u.r)}</td>
       <td>${esc(tr(u.dt))}</td><td>${esc(tr(u.role))}</td><td class="num">${r.maxUpg}</td><td class="num">${fmt(r.cost, 0)}</td>
       <td class="num">${short(r.dmg)}</td><td class="num">${fmt(r.spa, 2)}</td><td class="num">${fmt(r.rng, 1)}</td>
       <td class="num dps">${short(r.dps)}</td><td class="num">${fmt(r.dpsk, 1)}</td>
@@ -603,7 +611,7 @@ function renderHome() {
   const top = (list, key) => list.filter(x => ok(x) && x.r[key] > 0).sort((a, b) => b.r[key] - a.r[key]).slice(0, 15);
   const table = (title, rows, empty) => `<div class="card"><div class="card-header"><h2>${esc(title)}</h2></div><div class="card-body" style="padding:0">
     ${rows.length ? `<table><thead><tr><th class="num">#</th><th>${t('unit')}</th><th>${t('rarity')}</th><th class="num">${t('dps')}</th><th class="num">${t('dpsk')}</th><th class="num">${t('cost')}</th></tr></thead><tbody>
-    ${rows.map((x, i) => `<tr data-n="${esc(x.u.n)}" style="cursor:pointer"><td class="num">${i + 1}</td><td class="uname">${x.mine ? '★ ' : ''}${esc(x.u.n)}</td><td>${rarBadge(x.u.r)}</td>
+    ${rows.map((x, i) => `<tr data-n="${esc(x.u.n)}" style="cursor:pointer"><td class="num">${i + 1}</td><td class="uname">${uimg(x.u, 'uimg')}${x.mine ? '★ ' : ''}${esc(x.u.n)}</td><td>${rarBadge(x.u.r)}</td>
       <td class="num dps">${short(x.r.dps)}</td><td class="num">${fmt(x.r.dpsk, 1)}</td><td class="num">${fmt(x.r.cost, 0)}</td></tr>`).join('')}</tbody></table>`
       : `<div class="empty">${esc(empty)}</div>`}</div></div>`;
   box.innerHTML = table(t('topDps'), top(unitRows, 'dps')) + table(t('topVal'), top(unitRows, 'dpsk'))
@@ -620,7 +628,7 @@ function openUnit(n) {
 }
 function renderModal() {
   const u = modalUnit, p = prof(u.n), s = S(), gb = gBuffs();
-  $('#mTitle').textContent = u.n;
+  $('#mTitle').innerHTML = uimg(u, 'mimg') + esc(u.n);
   $('#mRar').innerHTML = rarBadge(u.r);
   const r = M.calc(ED, u, { buffs: gb, inp: inpFor(u.n) }, s);
   const num = (k, label, ph) => `<div class="field"><span>${esc(label)}</span><input type="number" step="any" data-pk="${k}" value="${esc(p[k] ?? '')}" placeholder="${esc(ph)}"></div>`;
@@ -968,7 +976,7 @@ function renderUpg() {
   $('#uMore').style.display = rows.length > upgLimit ? '' : 'none';
   refreshScrollers();
   $('#upgTable tbody').innerHTML = rows.slice(0, upgLimit).map(x => `<tr data-n="${esc(x.u.n)}" style="cursor:pointer">
-    <td class="uname">${prof(x.u.n).mine ? '★ ' : ''}${esc(x.u.n)}</td><td>${rarBadge(x.u.r)}</td><td class="num">${x.i}</td>
+    <td class="uname">${uimg(x.u, 'uimg')}${prof(x.u.n).mine ? '★ ' : ''}${esc(x.u.n)}</td><td>${rarBadge(x.u.r)}</td><td class="num">${x.i}</td>
     <td class="num">${fmt(x.step, 0)}</td><td class="num">${fmt(x.cost, 0)}</td><td class="num">${short(x.dmg)}</td><td class="num">${fmt(x.spa, 2)}</td>
     <td class="num">${fmt(x.rng, 1)}</td><td>${esc(trAtk(x.atype))}</td><td>${esc(trEff(x.eff) || '—')}</td><td class="num dps">${short(x.dps)}</td>
     <td class="num">${fmt(x.dpsk, 1)}</td><td class="num ${x.marg > 0 ? 'gain' : ''}">${fmt(x.marg, 1)}</td></tr>`).join('');
@@ -1369,6 +1377,26 @@ catch (err) {
   refreshAll(); applyLang(); setTab('home');
   toast(state.lang === 'ru' ? 'Сохранение было повреждено — начато заново (копия сохранена)' : 'Saved data was corrupted — started fresh (a copy was kept)');
 }
+
+// ── «Сбросить всё»: копия в браузере (.beforeReset), потом чистые настройки и перезагрузка ──
+(function () {
+  const b = document.getElementById('btnReset'); if (!b) return;
+  b.onclick = () => {
+    const ru = (document.documentElement.lang || 'ru') === 'ru';
+    const msg = ru
+      ? 'Сбросить всё к начальному виду?\n\nУдалятся твои настройки, уровни, трейты и реликвии, свои цифры и бафы, «Сравнение» и «Команда» — только в этой игре.\nСовет: сначала нажми «⬇ Экспорт», чтобы сохранить файл.\n\n(Копия на всякий случай останется в браузере.)'
+      : 'Reset everything to defaults?\n\nYour settings, levels, traits and relics, own numbers and buffs, Compare and Team will be removed — for this game only.\nTip: press “⬇ Export” first to keep a file.\n\n(A backup copy stays in this browser.)';
+    if (!confirm(msg)) return;
+    try { clearTimeout(saveT); } catch (e) {}
+    save = function () {};   // отложенное сохранение не должно вернуть старые данные
+    try {
+      const cur = localStorage.getItem(STORE);
+      if (cur) localStorage.setItem(STORE + '.beforeReset', cur);
+      localStorage.removeItem(STORE);
+    } catch (e) {}
+    location.reload();
+  };
+})();
 </script>
 </body>
 </html>

@@ -33,10 +33,12 @@ FX = {n: [dict(type=f.get('type'), ability=f.get('ability'), model=f.get('model'
 
 def main():
     units = B.load()
+    pp = os.path.join(B.ROOT, 'data', 'portraits.json')   # tools/aa_portraits.py (картинки с вики)
+    PORTRAITS = json.load(open(pp, encoding='utf-8')) if os.path.exists(pp) else {}
     out_units = []
     for u in units:
         out_units.append(dict(
-            n=u['name'], r=u['rarity'], dt=u['dtype'], role=u['role'], place=u['place'], cap=u['cap'] or 0,
+            n=u['name'], img=PORTRAITS.get(u['name']), r=u['rarity'], dt=u['dtype'], role=u['role'], place=u['place'], cap=u['cap'] or 0,
             farm=u['farm'] or 0, crit=u['crit'], cdm=u['critdmg'] or 0, lim=u['limited'] == 'Да',
             el=u['elem'], pas=u['passives'], pp=u['pas_pct'], pc=u['pas_crit'], pcd=u['pas_cd'], pdot=u['pas_dot'],
             summ=u['summ'], evo=u['evo_from'],
