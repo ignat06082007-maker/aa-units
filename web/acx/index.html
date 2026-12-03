@@ -1201,7 +1201,7 @@ const acMine = n => !!prof(n).mine;
     const q = low(el.value).trim(), all = acSource();
     let list = q ? all.filter(u => low(u.n).includes(q)) : all;
     if (q) list = list.filter(u => low(u.n).startsWith(q)).concat(list.filter(u => !low(u.n).startsWith(q)));
-    items = list.slice(0, 80); cur = items.length === 1 ? 0 : -1;
+    items = list; cur = items.length === 1 ? 0 : -1;   // весь список — прокручивается, картинки грузятся по мере прокрутки
     if (!items.length) { box.innerHTML = `<div class="ac-more">${ru() ? 'Нет такого юнита' : 'No such unit'}</div>`; }
     else box.innerHTML = items.map((u, i) => `<div class="ac-it${i === cur ? ' on' : ''}" data-i="${i}">${uimg(u, 'uimg') || '<span class="uimg ac-ph"></span>'}<span class="ac-n">${acMine(u.n) ? '★ ' : ''}${esc(u.n)}</span>${u.r ? rarBadge(u.r) : ''}</div>`).join('')
       + (list.length > items.length ? `<div class="ac-more">${ru() ? `ещё ${list.length - items.length} — уточни поиск` : `${list.length - items.length} more — type to narrow`}</div>` : '');
