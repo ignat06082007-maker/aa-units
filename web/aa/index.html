@@ -169,6 +169,13 @@ footer { max-width: 1500px; margin: 0 auto; padding: 10px 16px 30px; color: var(
   #cmpTable input.uin, #teamTable input.uin { width: 140px !important; }
   .uname { white-space: normal; min-width: 120px; }
 }
+.set-intro, .set-wide { grid-column: 1 / -1; }
+.set-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #001018; font-size: 13px; margin-right: 8px; }
+.set-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.set-steps { margin: 4px 0 8px 18px; padding: 0; line-height: 1.6; }
+.set-sum { margin-top: 8px; }
+.set-f small { display: block; line-height: 1.35; }
+#buffList { max-height: 560px; overflow: auto; }
 </style>
 </head>
 <body>
@@ -1114,48 +1121,76 @@ function renderSettings() {
     : type === 'check' ? `<input type="checkbox" data-s="${k}" ${s[k] ? 'checked' : ''}>`
     : `<input type="number" step="any" data-s="${k}" value="${esc(s[k])}">`}</div>`;
   const gb = gBuffs();
+  const f2 = (k, label, hint, type, opts) => f(k, label, hint, type, opts).replace('<div class="field">', '<div class="field set-f">');
+  const head = (n0, title, sub) => `<div class="card-header"><h2><span class="set-n">${n0}</span>${esc(title)}</h2>${sub ? `<div class="set-sub">${esc(sub)}</div>` : ''}</div>`;
+  const lvlTxt = s.lvl === 'custom' ? (L ? `свой ×${fmt(Number(s.lvlCustom) || 1, 2)}` : `custom ×${fmt(Number(s.lvlCustom) || 1, 2)}`) : esc(s.lvl);
+  const summary = L
+    ? `Сейчас: уровень <b>${lvlTxt}</b> · Limit Break <b>${esc(s.lb)}</b> · DoT <b>${s.dot ? 'да' : 'нет'}</b> · бой <b>${esc(s.time)}</b> с · постоянных бафов <b>${gb.length}</b>`
+    : `Now: level <b>${lvlTxt}</b> · Limit Break <b>${esc(s.lb)}</b> · DoT <b>${s.dot ? 'on' : 'off'}</b> · battle <b>${esc(s.time)}</b> s · always-on buffs <b>${gb.length}</b>`;
+  const numbered = (html, n0) => html.replace('<h2>', `<h2><span class="set-n">${n0}</span>`);
   $('#settingsGrid').innerHTML = `
-    <div class="card"><div class="card-header"><h2>${L ? 'Общие' : 'General'}</h2></div><div class="card-body key-block" style="margin:12px">
-      <div class="field"><span>${L ? 'Уровень юнитов' : 'Unit level'}<small>${L ? 'любой 1–110: 100 ур. = ×9,204, 110 = ещё +19%, между ними — плавный рост' : 'any 1–110: lv100 = ×9.204, lv110 = +19% more, smooth in between'}</small></span>
+    <div class="card set-intro"><div class="card-body">
+      <h2 style="margin:0 0 6px">${L ? 'Как пользоваться настройками' : 'How to use Settings'}</h2>
+      <ol class="set-steps">${L
+        ? '<li><b>Мои юниты</b> — поставь уровень своих юнитов (1–110). Это главное: от него зависит весь урон.</li><li><b>Условия боя</b> — DoT, сопротивление врага, длина боя. Обычно можно оставить как есть.</li><li><b>Бафы, реликвии, трейты</b> — по желанию: отметь постоянные бафы и поправь цифры, если в игре они другие.</li>'
+        : '<li><b>My units</b> — set your units’ level (1–110). This matters most: all damage depends on it.</li><li><b>Battle</b> — DoT, enemy resistance, battle length. Usually leave as is.</li><li><b>Buffs, relics, traits</b> — optional: tick always-on buffs and fix numbers if the game differs.</li>'}</ol>
+      <div class="hint">${L ? 'Всё пересчитывается сразу и сохраняется только в этом браузере. Ошибся — нажми «Сбросить» в блоке.' : 'Everything recalculates instantly and is saved in this browser only. Use a block’s reset button to undo.'}</div>
+      <div class="note set-sum">${summary}</div>
+    </div></div>
+
+    <div class="card">${head(1, L ? 'Мои юниты' : 'My units', L ? 'влияет на урон всех юнитов' : 'affects every unit’s damage')}<div class="card-body key-block" style="margin:12px">
+      <div class="field set-f"><span>${L ? 'Уровень юнитов' : 'Unit level'}<small>${L ? 'Любой 1–110: Lv 100 = ×9,204, Lv 110 — ещё +19%. «Свой множитель» — если знаешь точное число.' : 'Any 1–110: Lv 100 = ×9.204, Lv 110 is +19% more. “Custom multiplier” if you know the exact number.'}</small></span>
         <select data-lvlmode="1"><option value="lvl" ${s.lvl !== 'custom' ? 'selected' : ''}>${L ? 'Уровень' : 'Level'}</option><option value="custom" ${s.lvl === 'custom' ? 'selected' : ''}>${L ? 'Свой множитель' : 'Custom multiplier'}</option></select></div>
-      ${s.lvl === 'custom' ? f('lvlCustom', L ? 'Свой множитель урона от уровня' : 'Custom level multiplier', '')
-        : `<div class="field"><span>${L ? '→ уровень (1–110)' : '→ level (1–110)'}<small>${L ? 'множитель' : 'multiplier'} ×${fmt(M.lvlMul(s.lvl, D), 3)}</small></span><input type="number" min="1" max="110" step="1" list="lvlList" data-s="lvl" value="${esc(s.lvl)}"></div>`}
-      ${f('lb', L ? 'Юнитов с Limit Break в отряде' : 'Limit Break units in team', L ? '+5% урона всем за каждого, до 6' : '+5% dmg to all per unit, up to 6')}
-      ${f('gDmg', L ? 'Общий бонус урона, %' : 'Global damage, %', '')}
-      ${f('gSpa', L ? 'Общее снижение SPA, %' : 'Global SPA reduction, %', '')}
-      ${f('gCrit', L ? 'Общий бонус крит-шанса, %' : 'Global crit chance, %', '')}
-      ${f('gRng', L ? 'Общий бонус радиуса, %' : 'Global range, %', '')}
-      ${f('critDef', L ? 'Множитель крита по умолчанию' : 'Default crit multiplier', L ? 'вики: ×1,5' : 'wiki: ×1.5')}
-      ${f('dot', L ? 'Учитывать DoT' : 'Count DoT', L ? 'кровотечение, горение, яд' : 'bleed, burn, poison', 'check')}
-      ${f('sit', L ? 'Ситуативные бонусы реликвий' : 'Situational relic bonuses', L ? 'рейды, локации' : 'raids, locations', 'check')}
+      ${s.lvl === 'custom' ? f2('lvlCustom', L ? 'Свой множитель урона от уровня' : 'Custom level multiplier', '')
+        : `<div class="field set-f"><span>${L ? '→ уровень (1–110)' : '→ level (1–110)'}<small>${L ? 'множитель' : 'multiplier'} ×${fmt(M.lvlMul(s.lvl, D), 3)}</small></span><input type="number" min="1" max="110" step="1" list="lvlList" data-s="lvl" value="${esc(s.lvl)}"></div>`}
+      ${f2('lb', L ? 'Юнитов с Limit Break в отряде' : 'Limit Break units in team', L ? 'Каждый даёт всем +5% урона, максимум 6.' : 'Each gives everyone +5% damage, up to 6.')}
+      <button class="btn small" id="resetBattle" style="margin-top:8px">${L ? '↺ Сбросить блоки 1–3' : '↺ Reset blocks 1–3'}</button>
     </div></div>
-    <div class="card"><div class="card-header"><h2>${L ? 'Бой' : 'Battle'}</h2></div><div class="card-body key-block" style="margin:12px">
-      ${f('time', L ? 'Время боя, с' : 'Battle time, s', L ? 'для «Урона за бой»' : 'for “Battle damage”')}
-      ${f('tick', L ? 'Интервал тика DoT, с' : 'DoT tick interval, s', L ? 'вики не указывает — 1' : 'not on wiki — 1')}
-      ${f('kps', L ? 'Врагов убивается в секунду' : 'Kills per second', L ? 'призывы «за убийства»' : 'summons “per kill”')}
-      ${f('walk', L ? 'Путь призыва до врага, с' : 'Summon walk time, s', '')}
-      ${f('pwrp', L ? '1 PWR реликвии = +% урона' : '1 relic PWR = +% dmg', '')}
-      ${f('resP', L ? 'Сопротивление врага: физ.' : 'Enemy resistance: phys', L ? 'урон × 100/(100+сопр.−PEN)' : 'dmg × 100/(100+res−PEN)')}
-      ${f('resM', L ? 'Сопротивление врага: маг.' : 'Enemy resistance: magic', '')}
-      <div class="hint" style="margin-top:8px">${L ? 'Целей под ударом (AoE):' : 'Targets per attack (AoE):'}</div>
-      ${D.atypes.map(a => `<div class="field"><span>${esc(trAtk(a))}</span><input type="number" step="any" min="0" data-tg="${esc(a)}" value="${esc((s.targets || {})[a] ?? 1)}"></div>`).join('')}
+
+    <div class="card">${head(2, L ? 'Условия боя' : 'Battle', L ? 'против кого и как долго' : 'enemy and duration')}<div class="card-body key-block" style="margin:12px">
+      ${f2('dot', L ? 'Учитывать DoT' : 'Count DoT', L ? 'Кровотечение, горение, яд. Сними, чтобы видеть только прямой урон.' : 'Bleed, burn, poison. Untick for direct damage only.', 'check')}
+      ${f2('sit', L ? 'Ситуативные бонусы реликвий' : 'Situational relic bonuses', L ? 'Бонусы реликвий, которые работают только в рейдах или на некоторых картах.' : 'Relic bonuses that work only in raids or some maps.', 'check')}
+      ${f2('time', L ? 'Длина боя, с' : 'Battle length, s', L ? 'Для столбца «урон за бой».' : 'For the “battle damage” column.')}
+      ${f2('resP', L ? 'Сопротивление врага: физ.' : 'Enemy resistance: phys', L ? 'Урон × 100 / (100 + сопр. − PEN). 0 — обычный враг.' : 'Damage × 100 / (100 + res − PEN). 0 = normal enemy.')}
+      ${f2('resM', L ? 'Сопротивление врага: маг.' : 'Enemy resistance: magic', '')}
     </div></div>
-    <div class="card"><div class="card-header"><h2>${L ? 'Постоянные бафы' : 'Always-on buffs'}</h2></div><div class="card-body">
-      <div class="hint">${L ? 'Это бафы, которые у тебя «всегда стоят» на карте — как «Активен = Да» в Excel. Отмеченные бафы прибавляются к DPS во вкладке «Юниты» и в карточках. В «Сравнении» они действуют, только если там включена галочка «+ бафы из «Настроек»». На «Команду» не влияют — там бафают бафферы самой команды.' : 'Buffs you “always have” on the map — like “Active = Yes” in Excel. Checked buffs are added to DPS on the Units tab and unit cards. In Compare they apply only with “+ buffs from Settings”. They do not affect Team — there buffers of the team itself apply.'}</div>
-      ${ED.buffs.map(b => `<div class="field" style="grid-template-columns:24px 1fr 76px ${isCustomBuff(b.n) ? '30px' : ''}"><input type="checkbox" data-gb="${esc(b.n)}" ${gb.includes(b.n) ? 'checked' : ''}>
+
+    <div class="card">${head(3, L ? 'Общие бонусы' : 'Global bonuses', L ? 'если у тебя есть постоянные усиления сверх бафов' : 'extra permanent boosts on top of buffs')}<div class="card-body key-block" style="margin:12px">
+      <div class="hint">${L ? 'Действуют на всех юнитов сразу. Обычно 0.' : 'Apply to every unit. Usually 0.'}</div>
+      ${f2('gDmg', L ? 'Урон, %' : 'Damage, %', '')}
+      ${f2('gSpa', L ? 'Снижение SPA, %' : 'SPA reduction, %', L ? 'больше — атакует чаще' : 'higher = attacks more often')}
+      ${f2('gCrit', L ? 'Крит-шанс, %' : 'Crit chance, %', '')}
+      ${f2('gRng', L ? 'Радиус, %' : 'Range, %', '')}
+    </div></div>
+
+    <div class="card set-wide">${head(4, L ? 'Постоянные бафы' : 'Always-on buffs', L ? `включено: ${gb.length}` : `enabled: ${gb.length}`)}<div class="card-body">
+      <div class="hint">${L ? 'Поставь галочку у бафа, который у тебя «всегда стоит» на карте, — он прибавится ко <b>всем</b> юнитам на вкладке «Юниты» и в карточках. В «Сравнении» — если там включено «+ бафы из «Настроек»». На «Команду» не влияют: там бафают бафферы самой команды. Число справа — сила бафа, её можно поправить.' : 'Tick a buff you always have — it is added to <b>all</b> units on Units and in cards; in Compare with “+ buffs from Settings”. Team uses its own buffers. The number is the buff strength (editable).'}</div>
+      <input id="buffFilter" placeholder="${L ? 'Поиск бафа: имя или «урон», «SPA»…' : 'Search: name or kind…'}" style="width:100%;margin:8px 0">
+      <div id="buffList">${ED.buffs.map(b => `<div class="field brow" data-bname="${esc((bn(b.n) + ' ' + tr(b.kind) + ' ' + b.kind).toLowerCase())}" style="grid-template-columns:24px 1fr 76px ${isCustomBuff(b.n) ? '30px' : ''}"><input type="checkbox" data-gb="${esc(b.n)}" ${gb.includes(b.n) ? 'checked' : ''}>
         <span>${esc(bn(b.n))} <span class="tag">${esc(tr(b.kind))} · ${esc(tr(b.who))}</span>${(state.edits.buffs || {})[b.n] ? ' <span class="tag">✎</span>' : ''}<small>${esc(bnote(b))}</small></span>
-        <input type="number" step="any" data-bv="${esc(b.n)}" value="${esc(b.v)}" title="%">${isCustomBuff(b.n) ? `<button class="btn small ghost" data-delbuff="${esc(b.n)}">✕</button>` : ''}</div>`).join('')}
-      <div class="key-block" style="margin-top:12px"><b>${L ? '+ Свой баф' : '+ Custom buff'}</b>
+        <input type="number" step="any" data-bv="${esc(b.n)}" value="${esc(b.v)}" title="%">${isCustomBuff(b.n) ? `<button class="btn small ghost" data-delbuff="${esc(b.n)}">✕</button>` : ''}</div>`).join('')}</div>
+      <details class="key-block" style="margin-top:12px"><summary><b>${L ? '+ Свой баф' : '+ Custom buff'}</b> <span class="hint">${L ? '— если нужного нет в списке' : '— if it is not in the list'}</span></summary>
         <div class="field"><span>${L ? 'Название' : 'Name'}</span><input id="nbName" placeholder="${L ? 'например: Мой баффер' : 'e.g. My buffer'}"></div>
         <div class="field"><span>${L ? 'Что даёт' : 'Gives'}</span><select id="nbKind">${['Урон', 'SPA', 'Радиус', 'Крит', 'Скидка', 'DoT', 'Призыв'].map(k => `<option value="${k}">${esc(tr(k))}</option>`).join('')}</select></div>
         <div class="field"><span>${L ? 'Значение, %' : 'Value, %'}</span><input id="nbVal" type="number" step="any" value="10"></div>
         <div class="field"><span>${L ? 'На кого' : 'Applies to'}</span><select id="nbWho">${['Все', 'Физ', 'Маг', ...D.dotKinds].map(k => `<option value="${k}">${esc(tr(k))}</option>`).join('')}</select></div>
         <button class="btn" id="nbAdd">${L ? 'Добавить баф' : 'Add buff'}</button>
-        <div class="hint">${L ? 'Для DoT в «На кого» выбери вид DoT. Свой баф появится и в «Сравнении».' : 'For DoT choose the DoT kind in “Applies to”. The buff also appears in Compare.'}</div></div>
-      <button class="btn" id="resetSettings" style="margin-top:10px">${L ? 'Сбросить настройки' : 'Reset settings'}</button>
+        <div class="hint">${L ? 'Для DoT в «На кого» выбери вид DoT. Свой баф появится и в «Сравнении».' : 'For DoT choose the DoT kind in “Applies to”. The buff also appears in Compare.'}</div></details>
     </div></div>
-    ${relicEditor(L)}
-    ${traitEditor(L)}`;
+    ${numbered(relicEditor(L), 5)}
+    ${numbered(traitEditor(L), 6)}
+
+    <div class="card">${head(7, L ? 'Тонкая настройка' : 'Advanced', L ? 'можно не трогать' : 'safe to skip')}<div class="card-body">
+      <details><summary class="hint">${L ? 'Показать: крит, тики DoT, призывы, PWR, цели AoE' : 'Show: crit, DoT ticks, summons, PWR, AoE targets'}</summary><div class="key-block" style="margin-top:8px">
+      ${f2('critDef', L ? 'Множитель крита по умолчанию' : 'Default crit multiplier', L ? 'Во сколько раз крит сильнее удара (вики: ×1,5).' : 'How much a crit multiplies the hit (wiki: ×1.5).')}
+      ${f2('tick', L ? 'Интервал тика DoT, с' : 'DoT tick interval, s', L ? 'В вики не указан — 1.' : 'Not on the wiki — 1.')}
+      ${f2('kps', L ? 'Врагов убивается в секунду' : 'Kills per second', L ? 'Для призывов «за убийства».' : 'For “per kill” summons.')}
+      ${f2('walk', L ? 'Путь призыва до врага, с' : 'Summon walk time, s', '')}
+      ${f2('pwrp', L ? '1 PWR реликвии = +% урона' : '1 relic PWR = +% dmg', '')}
+      <div class="hint" style="margin-top:8px">${L ? 'Сколько врагов попадает под одну атаку по площади.' : 'Enemies hit per area attack.'}</div>
+      ${D.atypes.map(a => `<div class="field"><span>${esc(trAtk(a))}</span><input type="number" step="any" min="0" data-tg="${esc(a)}" value="${esc((s.targets || {})[a] ?? 1)}"></div>`).join('')}
+      <button class="btn small" id="resetSettings" style="margin-top:10px">${L ? '↺ Сбросить все настройки' : '↺ Reset all settings'}</button></div></details>
+    </div></div>`;
 }
 
 // ── редактор реликвий и трейтов (как листы «Реликвии» и «Трейты» в Excel) ──
@@ -1205,6 +1240,7 @@ function setRelicField(k, v) {
 }
 $('#settingsGrid').addEventListener('input', e => {
   const el = e.target;
+  if (el.id === 'buffFilter') { const q = el.value.trim().toLowerCase(); document.querySelectorAll('#buffList .brow').forEach(r => { r.style.display = !q || r.dataset.bname.includes(q) ? '' : 'none'; }); return; }
   if (el.dataset.s) {
     const k = el.dataset.s;
     state.settings[k] = el.type === 'checkbox' ? el.checked : el.tagName === 'SELECT' ? el.value : (el.value === '' ? M.DEFAULT_SETTINGS[k] : Number(el.value));
@@ -1245,6 +1281,7 @@ $('#settingsGrid').addEventListener('input', e => {
 $('#settingsGrid').addEventListener('click', e => {
   const id = e.target.id, L = state.lang === 'ru';
   if (id === 'resetSettings') { state.settings = {}; state.edits.buffs = {}; }
+  else if (id === 'resetBattle') { for (const k of ['lvl', 'lvlCustom', 'lvlLast', 'lb', 'dot', 'sit', 'time', 'resP', 'resM', 'gDmg', 'gSpa', 'gCrit', 'gRng']) delete state.settings[k]; }
   else if (id === 'nbAdd') {
     const name = $('#nbName').value.trim();
     if (!name || ED.buffs.some(x => x.n === name)) { toast(L ? 'Нужно новое название' : 'Need a new name'); return; }

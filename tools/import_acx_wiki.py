@@ -36,6 +36,7 @@ def blocks(text):
             m = re.search(r'\[?\s*UPG\s*(\d+)(?:\s*-\s*(\d+))?', l, re.I)
             title = re.sub(r'\[?\s*UPG.*$', '', l, flags=re.I).replace('SUPPORT BUFF', '').strip(' |[]') if is_title else ''
             title = re.sub(r'\s*[\(\[{]?\s*supp\w*.*$', '', title, flags=re.I).strip(' |[](){}')
+            if re.match(r'(always on|unlocks|how to|gives)', title, re.I): title = ''
             if len(re.sub(r'[^A-Za-z]', '', title)) < 4 or re.search(r"[^\w\s'’.,!?&:-]", title): title = ''
             cur = dict(title=title, upg=int(m.group(1)) if m else 0, upg_to=int(m.group(2)) if m and m.group(2) else None, lines=[])
             out.append(cur)
@@ -86,6 +87,44 @@ def dots(b):
     return dict(name=m.group(1), dur=float(m.group(2)), pct=float(m.group(3)), stack='cannot stack' not in t[m.start():m.end() + 80].lower())
 
 
+EFF = re.compile(r'([+-]\s*\d+(?:\.\d+)?)\s*%\s*(DoT Damage|Burn Damage|Bleed Damage|Crit(?:ical)? Chance|Crit(?:ical)? Damage|Damage|SPA|Spa|Range|Attack Speed)', re.I)
+
+
+def act_info(b):
+    """Активка: «Upon activation» / «Cooldown»; длительность — первое «for N seconds», перезарядка — «(N Second … Cooldown)»."""
+    t = ' '.join(b['lines'])
+    act = bool(re.search(r'upon activation|activat|cooldown', t, re.I))
+    cd = re.search(r'\(\s*(\d+(?:\.\d+)?)\s*second[^)]*cooldown', t, re.I)
+    dur = re.search(r'(?:for|lasts?)\s*(\d+(?:\.\d+)?)\s*seconds?', t, re.I)
+    return act, float(cd.group(1)) if cd else None, float(dur.group(1)) if dur else None
+
+
+def effects(b):
+    """Эффекты пассивки вне блока GIVES: «+X% Damage/SPA/Range/Crit/DoT». t — кому (self/team), per — «за каждый …»."""
+    out, on = [], False
+    for l in b['lines']:
+        u = l.upper()
+        if u.startswith('GIVES'): on = True; continue
+        if u.startswith('HOW TO'): on = False; continue
+        if on or l.startswith(('“', '"', '‘')) or u.startswith('UNLOCKS'): continue
+        lo = l.lower()
+        for m in EFF.finditer(l):
+            raw = m.group(1).replace(' ', ''); v = float(raw)
+            digits = raw.lstrip('+-')
+            if digits.startswith('4') and len(digits) >= 3 and 0 < float(digits[1:]) <= 100 and abs(v) >= 400: v = (1 if v > 0 else -1) * float(digits[1:])
+            what = m.group(2).lower()
+            kind = next((k for rx, k in KIND if re.search(rx, what)), None)
+            if not kind or abs(v) > 1000 or v == 0: continue
+            if kind == 'SPA': v = -v                       # «-20% SPA» → быстрее на 20
+            pre = lo[:m.start()]
+            enemy = bool(re.search(r'enem\w+[^.]*\b(take|receive)', lo))
+            team = enemy or bool(re.search(r'\ball(?:ies|y)\b|all units|units? in (?:his|her|its|this unit.s|the)?\s*range|other units', lo))
+            out.append(dict(k=kind, v=round(v, 3), t='team' if team else 'self', who=who_of(l), deb=enemy,
+                            per=bool(re.search(r'for (?:every|each)|per |each (?:stack|enemy|wave|hit)', lo)),
+                            s=l[:140]))
+    return out
+
+
 def main():
     raw = json.load(open(os.path.join(SRC, 'wiki_raw.json'), encoding='utf-8'))
     ref = json.load(open(os.path.join(SRC, 'acx.json'), encoding='utf-8'))
@@ -122,7 +161,12 @@ def main():
         if w.get('max_placed'): u['max_placed'] = w['max_placed']
         u['wiki'] = True
         bl = blocks(w.get('passives_text') or '')
-        u['passives_en'] = [dict(title=b['title'], upg=b['upg'], text='\n'.join(b['lines'])) for b in bl if b['lines']]
+        u['passives_en'] = []
+        for b in bl:
+            if not b['lines']: continue
+            act, cd, dur = act_info(b)
+            b['pe'] = dict(title=b['title'], upg=b['upg'], text='\n'.join(b['lines']), act=act, cd=cd, dur=dur, fx=effects(b))
+            u['passives_en'].append(b['pe'])
         # цифры апгрейдов
         ups = w['upgrades']
         if ups and sum(1 for r in ups if r.get('spa')) < 0.6 * len(ups): ups = []   # у саппорта таблицы нет — OCR читал пассивки
@@ -151,12 +195,16 @@ def main():
                 durEn = f" for {g['dur']:g} s" if g['dur'] else ''
                 upg = f", с апгрейда {b['upg']}" if b['upg'] else ''
                 whoRu = 'всем' if g['who'] == 'Все' else f"{g['who']}-союзникам"
-                auto_buffs.append(dict(
+                ab = dict(
                     n=f"{name} — {title}" + ('' if g['kind'] == 'Урон' else f" ({g['kind']})"),
                     nEn=f"{name} — {title}" + ('' if g['kind'] == 'Урон' else f" ({'Range' if g['kind'] == 'Радиус' else 'Crit' if g['kind'] == 'Крит' else 'Crit dmg' if g['kind'] == 'КритУрон' else g['kind']})"),
                     kind=g['kind'], v=g['v'], who=g['who'], **{'from': name},
                     note=f"Вики игры: {'+' if g['kind'] != 'SPA' else '−'}{g['v']:g}% {KIND_RU[g['kind']]} {whoRu}{dur}{upg}" + (' (случайному союзнику)' if g['random'] else ''),
-                    noteEn=f"In-game wiki: {g['raw']}", auto=True))
+                    noteEn=f"In-game wiki: {g['raw']}", auto=True)
+                auto_buffs.append(ab)
+                if b.get('pe') is not None:   # баф союзникам — тоже эффект пассивки (переключатель в карточке)
+                    b['pe']['fx'].insert(0, dict(k=g['kind'], v=g['v'], t='team', who=g['who'], deb=False, per=False, s=g['raw'][:140], g=ab))
+                    b['pe']['fx'] = [f for f in b['pe']['fx'] if f.get('g') or not (f['t'] == 'team' and f['k'] == g['kind'] and f['v'] == g['v'])]
     # эволюции: «Имя (Форма)» ← «Имя», если базовая форма есть в вики
     for n in wiki_names:
         m = re.fullmatch(r'(.+?) \((.+)\)', n)
@@ -166,17 +214,21 @@ def main():
     REPLACED = {'Kaido x Luffy', 'Sun God VS Dragon', 'Gol D. (Pirate King) — аура', 'Goko (God) — урон', 'Goko (God) — крит-урон',
                 'Albaddy (Blossom) — Magic', 'Albaddy (Blossom) — Blossom', 'Albaddy (Thunder) — Electrified'}
     manual = [b for b in ref['buffs'] if not b.get('auto') and b['n'] not in REPLACED]
-    seen = {(b.get('from'), b['kind'], float(b['v'])) for b in manual}
+    seen = {(b.get('from'), b['kind'], float(b['v'])): b['n'] for b in manual}
     names = {b['n'] for b in manual}
     added = []
     for b in auto_buffs:
         key = (b['from'], b['kind'], float(b['v']))
-        if key in seen: continue
-        seen.add(key)
+        if key in seen: b['n'] = seen[key]; continue    # уже есть — эффект ссылается на него
+        seen[key] = None
         base = b['n']; k = 2
         while b['n'] in names: b['n'] = f'{base} #{k}'; b['nEn'] = f"{b['nEn']} #{k}"; k += 1
-        names.add(b['n']); added.append(b)
+        names.add(b['n']); added.append(b); seen[key] = b['n']
     ref['buffs'] = manual + added
+    for u in ref['units']:                            # ссылка эффекта на баф → имя бафа
+        for pe in u.get('passives_en') or []:
+            for f in pe.get('fx') or []:
+                if isinstance(f.get('g'), dict): f['g'] = f['g']['n']
     # юниты справочника, которых нет в вики
     missing = [u['name'] for u in ref['units'] if u['name'] not in wiki_names]
     ref.setdefault('source', [])

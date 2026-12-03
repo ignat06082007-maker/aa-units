@@ -69,7 +69,8 @@
             dot_stack — складываются ли DoT от разных атак (по умолчанию да); deb_* — дебафф цели: +deb_pct% урона
             для типа deb_for на deb_dur с (время действия = длительность / SPA, не больше 100%).
      opt: { upg (null = последний), buffs: [имена или {n,m}], trait: объект трейта, relic: объект реликвии,
-            own: {dmg, spa, rng, crit, critdmg} — свои % (Wishes, перки), passive: true }  */
+            own: {dmg, spa, rng, crit, critdmg} — свои % (Wishes, перки), passive: true,
+            self: [{kind, v}] — включённые пассивки/активки самого юнита (v уже с учётом стаков и доли времени) }  */
   function calc(D, u, rows, opt, S) {
     S = Object.assign({}, DEFAULT_SETTINGS, S || {});
     opt = opt || {};
@@ -94,12 +95,15 @@
     const by = D._buffBy || {};
     const sameSrc = (B || []).some(x => x && ((x.dyn && x.from === u.n) || (by[typeof x === 'string' ? x : x.n] || {}).deb && (by[typeof x === 'string' ? x : x.n] || {}).from === u.n));
     if (ownDeb && !sameSrc) bdList.push(ownDeb);
+    // свои пассивки/активки юнита (включены в карточке): {kind, v} — v уже × стаки × доля времени
+    const selfOf = k => (Array.isArray(opt.self) ? opt.self : []).filter(e => e && e.kind === k).map(e => num(e.v));
+    bdList.push(...selfOf('Урон'));
     const bd = combine(bdList, S.stack);
-    const bs = combine(buffList(D, B, 'SPA'), 'add');
-    const br = combine(buffList(D, B, 'Радиус'), 'add');
-    const bc = combine(buffList(D, B, 'Крит'), 'add');
-    const bcd = combine(buffList(D, B, 'КритУрон'), 'add');
-    const bdot = combine(buffList(D, B, 'DoT'), 'add');
+    const bs = combine(buffList(D, B, 'SPA').concat(selfOf('SPA')), 'add');
+    const br = combine(buffList(D, B, 'Радиус').concat(selfOf('Радиус')), 'add');
+    const bc = combine(buffList(D, B, 'Крит').concat(selfOf('Крит')), 'add');
+    const bcd = combine(buffList(D, B, 'КритУрон').concat(selfOf('КритУрон')), 'add');
+    const bdot = combine(buffList(D, B, 'DoT').concat(selfOf('DoT')), 'add');
 
     const lbm = 1 + 0.03 * Math.max(0, Math.min(7, num(S.lb)));
     const fly = !S.flying ? 1 : u.place === 'Hybrid' ? (S.hybridHill ? 1 : 2 / 3) : (FLY[u.place] ?? 1);

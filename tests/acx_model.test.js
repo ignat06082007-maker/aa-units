@@ -121,5 +121,11 @@ n++; { const a = M.calc(D, phys, rows, {}, {}).dps, b = M.calc(D, phys, rows, { 
 n++; { const a = M.calc(D, phys, rows, {}, { lvl: 100 }).dps, b = M.calc(D, phys, rows, {}, {}).dps; if (a !== b) { fail++; console.log('✗ свои цифры игрока не должны пересчитываться на уровень'); } }
 n++; { const a = M.calc(D, phys, rows, { wiki: true, lvl: 50 }, { lvl: 100 }).dps, b = M.calc(D, phys, rows, { wiki: true }, { lvl: 50 }).dps; if (Math.abs(a - b) > 1e-9) { fail++; console.log('✗ уровень юнита не важнее общего'); } }
 n++; { const a = M.calc(D, phys, rows, { wiki: true, lvl: 'abc' }, { lvl: -5 }).dps, b = M.calc(D, phys, rows, {}, {}).dps; if (Math.abs(a - b) > 1e-9) { fail++; console.log('✗ мусорный уровень должен давать Lv 1'); } }
+
+// свои пассивки/активки юнита (opt.self)
+n++; { const a = M.calc(D, phys, rows, {}, {}).dps, b = M.calc(D, phys, rows, { self: [{ kind: 'Урон', v: 25 }] }, {}).dps; if (Math.abs(b / a - 1.25) > 1e-9) { fail++; console.log('✗ свой +25% урона', a, b); } }
+n++; { const a = M.calc(D, phys, rows, {}, {}).dps, b = M.calc(D, phys, rows, { self: [{ kind: 'SPA', v: 50 }] }, {}).dps; if (!(b > a * 1.9)) { fail++; console.log('✗ свой −50% SPA должен почти удваивать DPS', a, b); } }
+n++; { const a = M.calc(D, phys, rows, { self: [{ kind: 'Урон', v: 25 }], buffs: [] }, { stack: 'add' }).dps, b = M.calc(D, phys, rows, { self: [{ kind: 'Урон', v: 25 }, { kind: 'Урон', v: 25 }] }, {}).dps; if (!(b > a)) { fail++; console.log('✗ два своих бафа складываются'); } }
+n++; { const a = M.calc(D, phys, rows, { self: [null, 5, { kind: 'Чушь', v: 99 }, { kind: 'Урон', v: 'abc' }] }, {}).dps, b = M.calc(D, phys, rows, {}, {}).dps; if (Math.abs(a - b) > 1e-9) { fail++; console.log('✗ мусор в self не должен менять DPS'); } }
 console.log(`ACX модель: ${n - fail}/${n} тестов прошло`);
 process.exit(fail ? 1 : 0);

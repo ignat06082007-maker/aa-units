@@ -121,6 +121,27 @@ footer { max-width: 1500px; margin: 0 auto; padding: 10px 16px 30px; color: var(
   .uname { white-space: normal; min-width: 120px; }
   #cmpTable input.uin, #teamTable input.uin { width: 140px !important; }
 }
+.fxrow { display: grid; grid-template-columns: 22px minmax(84px, 1fr) 64px 14px 82px minmax(70px, 1fr) 62px 78px 62px auto; gap: 4px; align-items: center; padding: 4px 0; border-top: 1px dashed var(--border); }
+.fxrow.on { background: rgba(52, 211, 153, .06); }
+.fxrow input[type=number], .fxrow select { width: 100%; min-width: 0; }
+.fxrow .mini { display: flex; align-items: center; gap: 2px; font-size: 12px; }
+.fxrow .mini input { width: 60px; }
+.fxrow .fxsrc { grid-column: 1 / -1; font-size: 11px; color: var(--muted); }
+@media (max-width: 640px) { .fxrow { grid-template-columns: 22px 1fr 60px 14px; } .fxrow > select[data-ab=t], .fxrow > select[data-ab=who], .fxrow .mini, .fxrow .fxeff { grid-column: span 2; } }
+.set-intro, .set-wide { grid-column: 1 / -1; }
+.set-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #1a0800; font-size: 13px; margin-right: 8px; }
+.set-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.set-steps { margin: 4px 0 8px 18px; padding: 0; line-height: 1.6; }
+.set-steps.small { font-size: 13px; color: var(--muted); }
+.set-sum { margin-top: 8px; }
+.set-f small { display: block; line-height: 1.35; }
+.tlist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.trow { border-top: 1px dashed var(--border); padding-top: 6px; }
+.trow .tname small { display: block; color: var(--muted); font-size: 12px; }
+.tins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.tins label { display: flex; flex-direction: column; font-size: 11px; color: var(--muted); }
+.tins input { width: 100%; min-width: 0; }
+#buffList { max-height: 560px; overflow: auto; }
 </style>
 </head>
 <body>
@@ -300,6 +321,27 @@ function sanitizeState(x) {
   st.team = a(x.team).filter(r => r && typeof r === 'object').slice(0, 50).map(r => ({ name: str(r.name, 80), upg: upgOf(r.upg), cnt: r.cnt === undefined || r.cnt === '' ? 1 : Math.max(0, Math.floor(nOr(r.cnt, 1))) }));
   const so = o(x.sort); st.sort = typeof so.key === 'string' ? { key: so.key, dir: so.dir === 1 ? 1 : -1 } : { key: 'dps', dir: -1 };
   st.chartSort = x.chartSort !== false; st.cmpGlobal = !!x.cmpGlobal;
+  // пассивки/активки: включения и правки эффектов (abil) и свои эффекты (abilCustom)
+  const cleanFx = (e, custom) => {
+    e = o(e); const out = {};
+    if (e.on !== undefined) out.on = !!e.on;
+    for (const k of ['v', 'n', 'up']) { const v = nOr(e[k], NaN); if (isFinite(v)) out[k] = k === 'up' ? Math.max(0, Math.min(100, v)) : k === 'n' ? Math.max(0, Math.min(999, v)) : Math.max(-1000, Math.min(1000, v)); }
+    if (KINDS.includes(e.kind)) out.kind = e.kind;
+    if (e.t === 'self' || e.t === 'team') out.t = e.t;
+    if (TY.includes(e.who)) out.who = e.who;
+    if (custom) { out.id = str(e.id, 20); out.pi = Math.max(-1, Math.min(50, Math.floor(nOr(e.pi, -1)))); out.per = !!e.per; out.kind = out.kind || 'Урон'; out.t = out.t || 'self'; }
+    return out;
+  };
+  st.abil = {};
+  for (const [un, m] of Object.entries(o(x.abil))) {
+    const mm = {}; for (const [id, e] of Object.entries(o(m))) if (/^\d{1,2}\.\d{1,2}$/.test(id)) { const c = cleanFx(e, false); if (Object.keys(c).length) mm[id] = c; }
+    if (Object.keys(mm).length) st.abil[un.slice(0, 80)] = mm;
+  }
+  st.abilCustom = {};
+  for (const [un, arr] of Object.entries(o(x.abilCustom))) {
+    const l = a(arr).slice(0, 40).map(e => cleanFx(e, true)).filter(e => e.id);
+    if (l.length) st.abilCustom[un.slice(0, 80)] = l;
+  }
   return st;
 }
 let state = sanitizeState({});
@@ -325,10 +367,39 @@ function buildUnits() {
   if (dlist) dlist.innerHTML = UNITS.map(u => `<option value="${esc(u.n)}">`).join('');
 }
 // данные с правками игрока: бафы (свои значения + свои бафы), трейты (свои цифры)
+// ── пассивки и активки: эффекты из вики игры (u.pas[i].f) + правки игрока (state.abil) + свои (state.abilCustom) ──
+const hasK = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;   // как ownKey (тот объявлен ниже)
+const unitRef = n => D.units.find(u => u.n === n);
+function fxList(n) {
+  const u = unitRef(n), ov = hasK(state.abil, n) || {}, out = [];
+  ((u && u.pas) || []).forEach((pa, i) => (pa.f || []).forEach((f, j) => {
+    const id = `${i}.${j}`, act = !!pa.a, up0 = act && num(pa.cd) > 0 && num(pa.d) > 0 ? Math.round(Math.min(100, num(pa.d) / num(pa.cd) * 100)) : 100;
+    const e = { id, pi: i, kind: f.k, v: num(f.v), t: f.t || 'self', who: f.w || 'Все', per: !!f.p, deb: !!f.e, g: f.g || '', s: f.s || '', act, up: up0, n: 1, on: !!f.g, custom: false };
+    out.push(Object.assign(e, hasK(ov, id) || {}));
+  }));
+  for (const c of hasK(state.abilCustom, n) || []) out.push(Object.assign({ who: 'Все', n: 1, up: 100, on: true, s: '', g: '', act: false, deb: false }, c, { custom: true }));
+  return out;
+}
+const fxEff = e => num(e.v) * (e.per ? Math.max(0, num(e.n)) : 1) * Math.max(0, Math.min(100, num(e.up))) / 100;
+const selfFx = n => fxList(n).filter(e => e.on && e.t === 'self' && KINDS.includes(e.kind)).map(e => ({ kind: e.kind, v: fxEff(e) }));
 let ED;
 function rebuildED() {
+  // бафы союзникам: связанные с вики (g) — выключить/поправить; остальные включённые — добавить в список с привязкой к юниту
+  const off = new Set(), setV = {}, extra = [];
+  for (const un of Object.keys(state.abil).concat(Object.keys(state.abilCustom))) {
+    if (!unitRef(un)) continue;
+    for (const e of fxList(un)) {
+      if (e.t !== 'team') continue;
+      if (e.g) { if (!e.on) off.add(e.g); else setV[e.g] = { v: fxEff(e), kind: e.kind, who: e.who }; continue; }
+      if (!e.on || !KINDS.includes(e.kind)) continue;
+      const pa = (unitRef(un).pas || [])[e.pi] || {};
+      const title = pa.t || (e.pi >= 0 ? `#${e.pi + 1}` : 'custom');
+      extra.push({ n: `${un} ✦ ${title} (${e.kind}) ${e.id}`, nEn: `${un} ✦ ${title} (${e.kind}) ${e.id}`, kind: e.kind, v: fxEff(e), who: e.who, from: un, deb: e.deb || undefined,
+        note: 'включено в карточке юнита: ' + (e.s || ''), noteEn: 'enabled in the unit card: ' + (e.s || '') });
+    }
+  }
   ED = Object.assign({}, D, {
-    buffs: D.buffs.map(b => Object.assign({}, b, state.buffEdits[b.n] || {})).concat(state.customBuffs.map(b => Object.assign({}, b))),
+    buffs: D.buffs.filter(b => !off.has(b.n)).map(b => Object.assign({}, b, state.buffEdits[b.n] || {}, setV[b.n] || {})).concat(state.customBuffs.map(b => Object.assign({}, b)), extra),
     traits: D.traits.map(t => Object.assign({}, t, state.traitEdits[t.name] || {})),
     _buffBy: null, _dyn: null,
   });
@@ -400,7 +471,7 @@ function calcUnit(u, o) {
   o = o || {};
   const p = prof(u.n);
   return M.calc(ED, u, rowsOf(u.n), { upg: o.upg, buffs: o.buffs || [], trait: traitObj(o.trait || p.trait), relic: relicObj(o.relic || p.relic), own: ownOf(u.n),
-    wiki: isWiki(u.n), lvl: p.lvl }, S());
+    wiki: isWiki(u.n), lvl: p.lvl, self: selfFx(u.n) }, S());
 }
 
 // ── ЮНИТЫ ──
@@ -490,6 +561,44 @@ function editRows(n) {   // строки для правки: свои или к
   if (!state.stats[n] || !state.stats[n].length) state.stats[n] = JSON.parse(JSON.stringify((D.stats && D.stats[n]) || []));
   return state.stats[n];
 }
+// раздел карточки «Пассивки и активки»: переключатели эффектов
+function abilSection(u, l) {
+  const pas = (unitRef(u.n) || {}).pas || [], fx = fxList(u.n);
+  if (!pas.length && !fx.length) return '';
+  const kindOpts = sel => KINDS.map(k => `<option value="${esc(k)}" ${k === sel ? 'selected' : ''}>${esc(tr(k))}</option>`).join('');
+  const whoOpts = sel => ['Все', ...TYPES].map(k => `<option value="${esc(k)}" ${k === sel ? 'selected' : ''}>${esc(tr(k))}</option>`).join('');
+  const row = e => `<div class="fxrow${e.on ? ' on' : ''}" data-fx="${esc(e.id)}">
+      <input type="checkbox" data-ab="on" ${e.on ? 'checked' : ''} title="${l ? 'учитывать' : 'count it'}">
+      <select data-ab="kind">${kindOpts(e.kind)}</select>
+      <input type="number" step="any" data-ab="v" value="${esc(e.v)}" title="%"><span>%</span>
+      <select data-ab="t"><option value="self" ${e.t === 'self' ? 'selected' : ''}>${l ? 'себе' : 'self'}</option><option value="team" ${e.t === 'team' ? 'selected' : ''}>${l ? 'команде' : 'team'}</option></select>
+      ${e.t === 'team' ? `<select data-ab="who" title="${l ? 'кому' : 'who'}">${whoOpts(e.who)}</select>` : '<span></span>'}
+      ${e.per || e.custom ? `<label class="mini">×<input type="number" min="0" step="1" data-ab="n" value="${esc(e.n)}" title="${l ? 'стаков / врагов / волн' : 'stacks / enemies / waves'}"></label>` : '<span></span>'}
+      <label class="mini" title="${l ? 'доля времени, когда эффект действует' : 'uptime'}">⏱<input type="number" min="0" max="100" step="any" data-ab="up" value="${esc(e.up)}">%</label>
+      <b class="fxeff">= ${fmt(fxEff(e), 1)}%</b>
+      ${e.custom ? `<button class="btn small ghost" data-abdel="${esc(e.id)}">✕</button>` : ''}
+      ${e.s ? `<div class="fxsrc">${esc(e.s)}${e.g ? ` · <i>${l ? 'баф союзникам из вики' : 'wiki support buff'}</i>` : ''}</div>` : ''}
+    </div>`;
+  let h = `<h3 style="margin:12px 0 4px">${l ? 'Пассивки и активки' : 'Passives & actives'}</h3>
+    <div class="hint" style="margin-bottom:6px">${l
+      ? 'Отметь, что учитывать. «Себе» — входит в DPS этого юнита; «команде» — попадает во вкладку «Команда» и в список бафов. «×» — сколько стаков / врагов / волн для эффектов «за каждый…». ⏱ — доля времени: у активок по умолчанию длительность / перезарядка. Значения можно править; «+ эффект» — добавить свой.'
+      : 'Tick what to count. “Self” goes into this unit’s DPS; “team” goes to the Team tab and the buff list. “×” — stacks / enemies / waves for “per …” effects. ⏱ — uptime: actives default to duration / cooldown. Values are editable; “+ effect” adds your own.'}</div>`;
+  const groups = pas.map((pa, i) => ({ pa, i })).concat([{ pa: null, i: -1 }]);
+  for (const { pa, i } of groups) {
+    const list = fx.filter(e => e.pi === i);
+    if (!pa && !list.length) { h += `<button class="btn small" data-abadd="-1" style="margin:4px 0">+ ${l ? 'свой эффект' : 'own effect'}</button>`; continue; }
+    const title = pa ? (pa.t || (/GIVES/i.test(pa.x) ? (l ? 'Баф союзникам' : 'Support buff') : (l ? `Пассивка ${i + 1}` : `Passive ${i + 1}`))) : (l ? 'Свои эффекты' : 'Own effects');
+    const badge = pa && pa.a ? ` <span class="tag">${l ? 'активка' : 'active'}${pa.d ? ` ${fmt(pa.d, 0)} ${l ? 'с' : 's'}` : ''}${pa.cd ? ` / ${l ? 'перезарядка' : 'cd'} ${fmt(pa.cd, 0)} ${l ? 'с' : 's'}` : ''}</span>` : '';
+    const onCnt = list.filter(e => e.on).length;
+    h += `<details class="note pas" ${list.length ? 'open' : ''}><summary><b>${esc(title)}</b>${pa && pa.u ? ` <span class="hint">[UPG ${esc(pa.u)}]</span>` : ''}${badge}${onCnt ? ` <span class="tag live">${l ? 'вкл' : 'on'} ${onCnt}</span>` : ''}</summary>
+      ${list.map(row).join('')}
+      <button class="btn small" data-abadd="${i}" style="margin:4px 0">+ ${l ? 'эффект' : 'effect'}</button>
+      ${pa ? `<details><summary class="hint">${l ? 'текст из игры' : 'in-game text'}</summary><div style="white-space:pre-wrap;margin-top:4px">${esc(pa.x)}</div></details>` : ''}
+    </details>`;
+  }
+  return h;
+}
+
 function renderModal() {
   const u = modalUnit, p = prof(u.n), l = L();
   $('#mTitle').textContent = u.n; $('#mRar').innerHTML = rarBadge(u.r);
@@ -518,8 +627,7 @@ function renderModal() {
       <div class="field" style="grid-template-columns:1fr"><span>${l ? 'Заметка' : 'Note'}</span><textarea data-pk="note" rows="2" style="width:100%">${esc(p.note || '')}</textarea></div>
     </div></div>`;
   if ((u.ab || []).length) h += `<h3 style="margin:6px 0">${l ? 'Способности (справочник)' : 'Abilities (reference)'}</h3>` + u.ab.map(a => `<div class="note">${esc(a)}</div>`).join('');
-  if ((u.pas || []).length) h += `<h3 style="margin:10px 0 6px">${l ? 'Пассивки (вики игры, англ.)' : 'Passives (in-game wiki)'}</h3>` +
-    u.pas.map(pa => `<details class="note pas" ${u.pas.length <= 2 ? 'open' : ''}><summary><b>${esc(pa.t || (/GIVES/i.test(pa.x) ? (l ? 'Баф союзникам' : 'Support buff') : '—'))}</b>${pa.u ? ` <span class="hint">[UPG ${esc(pa.u)}]</span>` : ''}</summary><div style="white-space:pre-wrap;margin-top:4px">${esc(pa.x)}</div></details>`).join('');
+  h += abilSection(u, l);
   // данные юнита: справочник неполный (у многих нет типов урона/размещения) и отстаёт от игры — можно поправить
   const ue = state.unitEdits[u.n] || {};
   h += `<details style="margin:10px 0" ${u.custom || !(u.types || []).length ? 'open' : ''}><summary style="cursor:pointer"><b>${l ? (u.custom ? 'Данные своего юнита' : 'Поправить данные юнита') : (u.custom ? 'Custom unit data' : 'Fix unit data')}</b>
@@ -599,6 +707,17 @@ $('#mBody').addEventListener('input', e => {
     else rows[i][k] = Math.max(0, num(el.value));
     save(); refresh(false); return;
   }
+  if (el.dataset.ab) {   // эффект пассивки/активки
+    const n = modalUnit.n, id = el.closest('[data-fx]').dataset.fx, f = el.dataset.ab;
+    const val = el.type === 'checkbox' ? el.checked : el.type === 'number' ? num(el.value) : el.value;
+    const cl = (state.abilCustom[n] || []).find(c => c.id === id);
+    if (cl) cl[f] = val;
+    else { const m = state.abil[n] || (state.abil[n] = {}); (m[id] || (m[id] = {}))[f] = val; }
+    save(); rebuildED(); refresh(false);
+    if (el.tagName === 'SELECT' || el.type === 'checkbox') renderModal();
+    else { const r = el.closest('[data-fx]'), e = fxList(n).find(x => x.id === id); if (r && e) r.querySelector('.fxeff').textContent = '= ' + fmt(fxEff(e), 1) + '%'; }
+    return;
+  }
   const k = el.dataset.pk; if (!k) return;
   const v = el.type === 'checkbox' ? (el.checked ? 1 : '') : el.type === 'number' ? (el.value === '' ? '' : num(el.value)) : el.value;
   setProf(modalUnit.n, k, v);
@@ -612,6 +731,16 @@ $('#mBody').addEventListener('click', e => {
   const n = modalUnit.n;
   const del = e.target.closest('[data-rdel]');
   if (del) { editRows(n).splice(+del.dataset.rdel, 1); if (!state.stats[n].length) delete state.stats[n]; }
+  else if (e.target.closest('[data-abadd]')) {
+    const pi = +e.target.closest('[data-abadd]').dataset.abadd, l2 = state.abilCustom[n] || (state.abilCustom[n] = []);
+    l2.push({ id: 'c' + Date.now().toString(36), pi, kind: 'Урон', v: 10, t: 'self', who: 'Все', n: 1, up: 100, on: true, per: false });
+    rebuildED();
+  }
+  else if (e.target.closest('[data-abdel]')) {
+    const id = e.target.closest('[data-abdel]').dataset.abdel;
+    state.abilCustom[n] = (state.abilCustom[n] || []).filter(c => c.id !== id); if (!state.abilCustom[n].length) delete state.abilCustom[n];
+    rebuildED();
+  }
   else if (e.target.id === 'rowAdd') editRows(n).push({});
   else if (e.target.id === 'rowCopy') { const rows = editRows(n); rows.push(Object.assign({}, rows[rows.length - 1] || {}, { cost: undefined })); }
   else if (e.target.id === 'rowReset') delete state.stats[n];
@@ -824,53 +953,84 @@ function renderSettings() {
     : type === 'check' ? `<input type="checkbox" data-s="${k}" ${s[k] ? 'checked' : ''}>` : `<input type="number" step="any" min="0" data-s="${k}" value="${esc(s[k])}">`}</div>`;
   const r = relicObj(relSel) || state.relics[0];
   if (r) relSel = r.id;
+  const fld = (k, label, hint, type, opts) => `<div class="field set-f"><span>${esc(label)}<small>${hint || ''}</small></span>${
+    type === 'select' ? `<select data-s="${k}">${opts.map(([v, x]) => `<option value="${esc(v)}" ${String(s[k]) === String(v) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`
+    : type === 'check' ? `<input type="checkbox" data-s="${k}" ${s[k] ? 'checked' : ''}>` : `<input type="number" step="any" min="0" data-s="${k}" value="${esc(s[k])}">`}</div>`;
+  const head = (num0, title, sub) => `<div class="card-header"><h2><span class="set-n">${num0}</span>${esc(title)}</h2>${sub ? `<div class="set-sub">${sub}</div>` : ''}</div>`;
+  const nOn = gb.length, flags = [s.flying ? (l ? 'летающая цель' : 'flying') : '', s.boss ? 'Boss Lair' : ''].filter(Boolean);
+  const summary = l
+    ? `Сейчас: уровень <b>${esc(s.lvl)}</b> · Limit Break <b>${esc(s.lb)}</b> · ${flags.length ? flags.join(', ') : 'обычная цель'} · бой <b>${esc(s.time)}</b> с · постоянных бафов <b>${nOn}</b> · реликвий <b>${state.relics.length}</b>`
+    : `Now: level <b>${esc(s.lvl)}</b> · Limit Break <b>${esc(s.lb)}</b> · ${flags.length ? flags.join(', ') : 'normal target'} · battle <b>${esc(s.time)}</b> s · always-on buffs <b>${nOn}</b> · relics <b>${state.relics.length}</b>`;
+  const TK = [['dmg_pct', l ? 'Урон' : 'Dmg'], ['spa_pct', '−SPA'], ['range_pct', l ? 'Дальн.' : 'Range'], ['crit_pct', l ? 'Крит' : 'Crit'], ['crit_dmg_pct', l ? 'Крит-ур.' : 'Crit dmg']];
   $('#settingsGrid').innerHTML = `
-  <div class="card"><div class="card-header"><h2>${l ? 'Механики' : 'Mechanics'}</h2></div><div class="card-body"><div class="key-block">
-    ${f('critMult', l ? 'Множитель крита' : 'Crit multiplier', l ? 'в справочниках нет; ×1,5 — догадка' : 'not listed; ×1.5 is a guess')}
-    ${f('stack', l ? 'Бафы урона складываются' : 'Damage buffs combine', l ? 'в игре не подтверждено' : 'not confirmed in game', 'select', [['add', l ? 'сложением (+50% +50% = ×2)' : 'additively'], ['mul', l ? 'умножением (×1,5 × ×1,5)' : 'multiplicatively']])}
-    ${f('lvl', l ? 'Уровень юнитов' : 'Unit level', l ? 'для цифр из вики игры (там Lv 1); урон ×1,02266 за уровень' : 'for in-game wiki numbers (Lv 1); damage ×1.02266 per level')}
-    ${f('lb', l ? 'Юнитов с Limit Break в команде' : 'Limit Break units in team', l ? '+3% урона за каждого' : '+3% damage each')}
-    ${f('dot', l ? 'Учитывать DoT' : 'Count DoT', l ? 'поджог, кровотечение' : 'burn, bleed', 'check')}
-    ${f('flying', l ? 'Цель летающая' : 'Flying target', l ? 'Ground 33,3%, Hybrid 66,6%, Hill 150%' : 'Ground 33.3%, Hybrid 66.6%, Hill 150%', 'check')}
-    ${f('hybridHill', l ? 'Hybrid стоит на холме' : 'Hybrid placed on hill', l ? 'по летающим 100%' : '100% vs flying', 'check')}
-    ${f('boss', l ? 'Boss Lair' : 'Boss Lair', l ? 'дальность ×0,5, полный AoE −30%' : 'range ×0.5, full AoE −30%', 'check')}
-    ${f('time', l ? 'Время боя, с' : 'Battle time, s', '')}
-    <div class="hint" style="margin-top:8px">${l ? 'Целей под ударом (если у апгрейда не вписано):' : 'Targets per attack (if not set on the upgrade):'}</div>
-    ${ATYPES.map(a => `<div class="field"><span>${esc(a)}</span><input type="number" step="any" min="0" data-tg="${esc(a)}" value="${esc((s.targets || {})[a] ?? 1)}"></div>`).join('')}
-    <button class="btn" id="resetSettings" style="margin-top:10px">${l ? 'Сбросить механики' : 'Reset mechanics'}</button>
+  <div class="card set-intro"><div class="card-body">
+    <h2 style="margin:0 0 6px">${l ? 'Как пользоваться настройками' : 'How to use Settings'}</h2>
+    <ol class="set-steps">${l
+      ? '<li><b>Мои юниты</b> — поставь уровень своих юнитов (в игре он виден на карточке юнита). Это главное: от него зависит весь урон.</li><li><b>Условия боя</b> — отметь, если считаешь против летающих или в Boss Lair. Обычно оставь как есть.</li><li><b>Трейты, реликвии, бафы</b> — по желанию: впиши свои цифры, а выбирай их уже в карточке юнита.</li>'
+      : '<li><b>My units</b> — set your units’ level (shown on the unit card in game). This matters most: all damage depends on it.</li><li><b>Battle</b> — tick flying target or Boss Lair if needed. Usually leave as is.</li><li><b>Traits, relics, buffs</b> — optional: enter your numbers, then pick them in a unit card.</li>'}</ol>
+    <div class="hint">${l ? 'Всё пересчитывается сразу и сохраняется только в этом браузере. Ошибся — у каждого блока есть кнопка «Сбросить».' : 'Everything recalculates instantly and is saved in this browser only. Each block has a reset button.'}</div>
+    <div class="note set-sum">${summary}</div>
+  </div></div>
+
+  <div class="card">${head(1, l ? 'Мои юниты' : 'My units', l ? 'влияет на урон всех юнитов' : 'affects every unit’s damage')}<div class="card-body"><div class="key-block">
+    ${fld('lvl', l ? 'Уровень юнитов' : 'Unit level', l ? 'В вики игры цифры для Lv 1. Поставь уровень своих юнитов (1–100+): урон растёт ×1,02266 за уровень, Lv 100 ≈ ×9,2. У отдельного юнита уровень можно поменять в его карточке.' : 'The in-game wiki lists Lv 1. Set your units’ level (1–100+): damage ×1.02266 per level, Lv 100 ≈ ×9.2. Per-unit level is in the unit card.')}
+    ${fld('lb', l ? 'Юнитов с Limit Break в команде' : 'Limit Break units in team', l ? 'Каждый юнит с Limit Break даёт команде +3% урона. Впиши, сколько их у тебя (0–7).' : 'Each Limit Broken unit gives the team +3% damage. Enter how many (0–7).')}
   </div></div></div>
-  <div class="card"><div class="card-header"><h2>${l ? 'Трейты' : 'Traits'}</h2></div><div class="card-body">
-    <div class="hint">${l ? 'Известные цифры заполнены (Agile, Focus, Hawkeye, Crusader, трейты героя). У Fierce и мифических трейтов цифр нигде нет — впиши свои.' : 'Known numbers are filled in. Fierce and mythic traits have no public numbers — enter yours.'}</div>
-    <div style="overflow-x:auto"><table><thead><tr><th>${l ? 'Трейт' : 'Trait'}</th><th class="num">${l ? 'Урон %' : 'Dmg %'}</th><th class="num">−SPA %</th><th class="num">${l ? 'Дальн. %' : 'Range %'}</th><th class="num">${l ? 'Крит %' : 'Crit %'}</th><th class="num">${l ? 'Крит-ур. %' : 'Crit dmg %'}</th></tr></thead><tbody>
-    ${ED.traits.map(x => `<tr title="${esc(x.effects_ru || '')}"><td>${esc(x.name)}${state.traitEdits[x.name] ? ' <span class="tag">✎</span>' : ''}<div class="hint" style="white-space:normal;max-width:260px">${esc(x.effects_ru || '')}</div></td>${['dmg_pct', 'spa_pct', 'range_pct', 'crit_pct', 'crit_dmg_pct'].map(k => `<td class="num"><input type="number" step="any" data-te="${esc(x.name)}" data-k="${k}" value="${esc(x[k] ?? '')}" style="width:70px"></td>`).join('')}</tr>`).join('')}
-    </tbody></table></div><button class="btn" id="traitReset" style="margin-top:10px">${l ? '↺ Трейты как в справочнике' : '↺ Reference traits'}</button></div></div>
-  <div class="card"><div class="card-header"><h2>${l ? 'Мои реликвии' : 'My relics'}</h2></div><div class="card-body">
-    <div class="hint">${l ? 'Цифры реликвий случайные при ковке — впиши свой ролл. Можно завести несколько: «Sword (Mythic)», «Sword (Rare)» и т.д.' : 'Relic stats are random when forged — enter your roll. Create several if needed.'}</div>
+
+  <div class="card">${head(2, l ? 'Условия боя' : 'Battle', l ? 'против кого и где считаем' : 'what and where you fight')}<div class="card-body"><div class="key-block">
+    ${fld('dot', l ? 'Учитывать DoT' : 'Count DoT', l ? 'Поджог, кровотечение и т. п. Сними галочку, чтобы видеть только прямой урон.' : 'Burn, bleed, etc. Untick to see direct damage only.', 'check')}
+    ${fld('flying', l ? 'Цель летающая' : 'Flying target', l ? 'Ground бьёт летающих на 33,3%, Hybrid на 66,6%, Hill на 150%.' : 'Ground deals 33.3% to flying, Hybrid 66.6%, Hill 150%.', 'check')}
+    ${s.flying ? fld('hybridHill', l ? 'Hybrid стоит на холме' : 'Hybrid placed on hill', l ? 'Тогда Hybrid бьёт летающих на 100%.' : 'Then Hybrid deals 100% to flying.', 'check') : ''}
+    ${fld('boss', 'Boss Lair', l ? 'Дальность ×0,5, юниты с полным AoE −30% урона.' : 'Range ×0.5, full-AoE units −30% damage.', 'check')}
+    ${fld('time', l ? 'Длина боя, с' : 'Battle length, s', l ? 'Для столбца «урон за бой» в «Сравнении». Обычно 60.' : 'For “damage per battle” in Compare. Usually 60.')}
+    <button class="btn small" id="resetBattle" style="margin-top:8px">${l ? '↺ Сбросить блоки 1–2' : '↺ Reset blocks 1–2'}</button>
+  </div></div></div>
+
+  <div class="card">${head(3, l ? 'Трейты' : 'Traits', l ? 'выбираются в карточке юнита → «Трейт»' : 'pick one in a unit card → “Trait”')}<div class="card-body">
+    <div class="hint">${l ? 'Здесь — цифры каждого трейта в процентах. Известные заполнены. Пустая клетка = 0. Если в игре другие цифры (например у Fierce) — впиши свои.' : 'Numbers of each trait in %. Known ones are filled in; empty = 0. Enter yours if the game shows different ones.'}</div>
+    <div class="tlist">${ED.traits.map(x => `<div class="trow"><div class="tname"><b>${esc(x.name)}</b>${state.traitEdits[x.name] ? ' <span class="tag">✎</span>' : ''}<small>${esc(x.effects_ru || '')}</small></div>
+      <div class="tins">${TK.map(([k, lab]) => `<label><span>${esc(lab)} %</span><input type="number" step="any" data-te="${esc(x.name)}" data-k="${k}" value="${esc(x[k] ?? '')}"></label>`).join('')}</div></div>`).join('')}</div>
+    <button class="btn small" id="traitReset" style="margin-top:10px">${l ? '↺ Трейты как в справочнике' : '↺ Reference traits'}</button></div></div>
+
+  <div class="card">${head(4, l ? 'Мои реликвии' : 'My relics', l ? 'выбираются в карточке юнита → «Реликвия»' : 'pick one in a unit card → “Relic”')}<div class="card-body">
+    <ol class="set-steps small">${l ? '<li>Выбери тип реликвии и нажми «+ Добавить».</li><li>Впиши цифры своего ролла (они случайные при ковке).</li><li>Открой юнита → поле «Реликвия» → выбери её.</li>' : '<li>Pick a relic type and press “+ Add”.</li><li>Enter your roll (random when forged).</li><li>Open a unit → “Relic” → pick it.</li>'}</ol>
     <div class="toolbar" style="margin-top:8px"><select id="relBase">${D.relics.map(x => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}</select><button class="btn" id="relNew">${l ? '+ Добавить' : '+ Add'}</button></div>
     ${state.relics.length ? `<div class="field"><span>${l ? 'Реликвия' : 'Relic'}</span><select id="relSel">${state.relics.map(x => `<option value="${esc(x.id)}" ${x.id === relSel ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
       <div class="note">${esc((D.relics.find(x => x.name === r.base) || {}).effects_ru || '')}</div>
       <div class="key-block">
         <div class="field"><span>${l ? 'Название' : 'Name'}</span><input data-rel="name" value="${esc(r.name)}"></div>
-        <div class="field" style="grid-template-columns:1fr 80px 120px"><span>${l ? 'Урон, %' : 'Damage, %'}</span><input type="number" step="any" data-rel="dmg" value="${esc(r.dmg ?? '')}"><select data-rel="dmgFor">${['Все', ...TYPES].map(a => `<option value="${a}" ${(r.dmgFor || 'Все') === a ? 'selected' : ''}>${esc(tr(a))}</option>`).join('')}</select></div>
-        ${[['spa', l ? '−SPA, %' : '−SPA, %'], ['rng', l ? 'Дальность, %' : 'Range, %'], ['crit', l ? 'Крит-шанс, %' : 'Crit chance, %'], ['critdmg', l ? 'Крит-урон, %' : 'Crit damage, %'], ['dot', l ? 'Усиление DoT, %' : 'DoT boost, %']].map(([k, lab]) => `<div class="field"><span>${esc(lab)}</span><input type="number" step="any" data-rel="${k}" value="${esc(r[k] ?? '')}"></div>`).join('')}
-        <button class="btn" id="relDel" style="margin-top:8px">${l ? '✕ Удалить реликвию' : '✕ Delete relic'}</button></div>` : `<div class="hint">${l ? 'Реликвий пока нет.' : 'No relics yet.'}</div>`}
+        <div class="field" style="grid-template-columns:1fr 80px 120px"><span>${l ? 'Урон, %' : 'Damage, %'}<small>${l ? 'и для какого типа урона' : 'and for which damage type'}</small></span><input type="number" step="any" data-rel="dmg" value="${esc(r.dmg ?? '')}"><select data-rel="dmgFor">${['Все', ...TYPES].map(a => `<option value="${a}" ${(r.dmgFor || 'Все') === a ? 'selected' : ''}>${esc(tr(a))}</option>`).join('')}</select></div>
+        ${[['spa', '−SPA, %'], ['rng', l ? 'Дальность, %' : 'Range, %'], ['crit', l ? 'Крит-шанс, %' : 'Crit chance, %'], ['critdmg', l ? 'Крит-урон, %' : 'Crit damage, %'], ['dot', l ? 'Усиление DoT, %' : 'DoT boost, %']].map(([k, lab]) => `<div class="field"><span>${esc(lab)}</span><input type="number" step="any" data-rel="${k}" value="${esc(r[k] ?? '')}"></div>`).join('')}
+        <button class="btn small" id="relDel" style="margin-top:8px">${l ? '✕ Удалить реликвию' : '✕ Delete relic'}</button></div>` : `<div class="hint" style="margin-top:6px">${l ? 'Реликвий пока нет — добавь первую кнопкой выше.' : 'No relics yet — add one above.'}</div>`}
   </div></div>
-  <div class="card"><div class="card-header"><h2>${l ? 'Бафы' : 'Buffs'}</h2></div><div class="card-body">
-    <div class="hint">${l ? 'Галочка — «постоянный» баф: действует на вкладке «Юниты», в карточках и в «Сравнении» (если там включено «+ бафы из «Настроек»»). Проценты можно поправить. В «Команде» ауры берутся из состава команды.' : 'Checked = always-on buff: applies on Units, cards and Compare (with “+ buffs from Settings”). Values are editable. Team uses its own auras.'}</div>
-    ${ED.buffs.map(b => `<div class="field" style="grid-template-columns:24px 1fr 76px ${state.customBuffs.some(x => x.n === b.n) ? '30px' : ''}"><input type="checkbox" data-gb="${esc(b.n)}" ${gb.includes(b.n) ? 'checked' : ''}>
+
+  <div class="card set-wide">${head(5, l ? 'Постоянные бафы' : 'Always-on buffs', l ? `включено: ${nOn}` : `enabled: ${nOn}`)}<div class="card-body">
+    <div class="hint">${l ? 'Поставь галочку у бафа, который у тебя есть всегда (например, саппорт всегда стоит рядом) — он добавится ко <b>всем</b> юнитам на вкладках «Юниты», в карточках и в «Сравнении». Во вкладке «Команда» галочки не нужны: там бафы берутся сами из состава команды. Число справа — сила бафа, её можно поправить. Бафы из пассивок включаются в карточке юнита.' : 'Tick a buff you always have — it applies to <b>all</b> units on Units, cards and Compare. Team takes buffs from its own members. The number is the buff strength (editable). Passive buffs are toggled in the unit card.'}</div>
+    <input id="buffFilter" placeholder="${l ? 'Поиск бафа: имя юнита или «урон», «SPA»…' : 'Search: unit name or kind…'}" style="width:100%;margin:8px 0">
+    <div id="buffList">${ED.buffs.map(b => `<div class="field brow" data-bname="${esc((bn(b.n) + ' ' + tr(b.kind) + ' ' + b.kind + ' ' + (b.from || '')).toLowerCase())}" style="grid-template-columns:24px 1fr 76px ${state.customBuffs.some(x => x.n === b.n) ? '30px' : ''}"><input type="checkbox" data-gb="${esc(b.n)}" ${gb.includes(b.n) ? 'checked' : ''}>
       <span>${esc(bn(b.n))} <span class="tag">${esc(tr(b.kind))} · ${esc(tr(b.who))}</span><small>${esc(bnote(b))}</small></span>
-      <input type="number" step="any" data-bv="${esc(b.n)}" value="${esc(b.v)}">${state.customBuffs.some(x => x.n === b.n) ? `<button class="btn small ghost" data-delbuff="${esc(b.n)}">✕</button>` : ''}</div>`).join('')}
-    <div class="key-block" style="margin-top:12px"><b>${l ? '+ Свой баф' : '+ Custom buff'}</b>
+      <input type="number" step="any" data-bv="${esc(b.n)}" value="${esc(b.v)}">${state.customBuffs.some(x => x.n === b.n) ? `<button class="btn small ghost" data-delbuff="${esc(b.n)}">✕</button>` : ''}</div>`).join('')}</div>
+    <details class="key-block" style="margin-top:12px"><summary><b>${l ? '+ Свой баф' : '+ Custom buff'}</b> <span class="hint">${l ? '— если нужного нет в списке' : '— if it is not in the list'}</span></summary>
       <div class="field"><span>${l ? 'Название' : 'Name'}</span><input id="nbName"></div>
       <div class="field"><span>${l ? 'Что даёт' : 'Gives'}</span><select id="nbKind">${['Урон', 'SPA', 'Радиус', 'Крит', 'КритУрон', 'DoT'].map(k => `<option value="${k}">${esc(tr(k))}</option>`).join('')}</select></div>
       <div class="field"><span>${l ? 'Значение, %' : 'Value, %'}</span><input id="nbVal" type="number" step="any" value="10"></div>
       <div class="field"><span>${l ? 'На кого (тип урона)' : 'Applies to'}</span><select id="nbWho">${['Все', ...TYPES].map(k => `<option value="${k}">${esc(tr(k))}</option>`).join('')}</select></div>
-      <div class="field"><span>${l ? 'Юнит-источник (для «Команды»)' : 'Source unit (for Team)'}</span><input id="nbFrom" list="unitList"></div>
-      <button class="btn" id="nbAdd">${l ? 'Добавить баф' : 'Add buff'}</button></div>
+      <div class="field"><span>${l ? 'Юнит-источник' : 'Source unit'}<small>${l ? 'тогда баф сам появится в «Команде», когда этот юнит в составе' : 'then it appears in Team when this unit is in it'}</small></span><input id="nbFrom" list="unitList"></div>
+      <button class="btn" id="nbAdd">${l ? 'Добавить баф' : 'Add buff'}</button></details>
+  </div></div>
+
+  <div class="card">${head(6, l ? 'Тонкая настройка' : 'Advanced', l ? 'можно не трогать' : 'safe to skip')}<div class="card-body">
+    <details><summary class="hint">${l ? 'Показать: крит, сложение бафов, цели AoE' : 'Show: crit, buff stacking, AoE targets'}</summary><div class="key-block" style="margin-top:8px">
+    ${fld('critMult', l ? 'Множитель крита' : 'Crit multiplier', l ? 'Во сколько раз крит сильнее удара. Точное число в игре не указано; ×1,5 — оценка.' : 'How much a crit multiplies the hit. Not listed in game; ×1.5 is an estimate.')}
+    ${fld('stack', l ? 'Как складываются бафы урона' : 'How damage buffs combine', l ? 'Сложением: +50% и +50% = ×2. Умножением: ×1,5 × ×1,5 = ×2,25. В игре не подтверждено.' : 'Add: +50% and +50% = ×2. Multiply: ×1.5 × ×1.5 = ×2.25. Not confirmed in game.', 'select', [['add', l ? 'сложением' : 'add'], ['mul', l ? 'умножением' : 'multiply']])}
+    <div class="hint" style="margin-top:8px">${l ? 'Сколько врагов попадает под одну атаку (если у апгрейда не вписано). Больше 1 — урон по площади умножается.' : 'Enemies hit per attack (if not set on the upgrade). Above 1 multiplies area damage.'}</div>
+    ${ATYPES.map(a2 => `<div class="field"><span>${esc(a2)}</span><input type="number" step="any" min="0" data-tg="${esc(a2)}" value="${esc((s.targets || {})[a2] ?? 1)}"></div>`).join('')}
+    <button class="btn small" id="resetSettings" style="margin-top:10px">${l ? '↺ Сбросить все механики' : '↺ Reset all mechanics'}</button></div></details>
   </div></div>`;
 }
 $('#settingsGrid').addEventListener('input', e => {
   const el = e.target;
+  if (el.id === 'buffFilter') { const q = el.value.trim().toLowerCase(); document.querySelectorAll('#buffList .brow').forEach(r => { r.style.display = !q || r.dataset.bname.includes(q) ? '' : 'none'; }); return; }
   if (el.dataset.s) { const k = el.dataset.s; state.settings[k] = el.type === 'checkbox' ? el.checked : el.tagName === 'SELECT' ? el.value : (el.value === '' ? M.DEFAULT_SETTINGS[k] : num(el.value)); }
   else if (el.dataset.tg) state.settings.targets = Object.assign({}, state.settings.targets, { [el.dataset.tg]: el.value === '' ? 1 : num(el.value) });
   else if (el.dataset.te) {
@@ -892,6 +1052,7 @@ $('#settingsGrid').addEventListener('input', e => {
 $('#settingsGrid').addEventListener('click', e => {
   const id = e.target.id, l = L();
   if (id === 'resetSettings') { const keep = state.settings.buffs; state.settings = keep ? { buffs: keep } : {}; }
+  else if (id === 'resetBattle') { for (const k of ['lvl', 'lb', 'dot', 'flying', 'hybridHill', 'boss', 'time']) delete state.settings[k]; }
   else if (id === 'traitReset') { state.traitEdits = {}; rebuildED(); }
   else if (id === 'relNew') { const base = $('#relBase').value; const rid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); state.relics.push({ id: rid, base, name: base + ' #' + (state.relics.filter(x => x.base === base).length + 1), dmgFor: 'Все' }); relSel = rid; }
   else if (id === 'relDel') { const rid = relSel; state.relics = state.relics.filter(x => x.id !== rid); for (const p of Object.values(state.profiles)) if (p.relic === rid) delete p.relic; for (const r of state.compare) if (r.relic === rid) r.relic = ''; relSel = ''; }
@@ -925,7 +1086,7 @@ function renderAbout() {
 // ── экспорт / импорт (только файлы ACX Units) ──
 $('#btnExport').onclick = () => {
   const data = { app: APP, v: 1, date: new Date().toISOString(), settings: state.settings, profiles: state.profiles, stats: state.stats, relics: state.relics,
-    traitEdits: state.traitEdits, buffEdits: state.buffEdits, customBuffs: state.customBuffs, unitEdits: state.unitEdits, customUnits: state.customUnits, chartSort: state.chartSort, cmpGlobal: state.cmpGlobal,
+    traitEdits: state.traitEdits, buffEdits: state.buffEdits, customBuffs: state.customBuffs, unitEdits: state.unitEdits, customUnits: state.customUnits, abil: state.abil, abilCustom: state.abilCustom, chartSort: state.chartSort, cmpGlobal: state.cmpGlobal,
     compare: state.compare, team: state.team };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));

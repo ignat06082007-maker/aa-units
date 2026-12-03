@@ -99,7 +99,12 @@ def main():
         units=[dict(n=u['name'], r=u.get('rarity') or '', place=u.get('placement') or '', types=u.get('damage_types') or [],
                     cost=u.get('deploy_cost'), evo=u.get('evolves_from'), ab=u.get('abilities_ru') or [],
                     flying=u.get('flying'), upd=u.get('update') or '', maxp=u.get('max_placed'), wiki=bool(u.get('wiki')),
-                    pas=[dict(t=str(p.get('title', ''))[:80], u=p.get('upg') or 0, x=str(p.get('text', ''))[:3000]) for p in (u.get('passives_en') or [])])
+                    pas=[dict(t=str(p.get('title', ''))[:80], u=p.get('upg') or 0, x=str(p.get('text', ''))[:3000],
+                             a=bool(p.get('act')), cd=p.get('cd'), d=p.get('dur'),
+                             f=[{k: v for k, v in dict(k=f['k'], v=f['v'], t=f['t'], w=f.get('who') or 'Все', p=1 if f.get('per') else 0,
+                                                          e=1 if f.get('deb') else 0, g=f.get('g'), s=f.get('s', '')[:140]).items() if v not in (None, 0, '')}
+                                for f in (p.get('fx') or [])])
+                        for p in (u.get('passives_en') or [])])
                for u in ref['units']],
         traits=ref.get('traits', []), relics=ref.get('relics', []), mech=ref.get('mechanics_ru', {}),
         buffs=[{k: v for k, v in b.items() if k != 'auto'} for b in ref.get('buffs', [])], stats=stats)
