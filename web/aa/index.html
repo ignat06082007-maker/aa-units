@@ -180,6 +180,13 @@ footer { max-width: 1500px; margin: 0 auto; padding: 10px 16px 30px; color: var(
 .uimg { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; vertical-align: middle; margin-right: 6px; background: rgba(255,255,255,.04); }
 .mimg { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; vertical-align: middle; margin-right: 10px; background: rgba(255,255,255,.04); }
 #mTitle { display: flex; align-items: center; }
+.ac-box { position: absolute; z-index: 2000; background: var(--card); border: 1px solid var(--accent); border-radius: 12px; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,.55); padding: 4px; }
+.ac-it { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
+.ac-it:hover, .ac-it.on { background: rgba(255,255,255,.07); }
+.ac-it .ac-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-it .uimg { margin-right: 0; }
+.ac-ph { display: inline-block; }
+.ac-more { padding: 6px 8px; font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -1396,6 +1403,62 @@ catch (err) {
     } catch (e) {}
     location.reload();
   };
+})();
+const acSource = () => { const m = D.units.filter(u => prof(u.n).mine); return m.concat(D.units.filter(u => !prof(u.n).mine)); };
+const acMine = n => !!prof(n).mine;
+
+// ── выбор юнита: свой список подсказок с картинками вместо системного datalist ──
+(function () {
+  const box = document.createElement('div'); box.className = 'ac-box'; box.hidden = true; document.body.appendChild(box);
+  let inp = null, items = [], cur = -1;
+  const low = s => String(s == null ? '' : s).toLowerCase();
+  const ru = () => (document.documentElement.lang || 'ru') === 'ru';
+  function show(el) {
+    inp = el;
+    const q = low(el.value).trim(), all = acSource();
+    let list = q ? all.filter(u => low(u.n).includes(q)) : all;
+    if (q) list = list.filter(u => low(u.n).startsWith(q)).concat(list.filter(u => !low(u.n).startsWith(q)));
+    items = list.slice(0, 80); cur = items.length === 1 ? 0 : -1;
+    if (!items.length) { box.innerHTML = `<div class="ac-more">${ru() ? 'Нет такого юнита' : 'No such unit'}</div>`; }
+    else box.innerHTML = items.map((u, i) => `<div class="ac-it${i === cur ? ' on' : ''}" data-i="${i}">${uimg(u, 'uimg') || '<span class="uimg ac-ph"></span>'}<span class="ac-n">${acMine(u.n) ? '★ ' : ''}${esc(u.n)}</span>${u.r ? rarBadge(u.r) : ''}</div>`).join('')
+      + (list.length > items.length ? `<div class="ac-more">${ru() ? `ещё ${list.length - items.length} — уточни поиск` : `${list.length - items.length} more — type to narrow`}</div>` : '');
+    const r = el.getBoundingClientRect(), w = Math.min(Math.max(r.width, 300), innerWidth - 8);
+    box.style.width = w + 'px';
+    box.style.left = Math.max(4, Math.min(r.left, innerWidth - w - 4)) + scrollX + 'px';
+    const below = innerHeight - r.bottom, h = Math.min(340, Math.max(below, r.top) - 8);
+    box.style.maxHeight = h + 'px';
+    box.style.top = (below >= Math.min(220, h) ? r.bottom + 2 : r.top - Math.min(h, box.scrollHeight) - 2) + scrollY + 'px';
+    box.hidden = false;
+  }
+  function hide() { box.hidden = true; inp = null; }
+  function mark(i) {
+    cur = Math.max(0, Math.min(items.length - 1, i));
+    box.querySelectorAll('.ac-it').forEach(x => x.classList.toggle('on', +x.dataset.i === cur));
+    const it = box.querySelector(`.ac-it[data-i="${cur}"]`); if (it) it.scrollIntoView({ block: 'nearest' });
+  }
+  function pick(i) {
+    const u = items[i], el = inp; if (!u || !el) return;
+    el.value = u.n; hide();
+    el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  const isAc = el => el && el.matches && el.matches('input[list="unitList"], input[data-ac]');
+  document.addEventListener('focusin', e => {
+    const el = e.target; if (!isAc(el)) return;
+    if (el.getAttribute('list') === 'unitList') { el.removeAttribute('list'); el.dataset.ac = '1'; el.setAttribute('autocomplete', 'off'); }
+    show(el);
+  });
+  document.addEventListener('input', e => { if (e.isTrusted && isAc(e.target)) show(e.target); }, true);
+  document.addEventListener('keydown', e => {
+    if (box.hidden || e.target !== inp) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); mark(cur + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); mark(cur - 1); }
+    else if (e.key === 'Enter') { if (cur >= 0) { e.preventDefault(); pick(cur); } }
+    else if (e.key === 'Escape') hide();
+  }, true);
+  box.addEventListener('mousedown', e => { e.preventDefault(); const it = e.target.closest('.ac-it'); if (it) pick(+it.dataset.i); });
+  document.addEventListener('focusout', e => { if (e.target === inp) setTimeout(() => { if (document.activeElement !== inp) hide(); }, 120); });
+  addEventListener('resize', hide);
+  document.addEventListener('scroll', e => { if (!box.hidden && !box.contains(e.target)) hide(); }, true);
 })();
 </script>
 </body>
