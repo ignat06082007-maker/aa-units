@@ -1571,7 +1571,7 @@ return {
 	},
 	toji = {
 		id = 'toji',
-		name = "Sorcerer Killer",
+		name = "Mage Slayer",
 		rarity = "Secret",
 		shiny = true, 
 		_base_damage_type = 'true_damage', _secondary_damage_types = {},
@@ -1652,7 +1652,7 @@ return {
 	},
 	toji_evo = {
 		id = 'toji_evo',
-		name = "Sorcerer Killer (Heavenly Body)",
+		name = "Mage Slayer (Heavenly)",
 		rarity = "Secret", evolved = { from = 'toji' },
 		shiny = true,
 		_base_damage_type = 'true_damage', _secondary_damage_types = {},
